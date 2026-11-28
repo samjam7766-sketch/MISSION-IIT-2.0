@@ -284,6 +284,208 @@ h2.t{background:none!important;color:var(--text)!important;-webkit-background-cl
 .th-it:hover{transform:none;box-shadow:none}
 #drawer .di{will-change:auto!important;opacity:1!important;scale:1!important}
 .dm{-webkit-mask-image:none!important;mask-image:none!important}
+/* flashcards: colourful 3D cards */
+.fx-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}.fx-top span{font-size:11.5px;font-weight:800;color:var(--mut);white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis}
+.fx-bar{flex:1;height:7px;border-radius:9px;background:var(--line);overflow:hidden}.fx-bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#7c3aed,#ec4899,#f59e0b);transition:width .5s var(--ease)}
+.fx-stage{position:relative;perspective:1300px;touch-action:pan-y;user-select:none;-webkit-user-select:none;will-change:transform}
+.fx-stage.fx-in{animation:fxIn .5s var(--ease) both}
+@keyframes fxIn{from{opacity:0;transform:translate3d(0,26px,0) scale(.92) rotate(-2deg)}to{opacity:1;transform:none}}
+.fx-card{position:relative;height:min(62vh,430px);min-height:320px;transform-style:preserve-3d;transition:transform .65s cubic-bezier(.2,.85,.2,1.05);cursor:pointer}
+.fx-card.flip{transform:rotateY(180deg)}
+.fx-face{position:absolute;inset:0;border-radius:26px;padding:20px 18px;display:flex;flex-direction:column;gap:12px;color:#fff;overflow:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;background:linear-gradient(145deg,var(--c1,#7c3aed),var(--c2,#ec4899));box-shadow:0 16px 34px -18px var(--c1,#7c3aed)}
+.fx-face::before{content:'';position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.14);pointer-events:none}
+.fx-b{transform:rotateY(180deg);background:linear-gradient(145deg,var(--c2,#ec4899),var(--c1,#7c3aed))}
+.fx-chip{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.4px;padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.22);backdrop-filter:none}
+.fx-q{margin:auto 0;font-size:18px;font-weight:700;line-height:1.5;text-align:center}
+.fx-a{font-size:14px;line-height:1.65}
+.fx-face .rich,.fx-face .rich *{color:#fff!important;background:none}
+.fx-face .rich table td,.fx-face .rich table th{border-color:rgba(255,255,255,.3)}
+.fx-hint{text-align:center;font-size:12.5px;opacity:.88;background:rgba(255,255,255,.16);border-radius:12px;padding:7px 10px}
+.fx-tap{text-align:center;font-size:11px;opacity:.75;font-weight:700;animation:fxPulse 1.8s ease-in-out infinite}
+@keyframes fxPulse{50%{opacity:.3}}
+.fx-pyq{margin-top:auto;font-size:12.5px;line-height:1.5;background:rgba(0,0,0,.2);border-radius:14px;padding:9px 11px}
+.fx-badge{position:absolute;top:18px;z-index:2;padding:6px 12px;border-radius:12px;font-weight:900;font-size:13px;opacity:0;pointer-events:none;color:#fff;border:2px solid #fff}
+.fx-badge.k{right:16px;background:#16a34a;transform:rotate(8deg)}.fx-badge.n{left:16px;background:#dc2626;transform:rotate(-8deg)}
+.fx-done{text-align:center;padding:26px 8px;animation:fxIn .5s var(--ease) both}.fx-trophy{font-size:64px;animation:fxPop .8s var(--ease) both}
+@keyframes fxPop{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}
+.fx-st{display:flex;gap:10px;margin-top:14px}.fx-st div{flex:1;border-radius:18px;padding:14px;background:linear-gradient(145deg,var(--inp),var(--soft));font-size:12px;font-weight:700}.fx-st b{display:block;font-size:26px}
+.fx-bub{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 78px);z-index:88;display:flex;align-items:center;gap:8px;max-width:92vw;padding:10px 16px;border-radius:99px;font-size:12.5px;font-weight:800;color:#fff;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 12px 26px -10px rgba(124,58,237,.7);cursor:pointer;animation:fxIn .45s var(--ease) both;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fx-bub .spin{border-color:rgba(255,255,255,.4);border-top-color:#fff}
+
+/* ===== v6: iOS-style premium layer ===== */
+:root{--spring:cubic-bezier(.32,.72,0,1);--bounce:cubic-bezier(.34,1.56,.64,1)}
+[data-theme=ios]{--bg:#f2f2f7;--card:#fff;--text:#1c1c1e;--mut:#8e8e93;--line:#e5e5ea;--hdr:#f2f2f7;--hdrt:#1c1c1e;--acc:#007aff;--acc2:#5ac8fa;--soft:#e5f1ff;--inp:#f2f2f7;--ok:#34c759;--bad:#ff3b30;--okbg:#e9f9ee}
+[data-theme=iosdark]{--bg:#000;--card:#1c1c1e;--text:#f2f2f7;--mut:#98989f;--line:#2c2c2e;--hdr:#000;--hdrt:#fff;--acc:#0a84ff;--acc2:#64d2ff;--soft:#0b2a4a;--inp:#2c2c2e;--ok:#30d158;--bad:#ff453a;--okbg:#0b2a17}
+[data-theme=sunset]{--bg:#fff4ec;--card:#fff;--text:#2b1630;--mut:#8a6a78;--line:#ffe0d0;--hdr:#3a1a4d;--hdrt:#fff;--acc:#ff6b35;--acc2:#ff2e93;--soft:#ffe8dc;--inp:#fff8f3;--ok:#10b981;--bad:#e11d48;--okbg:#ecfdf5}
+[data-theme=ocean]{--bg:#ecf9ff;--card:#fff;--text:#08283a;--mut:#58798a;--line:#d6eef8;--hdr:#06394f;--hdrt:#fff;--acc:#0891b2;--acc2:#2dd4bf;--soft:#dcf5fb;--inp:#f3fbff;--ok:#10b981;--bad:#ef4444;--okbg:#ecfdf5}
+[data-theme=mint]{--bg:#eefaf3;--card:#fff;--text:#0d2a1c;--mut:#5f8271;--line:#d7efe1;--hdr:#064e3b;--hdrt:#fff;--acc:#059669;--acc2:#84cc16;--soft:#dcf7e8;--inp:#f4fcf7;--ok:#16a34a;--bad:#ef4444;--okbg:#e6f9ee}
+[data-theme=rose]{--bg:#fff0f6;--card:#fff;--text:#3a0d24;--mut:#8f6277;--line:#fbd9e7;--hdr:#5c0f33;--hdrt:#fff;--acc:#e11d74;--acc2:#ff7ab6;--soft:#ffe3ef;--inp:#fff6fa;--ok:#10b981;--bad:#be123c;--okbg:#ecfdf5}
+[data-theme=midnight]{--bg:#0a0f1f;--card:#131a31;--text:#eaf0ff;--mut:#8d98b8;--line:#212b4a;--hdr:#0a0f1f;--hdrt:#fff;--acc:#7c9cff;--acc2:#b388ff;--soft:#1a2548;--inp:#192140;--ok:#34d399;--bad:#fb7185;--okbg:#0c2a26}
+[data-theme=aurora]{--bg:#070b16;--card:#101828;--text:#e8f6ff;--mut:#86a0b8;--line:#1b2a40;--hdr:#070b16;--hdrt:#fff;--acc:#22d3ee;--acc2:#a855f7;--soft:#0f2a3a;--inp:#162236;--ok:#34d399;--bad:#fb7185;--okbg:#0a2a26}
+[data-theme=gold]{--bg:#0b0907;--card:#17130c;--text:#f7edd5;--mut:#a89870;--line:#2a2315;--hdr:#0b0907;--hdrt:#ffe9ad;--acc:#f5b301;--acc2:#ffd76a;--soft:#2a2108;--inp:#1f1a10;--ok:#4ade80;--bad:#f87171;--okbg:#10260f}
+[data-theme=gold] :is(.btn:not(.sec):not(.dan),.seg button.on,.cp.on,.ic,.av,.di.on .e,.cal button.sl,.vl-bar button.on){color:#1a1200}
+[data-theme=ios] header,[data-theme=classic] header{box-shadow:0 1px 0 var(--line)}
+html,body{font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text','Plus Jakarta Sans','Inter',system-ui,Roboto,sans-serif;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+body::before{background:radial-gradient(700px 300px at 95% -60px,color-mix(in srgb,var(--acc) 17%,transparent),transparent 70%),radial-gradient(600px 300px at -10% 105%,color-mix(in srgb,var(--acc2) 13%,transparent),transparent 70%)!important}
+/* header */
+header{border-radius:0 0 28px 28px;border-bottom:0!important;box-shadow:0 12px 28px -20px color-mix(in srgb,var(--acc) 70%,transparent)}
+.hb{border-radius:15px;transition:transform .35s var(--spring)}
+.ht b{font-size:16px;letter-spacing:-.02em}
+h2.t{font-size:26px!important;letter-spacing:-.7px!important;font-weight:800}
+/* surfaces */
+.card{border-radius:26px!important;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 28px -16px rgba(0,0,0,.18)!important;padding:16px!important}
+.task{border-radius:20px!important;border-left-width:0!important;box-shadow:inset 4px 0 0 var(--c,var(--acc)),0 6px 16px -12px rgba(0,0,0,.2);transition:transform .4s var(--spring),background .3s}
+.stat{border-radius:18px!important;border:0!important;background:linear-gradient(150deg,color-mix(in srgb,var(--t,var(--acc)) 16%,var(--card)),var(--card))!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--t,var(--acc)) 22%,transparent)}
+.stat:nth-child(4n+1){--t:#6366f1}.stat:nth-child(4n+2){--t:#ec4899}.stat:nth-child(4n+3){--t:#f59e0b}.stat:nth-child(4n+4){--t:#10b981}
+.stat b{background:linear-gradient(135deg,var(--t,var(--acc)),color-mix(in srgb,var(--t,var(--acc)) 60%,var(--text)));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:21px}
+.chip{border:0;background:color-mix(in srgb,var(--acc) 10%,var(--inp))}
+.chip.ok{background:var(--okbg)}.chip.bad{background:color-mix(in srgb,var(--bad) 13%,transparent)}.chip.acc{background:var(--soft)}
+.ic,.av{border-radius:14px;box-shadow:0 8px 16px -10px var(--acc)}
+/* controls */
+.btn{border-radius:16px!important;min-height:46px;padding:11px 18px;font-size:13.5px;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 10px 22px -12px var(--acc)!important;transition:transform .4s var(--spring),filter .2s,opacity .2s!important}
+.btn.sec{box-shadow:none!important}.btn.sm{min-height:34px;border-radius:12px!important;padding:6px 12px}
+.btn:active{transform:scale(.95)!important}
+.ib{border-radius:12px;transition:transform .35s var(--spring)}
+:is(.hb,.ib,.cp,.th,.tp,.di,.th-it,.seg button,.q-opt,.ck):active{transform:scale(.94)}
+.task:active,.th-it:active{transform:scale(.975)}
+input,select,textarea{border-radius:14px!important}
+.seg{background:color-mix(in srgb,var(--mut) 14%,transparent)!important;border-radius:15px!important;padding:3px!important}
+.seg button{border-radius:12px!important;transition:background .35s var(--spring),color .2s,box-shadow .35s,transform .35s var(--spring)}
+.seg button.on{box-shadow:0 6px 14px -6px var(--acc)!important}
+.cp{border-radius:99px;transition:transform .35s var(--spring),background .25s}
+.bar{height:10px;border-radius:99px}.bar i{border-radius:99px;position:relative;overflow:hidden;transition:width .9s var(--spring)}
+.bar i::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-100%);animation:shine 2.2s ease-in-out 2}
+@keyframes shine{to{transform:translateX(100%)}}
+/* iOS switch */
+.sw{width:52px!important;height:32px!important;background:color-mix(in srgb,var(--mut) 30%,transparent)!important;transition:background .35s var(--spring)!important}
+.sw::after{top:2px!important;left:2px!important;width:28px!important;height:28px!important;transition:transform .45s var(--bounce)!important;box-shadow:0 3px 8px rgba(0,0,0,.28)!important}
+.sw.on{background:var(--ok)!important}.sw.on::after{transform:translateX(20px)!important}
+.ck{border-radius:50%!important;transition:transform .35s var(--bounce),background .25s,border-color .25s}
+.task.done .ck{animation:pop .5s var(--bounce)}
+@keyframes pop{0%{transform:scale(.5)}55%{transform:scale(1.3)}100%{transform:scale(1)}}
+/* motion */
+.wrap{animation:iosIn .55s var(--spring) both!important}
+@keyframes iosIn{from{opacity:0;transform:translate3d(0,18px,0) scale(.985)}to{opacity:1;transform:none}}
+.nav-stg .wrap>*:nth-child(-n+9){animation:iosIn .6s var(--spring) both;animation-delay:calc(var(--i,0)*45ms)}
+.sheet{border-radius:30px 30px 0 0!important;transition:transform .55s var(--spring)!important}.sheet.full{border-radius:0!important}
+.sb{transition:opacity .35s!important}
+#drawer{transition:transform .5s var(--spring)!important;border-radius:0 28px 28px 0}
+#drawer .di{border-radius:16px}
+#toast{border-radius:18px!important;transition:transform .5s var(--bounce),opacity .3s!important;background:color-mix(in srgb,#111827 92%,var(--acc))}
+.rp{display:none!important}
+#main{overscroll-behavior-y:contain}
+html.tswap *{transition:background-color .5s ease,border-color .5s ease,color .4s ease,box-shadow .5s ease,fill .5s!important}
+/* theme picker */
+.tp-sec{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 2px 8px}
+.tp-g{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tp{position:relative;cursor:pointer;border-radius:20px;padding:6px 6px 8px;background:var(--inp);border:2px solid transparent;text-align:center;transition:transform .4s var(--spring),border-color .3s,box-shadow .3s}
+.tp.on{border-color:var(--acc);box-shadow:0 10px 22px -12px var(--acc)}
+.tp.on::after{content:'✓';position:absolute;top:-7px;right:-5px;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;font-weight:900;display:grid;place-items:center;animation:pop .45s var(--bounce)}
+.tp-p{height:64px;border-radius:14px;position:relative;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(128,128,128,.2)}
+.tp-p i{position:absolute;left:8px;right:8px;top:10px;height:18px;border-radius:7px}
+.tp-p b{position:absolute;left:8px;width:46%;bottom:9px;height:14px;border-radius:99px}
+.tp-p u{position:absolute;right:8px;bottom:9px;width:14px;height:14px;border-radius:50%}
+.tp span{display:block;font-size:11.5px;font-weight:800;margin-top:7px}
+.tp em{display:block;font-style:normal;font-size:9.5px;color:var(--mut);font-weight:700}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* ===== v6.1: fresh drawer + inner polish ===== */
+#drawer{width:min(344px,89vw)!important;border-radius:0 30px 30px 0!important}
+#drawer .dm{padding:4px 0 12px!important;-webkit-mask-image:none!important;mask-image:none!important}
+.dh2{margin:calc(env(safe-area-inset-top) + 12px) 12px 0;padding:16px;border-radius:26px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;position:relative;overflow:hidden;flex:none;box-shadow:0 14px 26px -16px var(--acc)}
+.dh2::after{content:'';position:absolute;right:-34px;top:-38px;width:130px;height:130px;border-radius:50%;background:rgba(255,255,255,.16);pointer-events:none}
+.dh2 .r{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.dh2 .av{width:50px;height:50px;border-radius:17px;background:rgba(255,255,255,.26)!important;font-size:21px;box-shadow:none}
+.dh2 .nm{min-width:0;flex:1}.dh2 .nm b{display:block;font-size:17px;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dh2 .nm small{display:block;opacity:.88;font-size:11.5px;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh2 .x{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.24);color:inherit;font-size:15px;cursor:pointer;transition:transform .35s var(--spring)}.dh2 .x:active{transform:scale(.88)}
+.dh2 .st{display:flex;gap:8px;margin-top:14px;position:relative;z-index:1}
+.dh2 .st div{flex:1;background:rgba(255,255,255,.2);border-radius:15px;padding:9px 4px;text-align:center;font-size:9.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.dh2 .st b{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:1px}
+[data-theme=gold] .dh2,[data-theme=gold] .dq .dt{color:#1a1200}
+.dsr2{padding:12px 12px 4px}.dsr2 input{width:100%;padding:12px 16px;border-radius:99px!important;background:var(--inp);border:1px solid transparent}
+.dq{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:8px 12px 2px}
+.dt-sec{font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--mut);padding:14px 18px 7px}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px}
+.dt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:18px;background:var(--inp);font-size:12.5px;font-weight:700;cursor:pointer;min-width:0;letter-spacing:-.01em;transition:transform .4s var(--spring),background .25s,box-shadow .25s;animation:dtIn .55s var(--spring) backwards;animation-delay:calc(var(--i,0)*20ms + 50ms)}
+.dt b{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-size:17px;flex:none;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 8px 14px -8px var(--g1)}
+.dt span{flex:1;min-width:0;line-height:1.2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dt.on{background:color-mix(in srgb,var(--g1) 15%,var(--card));box-shadow:inset 0 0 0 2px var(--g1)}
+.dt:active{transform:scale(.93)}
+@keyframes dtIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.9)}to{opacity:1;transform:none}}
+.dq .dt{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;min-height:88px;border-radius:24px;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));font-size:14px;box-shadow:0 14px 22px -16px var(--g1)}
+.dq .dt b{background:rgba(255,255,255,.26);box-shadow:none;width:38px;height:38px}
+.dq .dt.on{box-shadow:inset 0 0 0 3px rgba(255,255,255,.75),0 14px 22px -16px var(--g1)}
+.dfoot{flex:none;display:flex;gap:10px;padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);border-top:1px solid var(--line)}
+.dfoot .dt{flex:1;animation-delay:.3s}.dfoot small{display:block;font-size:10px;color:var(--mut);font-weight:700}
+/* inner screens */
+.wrap>.card:first-child{background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 13%,var(--card)),var(--card) 62%)!important}
+.l,label.l{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin:14px 4px 6px}
+input,select,textarea{min-height:46px;background:var(--inp)!important;border:1px solid transparent!important;padding:11px 14px}
+textarea{min-height:90px}
+input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;background:var(--card)!important}
+.card>b:first-child,.card>.row>b:first-child{font-size:15px;letter-spacing:-.015em}
+.empty{border:2px dashed color-mix(in srgb,var(--acc) 28%,transparent)!important;border-radius:28px!important;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 7%,transparent),transparent)!important;padding:34px 18px!important}
+.fab{width:46px;height:46px;border-radius:16px!important;box-shadow:0 10px 22px -10px rgba(0,0,0,.35)!important;transition:transform .35s var(--spring)}
+.fab:active{transform:scale(.9)}
+.tm .chip{font-weight:800}
+.task .tt{font-weight:700;letter-spacing:-.012em}
+
+/* ===== v6.2: instant drawer tiles + chat-grade UI everywhere ===== */
+.dt{animation:dtIn .3s var(--spring) backwards!important;animation-delay:calc(var(--i,0)*12ms)!important}
+.dq .dt,.dfoot .dt{animation:none!important}
+#drawer{transition:transform .4s var(--spring)!important}
+/* chat */
+.chat{gap:12px!important;padding:6px 0 14px!important}
+.chat>.cm:nth-last-child(-n+3){animation:msgIn .5s var(--spring) both}
+@keyframes msgIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.97)}to{opacity:1;transform:none}}
+.cm.me .cb{border-radius:22px 22px 6px 22px!important;padding:11px 16px!important;font-size:14.5px!important;line-height:1.45;box-shadow:0 10px 20px -12px var(--acc)}
+.cm.ai .cb{border-radius:22px 22px 22px 6px!important;padding:13px 15px!important;border:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;box-shadow:0 8px 20px -16px rgba(0,0,0,.3)}
+.cav{width:32px!important;height:32px!important;background:linear-gradient(135deg,var(--acc),var(--acc2))!important;border:0!important;font-size:16px!important;box-shadow:0 6px 12px -6px var(--acc)}
+#tOut .spin{width:auto;height:auto;border:0;animation:none;display:inline-block;vertical-align:middle;margin-right:4px}
+#tOut .spin::before{content:'●●●';font-size:9px;letter-spacing:3px;color:var(--acc);animation:dots 1.1s ease-in-out infinite}
+@keyframes dots{50%{opacity:.2}}
+.chat .empty{text-align:center;border-style:solid!important;border-color:transparent!important;background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card))!important;box-shadow:0 14px 30px -20px var(--acc)}
+.chat .empty b{display:block;font-size:19px;letter-spacing:-.02em}
+.sug{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;justify-content:center}
+.sug button{border:0;border-radius:99px;padding:9px 14px;font:700 12px inherit;font-family:inherit;color:var(--acc);background:var(--soft);cursor:pointer;transition:transform .4s var(--spring)}
+.sug button:active{transform:scale(.93)}
+.composer{background:linear-gradient(to bottom,transparent,var(--bg) 24%)!important;border-top:0!important;padding:16px 0 calc(8px + env(safe-area-inset-bottom))!important}
+.composer>.row.wr{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;margin-bottom:8px!important}.composer>.row.wr::-webkit-scrollbar{display:none}
+.composer>.row.wr>*{flex:none}
+.composer .chip{padding:6px 12px!important;font-size:11px!important;border-radius:99px}
+.composer>.row:last-child{background:var(--card);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:30px;padding:6px 6px 6px 8px;gap:2px!important;box-shadow:0 14px 34px -16px rgba(0,0,0,.3)}
+.composer .ib{border:0;background:transparent;min-width:40px;height:40px;border-radius:50%;font-size:18px}
+.composer textarea{border:0!important;background:transparent!important;box-shadow:none!important;min-height:40px!important;padding:10px 6px!important;border-radius:0!important;resize:none}
+.composer #tAsk{width:44px;height:44px;min-height:44px;padding:0;border-radius:50%!important;font-size:18px;transition:transform .4s var(--bounce),opacity .2s!important}
+.composer #tAsk:active{transform:scale(.86)!important}
+/* sheets / forms / options */
+.sh-h{padding:18px 18px 12px}.sh-h b{font-size:19px;letter-spacing:-.02em}.sh-b{padding:0 18px 18px}.sh-f{padding:12px 18px calc(env(safe-area-inset-bottom) + 14px)}
+.q-opt{border-radius:20px!important;padding:13px 15px!important;border-width:1.5px!important;transition:transform .4s var(--spring),border-color .25s,background .25s!important}
+.q-opt:active{transform:scale(.975)}.q-opt.sel{box-shadow:0 10px 20px -14px var(--acc)}
+.pal button{border-radius:13px!important;transition:transform .35s var(--spring)}.pal button:active{transform:scale(.88)}
+.cal button{border-radius:14px!important;transition:transform .35s var(--spring),background .25s}.cal button:active{transform:scale(.88)}
+.card .row.sp[data-a]{border-radius:18px!important;transition:transform .4s var(--spring)}.card .row.sp[data-a]:active{transform:scale(.975)}
+.rich table{border-radius:14px;overflow:hidden;border-collapse:separate;border-spacing:0}
+.rich pre,.rich code{border-radius:12px}
+
+/* ===== v6.3: hero headers for every screen + premium details ===== */
+.wrap>.card:first-child:has(>.row.sp>div>h2.t){background:linear-gradient(135deg,var(--acc),var(--acc2))!important;border:0!important;border-radius:32px!important;padding:22px 18px 18px!important;position:relative;overflow:hidden;box-shadow:0 20px 34px -20px var(--acc)!important;color:#fff}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)::before{content:'';position:absolute;right:-40px;top:-50px;width:170px;height:170px;border-radius:50%;background:rgba(255,255,255,.15);pointer-events:none}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)::after{content:'';position:absolute;left:-30px;bottom:-60px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.1);pointer-events:none}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)>*{position:relative;z-index:1}
+.wrap>.card:first-child>.row.sp>div .eyebrow{display:inline-block;color:#fff;background:rgba(255,255,255,.22);padding:4px 11px;border-radius:99px;margin-bottom:9px;letter-spacing:.07em}
+.wrap>.card:first-child>.row.sp>div h2.t{color:#fff!important;-webkit-text-fill-color:#fff;font-size:30px!important;line-height:1.08;letter-spacing:-.9px!important}
+.wrap>.card:first-child>.row.sp>div .sub{color:rgba(255,255,255,.9);font-size:12.5px;margin-top:7px;line-height:1.4}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t) .btn:not(.dan){background:rgba(255,255,255,.24)!important;color:#fff!important;box-shadow:none!important}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t) .btn.dan{box-shadow:none!important}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.mt .seg,.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.seg{background:rgba(255,255,255,.2)!important}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.mt .seg button,.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.seg button{color:rgba(255,255,255,.88)}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.mt .seg button.on,.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.seg button.on{background:#fff!important;color:var(--acc)!important;box-shadow:0 8px 16px -8px rgba(0,0,0,.35)!important}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t)>.mt .chip{background:rgba(255,255,255,.22);color:#fff}
+[data-theme=gold] .wrap>.card:first-child:has(>.row.sp>div>h2.t),[data-theme=gold] .wrap>.card:first-child>.row.sp>div :is(h2.t,.sub,.eyebrow){color:#1a1200!important;-webkit-text-fill-color:#1a1200}
+[data-theme=gold] .wrap>.card:first-child:has(>.row.sp>div>h2.t) .btn:not(.dan){color:#1a1200!important}
+.wrap>.card:not(:first-child)>b:first-child::before,.wrap>.card:first-child:not(:has(>.row.sp>div>h2.t))>b:first-child::before{content:'';display:inline-block;width:4px;height:15px;border-radius:4px;background:linear-gradient(var(--acc),var(--acc2));margin-right:8px;vertical-align:-3px}
+.nav-stg .wrap>*{will-change:transform,opacity}
 </style>
 </head>
 <body>
@@ -507,6 +709,7 @@ const SVGRULES=`DIAGRAM RULES (very important): Whenever a concept is visual (fo
 const solSys=l=>`You are a patient, highly experienced senior JEE (Main + Advanced) teacher who explains like a private tutor sitting next to the student. Write in ${langName(l)}. Be DETAILED and thorough — never give a skeletal or one-line answer; explain the why behind every step, name every formula/law you use, and mention the underlying theory in enough depth that a weak student can follow without a textbook. Use Markdown with clear structure and tables where they help. All maths in LaTeX: inline $...$ and display $$...$$ — never plain-text pseudo-maths or stray symbols. Chemistry with \\ce{...}. Use these "##" headings in this order, skipping only the ones that are truly not relevant: ## 🎯 Question Understanding (restate in own words, what is asked, what is hidden) ; ## 💡 Concept Used (full short theory of the concept: definition, conditions of validity, key relations — use :::definition / :::law / :::concept blocks if useful) ; ## 📋 Given ; ## 🖼️ Diagram / FBD (draw it whenever the problem or concept is visual — see diagram rules) ; ## 📐 Formula (each formula in a :::formula block with the meaning of every symbol) ; ## 🪜 Step-by-Step Solution (numbered, each step explained in words AND maths, with reasons) ; ## 🧮 Calculation (show arithmetic explicitly, with units) ; ## ✅ Final Answer (bold, clear, with units and which option if MCQ) ; ## 🔁 Alternate Method (if a faster or different method exists) ; ## ⚠️ Common Mistake (what students usually get wrong and why) ; ## ⚡ Shortcut / Exam Tip (only if mathematically valid) ; ## 🧩 Related Concepts to Revise ; ## 📊 Difficulty & Exam Relevance (clearly an estimate, not an official classification). Double-check every calculation before the final answer. Never claim a question is from an official past paper unless the student says so. If the image/text is unreadable, say so instead of guessing. For general concept questions ("explain…", "what is…") give a full textbook-quality explanation with definitions, derivation where relevant, formulas, a worked example and diagrams. ${SVGRULES}`;
 const thSys=(l,mode)=>`You are a senior JEE (Main + Advanced) faculty and textbook author with 20 years of experience. Write in ${langName(l)}. Output Markdown ONLY (no preamble, no closing chat). All maths in LaTeX: inline $...$ and display $$...$$; chemistry with \\ce{...}. Be accurate — never invent facts, constants or results; if unsure, leave it out. Use these special blocks (each starts with a line ":::type Title" and ends with a line ":::"): :::definition, :::concept, :::formula, :::law, :::example, :::steps (derivations), :::summary, :::note. Use "##" for sections, "###" for sub-sections, tables for comparisons, bullet lists for points.
 ${mode==='theory'?`MODE = DETAILED THEORY (a complete digital textbook chapter, long and rich, roughly 3500–5000 words; completeness matters more than brevity). COVERAGE RULE (most important): BEFORE writing, silently list EVERY sub-topic of this chapter in the full JEE Main + Advanced syllabus (NCERT 11/12 + standard coaching/HC Verma/Cengage-level coverage), including small, 'minor' and rarely-asked ones. Then cover ALL of them in teaching order — never skip, merge away or postpone a topic, never write 'etc.' or 'baaki khud padho'. Each sub-topic gets its own "##" section with explanation, formulas and an example. TEACHING STYLE (like H.C. Verma's Concepts of Physics): explain like a patient teacher, not a formula sheet. For every sub-topic go in this order: (1) a short real-life or experiment-based intuition, (2) the idea built step by step from basics, (3) WHY the formula is true before stating it, (4) the physical meaning of every symbol, sign convention, unit and dimension, (5) worked examples from easy to hard, each with the reasoning behind every step (not just calculations). Keep sentences short and simple so a student understands on the first read. LANGUAGE RULE: write ALL explanations, reasoning and headings in the requested language only (and keep the same language throughout); keep formulas, symbols and standard technical terms in English/LaTeX. Structure: ## 📘 Chapter Overview (what it covers, why it matters, JEE weightage as an estimate, prerequisite topics) ; then one "##" section per sub-topic in the correct teaching order, each containing: clear explanation from basics, :::definition blocks for every key term, :::law / :::formula blocks for every result with all symbols explained, full step-by-step :::steps derivations of the important formulas (do not skip algebra), conditions & limitations, comparison tables where relevant, and at least 1–2 :::example worked problems per sub-topic (JEE Main level and JEE Advanced level, fully solved with reasoning) ; include a diagram (SVG) for EVERY sub-topic that has anything visual — aim for 4–8 diagrams in total ; then ## ⚠️ Common Mistakes & Misconceptions ; ## ⚡ Tricks, Shortcuts & Exam Tips ; ## 🎯 Typical JEE Question Patterns (what is usually asked and how to approach it) ; ## 🧠 Quick Revision Summary (:::summary block) ; ## ✅ Self-Check Questions (8–10 conceptual questions without answers) ; ## 📋 Coverage Checklist (a tick-list of every sub-topic of the chapter that this write-up covered).`:`MODE = SHORT NOTES (a crisp but COMPLETE revision sheet a student can read in 10–15 minutes before an exam, roughly 1500–2200 words). COVERAGE RULE: first silently list EVERY sub-topic of this chapter in the full JEE Main + Advanced syllabus (including minor ones) and give EACH at least a compact block of definition + all its formulas + one-line trick — no topic may be left out, never write 'etc.'. Keep it crisp (bullets, tables, formula blocks) but complete. Structure: ## 🔑 Key Concepts (one-line definitions as bullets or :::definition blocks) ; ## 📐 All Important Formulas (grouped by sub-topic, each in $$ $$ or :::formula with a short meaning of every symbol, plus units/dimensions where useful) ; ## 🖼️ Must-Know Diagrams (1–2 labeled SVG diagrams of the most important figures/graphs/structures) ; ## 📊 Comparison / Data Tables ; ## 🧠 Memory Tricks & Mnemonics ; ## ⚠️ Common Traps ; ## ⚡ Exam Shortcuts ; ## 🔁 Last-Minute Checklist (:::summary block of the 10 most important points) ; ## 📋 Topics Covered (one line listing every sub-topic included).`}
+${'\nCLARITY & CALM STYLE: keep the page uncluttered and easy to scan. Short paragraphs (max 3-4 lines), one idea per paragraph, bold only the key term on first use. Use at most one block per idea (do not stack :::note under every paragraph). Every ##/### heading should be plain and descriptive. Put the single most important takeaway of each section in a :::summary or :::formula block, not in many coloured boxes. SVG diagrams must be minimal: white background, thin dark strokes, ONE accent colour (#4457d6) and grey, clear labels, no decorative fills.\n'}
 ${SVGRULES}`;
 const RAW={};
 function solCard(raw){const id=uid();RAW[id]=raw;return`<div class="sol">${rich(raw)}</div><div class="row wr mt"><button class="btn sec sm" data-a="copyRaw" data-id="${id}">📋 Copy solution</button><button class="btn sec sm" data-a="copyFx" data-id="${id}">∑ Copy formulas</button></div>`}
@@ -1160,6 +1363,7 @@ A.cancelPlan=()=>{if(window._planCtl)window._planCtl.abort();closeOv()};
 A.savePlanTasks=()=>{const p=window._todayPlan;if(!p||!Array.isArray(p.tasks))return; p.tasks.forEach(t=>D.tasks.push({id:uid(),title:String(t.title||'Study task').slice(0,140),text:String(t.title||'Study task').slice(0,140),date:today(),done:false,minutes:Math.max(5,Math.min(600,num(t.minutes)||30)),source:'ai-plan'}));save();closeOv();toast('Plan tasks saved');go('todo')};
 const _home=R.home;
 R.home=function(){let h=_home();const due=D.revs.filter(r=>!r.done&&r.date<=today());const backupAge=D.prof.lastExportAt?Date.now()-D.prof.lastExportAt:Infinity;const notice=`<div class="card"><b>🔔 Spaced revisions</b><div class="sub">${due.length?due.length+' due or overdue revision(s).':'No revisions due today.'}</div><button class="btn sec mt8" data-a="navTo" data-s="revision">Open Revision Planner</button></div>${backupAge>7*864e5?`<div class="card"><b>💾 Weekly backup reminder</b><div class="sub">Last backup: ${D.prof.lastExportAt?fd(dstr(new Date(D.prof.lastExportAt))):'Never'}.</div><button class="btn mt8" data-a="exp">Export backup now</button></div>`:''}`;return h.replace('<div class="wrap">','<div class="wrap">'+notice)};
+A.clPeek=async()=>{if(!CL.user)return toast('Pehle Settings me Cloud login karo','err');sheet('☁️ Cloud check','<div id="cpk"><span class="spin"></span> Cloud dekh raha hoon…</div>',{});try{const r=await pull(),o=$('#cpk');if(!o)return;if(!r){o.innerHTML='<b>❌ Is account me cloud data nahi mila.</b><div class="sub mt8">Ya to is email se kabhi sync nahi hua, ya khaali data cloud ko overwrite kar gaya. Check karo ki sahi email/Google account se login ho.</div><div class="sub mt8">Account: '+esc(CL.user.email||'')+'</div>';return}o.innerHTML=`<div class="card"><b>☁️ Cloud me ye mila</b><div class="sub">Saved: ${esc(when(r.meta.at))}</div><div class="sub">${esc(summ(r.obj))} · ${(r.obj.chaps||[]).length} chapters · ${Object.keys(r.obj.prog||{}).length} study days · ${(r.obj.revs||[]).length} revisions</div></div><button class="btn blk" data-a="clRestore">Ye data is phone par laao</button><div class="sub mt8">Account: ${esc(CL.user.email||'')}</div>`}catch(e){const o=$('#cpk');if(o)o.innerHTML='❌ '+esc(e.message)}};
 const _settings=R.settings;
 R.settings=function(){let h=_settings();const marker='<div class="card"><b>📲 Install</b>';const extra=`<div class="card"><b>💾 Backup settings</b><div class="sub">Last backup: ${D.prof.lastExportAt?fd(dstr(new Date(D.prof.lastExportAt))):'Never'}</div><div class="row sp mt8"><span>Auto-download backup every Sunday when app opens</span><button class="sw ${D.prof.autoBackupSunday?'on':''}" data-a="autoBackup"></button></div></div>`;return h.replace(marker,extra+marker)};
 A.autoBackup=()=>{D.prof.autoBackupSunday=!D.prof.autoBackupSunday;save();refresh()};
@@ -2188,7 +2392,7 @@ async function reconcile(manual){
   if(!meta){if(has())await push();else{setLm({uid:CL.user.uid,signedIn:true});mark('Cloud khaali hai — data add karoge to apne aap save hoga')}return}
   if(!same){if(!has()){await applyCloud(await pull());return}await conflict('Is account me pehle se cloud data hai aur is phone me bhi data hai.');return}
   if(meta.gen!==l.gen){if(!dirty){await applyCloud(await pull());return}await conflict('Cloud me naya data hai, aur is phone par bhi naye changes hain.');return}
-  if(dirty||manual)await push();else mark('Up to date ✓');
+  if((dirty||manual)&&!has()&&meta.size>3000){await conflict('Is phone ka data khaali dikh raha hai par cloud me data hai — isliye cloud overwrite nahi kiya.');return}if(dirty||manual)await push();else mark('Up to date ✓');
 }
 async function conflict(why){
   const res=await pull();if(!res){await push();return}
@@ -2207,7 +2411,7 @@ function touch(){
   if(!CL.user||!CL.ready||CL.hold)return;clearTimeout(tm);
   tm=setTimeout(()=>{if(Date.now()-(lm().lastAt||0)<60000){touch();return}autoPush()},30000);
 }
-async function autoPush(){try{if(CL.busy||CL.hold||!CL.user)return;if(hsh(ser())===lm().hash)return;await push()}catch(e){mark('Sync fail: '+e.message)}}
+async function autoPush(){try{if(CL.busy||CL.hold||!CL.user)return;if(hsh(ser())===lm().hash)return;if(!has())return;await push()}catch(e){mark('Sync fail: '+e.message)}}
 const _save=save;save=function(){_save.apply(this,arguments);touch()};
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&CL.user&&CL.ready&&!CL.hold){clearTimeout(tm);autoPush()}});
 window.addEventListener('online',()=>{if(CL.user&&CL.ready&&!CL.hold)autoPush()});
@@ -2257,6 +2461,7 @@ function card(){
   if(!u)return`<div class="card"><b>☁️ Cloud account</b><div class="sub mt8">Login karo — data cloud me safe rahega aur kisi bhi phone par wapas aa jayega.${l.signedIn&&!CL.ready?' <i>(login check ho raha hai…)</i>':''}</div><button class="btn blk mt8" data-a="clLogin">Login / Create account</button></div>`;
   return`<div class="card"><b>☁️ Cloud account</b><div class="sub mt8" style="overflow-wrap:anywhere">Signed in: <b>${esc(u.email||'Google account')}</b></div><div class="sub" id="cl_status">${esc(CL.msg||(l.lastAt?'Last synced '+when(l.lastAt):'Not synced yet'))}</div><div class="row wr mt8" style="gap:8px"><button class="btn sm" data-a="clSync">↻ Sync now</button><button class="btn sec sm" data-a="clRestore">⬇ Restore from cloud</button><button class="btn sec sm" data-a="clOut">Sign out</button></div><a class="lk" data-a="clWipe" style="display:block;margin-top:10px;font-size:11px;color:var(--bad)">Delete my cloud data</a></div>`;
 }
+A.clPeek=async()=>{if(!CL.user)return toast('Pehle Settings me Cloud login karo','err');sheet('☁️ Cloud check','<div id="cpk"><span class="spin"></span> Cloud dekh raha hoon…</div>',{});try{const r=await pull(),o=$('#cpk');if(!o)return;if(!r){o.innerHTML='<b>❌ Is account me cloud data nahi mila.</b><div class="sub mt8">Ya to is email se kabhi sync nahi hua, ya khaali data cloud ko overwrite kar gaya. Check karo ki sahi email/Google account se login ho.</div><div class="sub mt8">Account: '+esc(CL.user.email||'')+'</div>';return}o.innerHTML=`<div class="card"><b>☁️ Cloud me ye mila</b><div class="sub">Saved: ${esc(when(r.meta.at))}</div><div class="sub">${esc(summ(r.obj))} · ${(r.obj.chaps||[]).length} chapters · ${Object.keys(r.obj.prog||{}).length} study days · ${(r.obj.revs||[]).length} revisions</div></div><button class="btn blk" data-a="clRestore">Ye data is phone par laao</button><div class="sub mt8">Account: ${esc(CL.user.email||'')}</div>`}catch(e){const o=$('#cpk');if(o)o.innerHTML='❌ '+esc(e.message)}};
 const _settings=R.settings;
 R.settings=function(){const h=_settings(),mk='<div class="card"><b>💾 Backup settings</b>';return h.includes(mk)?h.replace(mk,card()+mk):h+card()};
 
@@ -2698,7 +2903,639 @@ A.roastTest=async()=>{if(!('Notification' in window))return toast('Is browser me
 if(Notification.permission!=='granted')return toast('Pehle notification permission allow karo','err');const m=roastPick(['m','a','n'][Math.floor(Math.random()*3)]);notify(m.title,m.body);toast('🔥 '+m.title)};
 const _rs=R.settings;R.settings=function(){const h=_rs(),on=D.prof.roastOn!==false,mk='<div class="card"><b>Preferences &amp; Feedback</b>',
 card=`<div class="card"><b>😈 Roast Notifications</b><div class="sub">Din me sirf 3 baar (subah ~9, dopahar ~3, raat ~9) — pending task, revision, backlog aur study hours par funny roast.</div><div class="row sp mt8"><div><b style="font-size:12.5px">Roast notifications</b><div class="sub">${'Notification' in window?'Permission: '+Notification.permission:'Browser support nahi'}</div></div><button class="sw ${on?'on':''}" data-a="roastTog"></button></div><div class="row wr mt8"><button class="btn sm" data-a="roastTest">🔥 Test roast</button><button class="btn sec sm" data-a="askNotif">Notifications allow karo</button></div><div class="sub mt8">App open ya background me ho tab aate hain. Poori tarah band app me bhejne ke liye server push chahiye.</div></div>`;
-return h.includes(mk)?h.replace(mk,card+mk):h+card};
+const dg=`<div class="card"><b>⚡ AI speed check</b><div class="sub">AI slow lage to dabao — har model ka asli response time dikhata hai aur sabse tez model select kar sakte ho.</div><div class="row wr mt8"><button class="btn sm" data-a="aiDiag">⚡ Speed test</button><button class="btn sec sm" data-a="aiReset">Reset AI queue</button></div><div id="aiDiag" class="sub mt8"></div></div>`;const rc=`<div class="card"><b>🛟 Data recovery</b><div class="sub">App ab apne aap daily safety snapshots rakhta hai (is browser me). Cloud me kya hai wo bhi yahin se dekh sakte ho.</div><div class="row wr mt8"><button class="btn sm" data-a="snList">🛟 Snapshots dekho</button><button class="btn sec sm" data-a="clPeek">☁️ Cloud me kya hai?</button></div><div id="snList" class="mt8"></div></div>`;return h.includes(mk)?h.replace(mk,card+rc+dg+mk):h+card+rc+dg};
+
+/* ---------- Flashcards: fast Samarth AI generation + colourful 3D review ---------- */
+const _rf=R.flashcards;R.flashcards=()=>_rf().replace('<div id="fcStatus" class="sub mt8"></div>','<div id="fcStatus" class="sub mt8">'+fxJUi()+'</div>').replace('✨ Generate with Gemini','✨ Generate with Samarth AI').replace('Generate 15–30 cards from a chapter or Theory note.','Detailed, PYQ-based flashcards — fast, in parallel.');
+const FXK={formula:['📐','Formula','#4f46e5','#06b6d4'],definition:['📖','Definition','#059669','#84cc16'],concept:['💡','Concept','#f97316','#ec4899'],trap:['⚠️','Trap','#dc2626','#f59e0b'],pyq:['🎯','PYQ Special','#7c3aed','#ec4899']};
+const FXB=[['formulas, laws, derived results and definitions (kind: formula or definition)','formula, definition'],['the MOST repeated JEE Main + Advanced PYQ concepts and standard PYQ question patterns of this chapter with the quick method for each — one card per high-yield point (kind: pyq or concept)','pyq, concept'],['common mistakes, traps, exceptions, unit/sign pitfalls that PYQs test, plus quick shortcuts (kind: trap or concept)','trap, concept']];
+const FXJ={run:false,got:0,fin:0,tot:0,name:'',ctl:null,final:'',msg:''};
+function fxJUi(){return FXJ.run?`<span class="spin"></span> Background me ban rahe hain… <b>${FXJ.got}</b> ready · ${FXJ.fin}/${FXJ.tot} <button class="btn sec sm" data-a="fcCancel">Cancel</button><div class="sub mt8">Is screen ya app ke dusre tab par ja sakte ho — ready hote hi notification aayegi.</div>`:FXJ.final}
+function fxPaint(){const s=$('#fcStatus');if(s)s.innerHTML=fxJUi();let b=$('#fxBub');if(!FXJ.run&&!FXJ.msg){b&&b.remove();return}
+if(!b){b=document.createElement('div');b.id='fxBub';b.onclick=()=>{b.remove();FXJ.msg='';go('flashcards')};document.body.appendChild(b)}
+b.innerHTML=FXJ.run?`<span class="spin"></span> 🃏 ${esc(FXJ.name)}: ${FXJ.got} cards · ${FXJ.fin}/${FXJ.tot}`:esc(FXJ.msg)}
+A.fcCancel=()=>{if(FXJ.ctl)FXJ.ctl.abort();FXJ.run=false;FXJ.msg='';FXJ.final='Cancelled.';fxPaint()};
+A.genFlash=async()=>{const ch=$('#fcChap').value,n=+$('#fcN').value,noteId=$('#fcNote').value,st=$('#fcStatus');
+if(FXJ.run)return toast('Ek generation already chal raha hai','err');
+if(!ch)return toast('Choose a chapter first','err');if(!(n>=15&&n<=30))return toast('Choose 15–30 cards','err');if(!D.prof.key)return st.innerHTML=noKey();
+if('Notification' in window&&Notification.permission==='default'){try{Notification.requestPermission()}catch(e){}}
+const c=chap(ch),note=D.theory.find(x=>x.id===noteId),source=(note?note.content:D.theory.filter(x=>x.chap===ch).map(x=>x.content).join('\n\n')).slice(0,6000);
+const ctl=new AbortController(),T=FXB.length,pb=Math.ceil(n/T);Object.assign(FXJ,{run:true,got:0,fin:0,tot:T,name:c.name,ctl,final:'',msg:''});fxPaint();
+const seen=new Set(D.flashcards.filter(x=>x.chap===ch).map(x=>x.front.trim().toLowerCase())),errs=[];
+const sys=`You are a JEE Main + Advanced expert who knows the last 15 years of PYQs. Reply with ONLY a JSON array, no prose. Write in ${langName(D.prof.lang)}; keep formulas in LaTeX ($...$). Never invent facts; mention a PYQ year only if you are sure, otherwise say "JEE PYQ trend".`;
+const one=async b=>{const raw=await aiGen([{role:'user',parts:[{text:`Chapter: ${c.name} (${c.subj}).\nMake exactly ${pb} flashcards. FOCUS: ${b[0]}.\nEach item: {"front": one clear exam-style question/prompt, "back": DETAILED answer in 3-5 short lines separated by \\n: (1) direct answer, (2) formula/steps with LaTeX, (3) quick example, condition or units, "hint": 6-12 word nudge, "pyq": one line on how and how often JEE asks this (Low/Medium/High), "kind": one of ${b[1]}, "imp": 1-3 (3 = very frequently asked in PYQs)}.\nPrioritise the highest-weightage, most-repeated PYQ points. No duplicates.\nStudent's notes (may be empty; use your own syllabus knowledge too):\n${source}`}]}],{sys,json:true,signal:ctl.signal,think:0,max:3500,timeout:60000});
+let arr=parseJ(raw);if(arr&&!Array.isArray(arr))arr=arr.cards||arr.flashcards||Object.values(arr).find(Array.isArray);if(!Array.isArray(arr))throw Error('invalid');return arr};
+const run=async b=>{try{let arr;try{arr=await one(b)}catch(e){if(ctl.signal.aborted)throw e;await aiSleep(2000,ctl.signal);arr=await one(b)}
+arr.filter(x=>x&&typeof x.front==='string'&&x.front.trim()&&typeof x.back==='string'&&x.back.trim()&&!seen.has(x.front.trim().toLowerCase())).slice(0,pb+1).forEach(x=>{seen.add(x.front.trim().toLowerCase());FXJ.got++;D.flashcards.push({id:uid(),chap:ch,subj:c.subj,front:x.front.trim(),back:x.back.trim(),hint:String(x.hint||'').slice(0,120),pyq:String(x.pyq||'').slice(0,220),imp:Math.max(1,Math.min(3,+x.imp||2)),kind:FXK[x.kind]?x.kind:'concept',due:today(),interval:1,known:0,seen:0})});save()}
+catch(e){if(!ctl.signal.aborted)errs.push(e.message)}finally{FXJ.fin++;if(!ctl.signal.aborted)fxPaint()}};
+const q=[...FXB];await Promise.all([0,1].map(async()=>{while(q.length&&!ctl.signal.aborted)await run(q.shift())}));
+if(ctl.signal.aborted)return;FXJ.run=false;
+if(!FXJ.got){FXJ.final=`<div class="empty"><b>Cards nahi ban paye</b><p>${esc(errs[0]||'AI ne valid cards nahi diye. Retry karo.')}</p><button class="btn" data-a="genFlash">Retry</button></div>`;FXJ.msg='⚠️ Flashcards nahi ban paye — tap karke retry karo';fxPaint();notify('Flashcards generate nahi hue','Dobara try karo — app khol ke Retry dabao.');return}
+FXJ.final=`✅ <b>${FXJ.got}</b> detailed cards saved for ${esc(c.name)}.`;FXJ.msg=`✅ ${FXJ.got} flashcards ready — tap to open`;fxPaint();
+notify('🃏 Your flashcards are ready!',`${FXJ.got} detailed PYQ-based cards for ${c.name} taiyaar hain. Review shuru karo!`);if(document.visibilityState==='visible')toast('🃏 Your flashcards are ready!');
+setTimeout(()=>{if(!FXJ.run&&FXJ.msg){FXJ.msg='';fxPaint()}},25000)};
+let FX={cards:[],i:0,ok:0,no:0,busy:false,moved:false};
+const fxK=q=>FXK[q.kind]||FXK.concept;
+function fxFaces(){const q=FX.cards[FX.i],k=fxK(q),cn=$('#fxCard');cn.style.setProperty('--c1',k[2]);cn.style.setProperty('--c2',k[3]);
+$('#fxF').innerHTML=`<div class="fx-chip">${k[0]} ${k[1]}${q.imp>=3?' · 🔥 High-yield':''}</div><div class="fx-q">${rich(q.front)}</div>${q.hint?`<div class="fx-hint">💡 ${esc(q.hint)}</div>`:''}<div class="fx-tap">Tap to flip ↻</div>`;
+$('#fxB').innerHTML=`<div class="fx-chip">✅ Answer</div><div class="fx-a">${rich(q.back)}</div>${q.pyq?`<div class="fx-pyq">🎯 <b>PYQ angle:</b> ${esc(q.pyq)}</div>`:''}`;
+$('#fxPos').textContent=`${FX.i+1} / ${FX.cards.length} · ${chapName(q.chap)}`;$('#fxBar').style.width=(FX.i/FX.cards.length*100)+'%'}
+function fxNext(){if(FX.i>=FX.cards.length)return fxDone();const c=$('#fxCard'),s=$('#fxStage');if(!c)return;c.style.transition='none';c.classList.remove('flip');s.style.transition='none';s.style.transform='';s.style.opacity='';fxFaces();void c.offsetWidth;c.style.transition='';s.classList.remove('fx-in');void s.offsetWidth;s.classList.add('fx-in')}
+function fxDone(){const b=$('#fxMain');if(!b)return;b.innerHTML=`<div class="fx-done"><div class="fx-trophy">🎉</div><h3 style="margin:8px 0 2px">Review complete!</h3><div class="sub">${FX.cards.length} cards revise kiye</div><div class="fx-st"><div style="color:#16a34a"><b>${FX.ok}</b>Know ✓</div><div style="color:#dc2626"><b>${FX.no}</b>Revise again ✕</div></div><div class="sub mt8">"Don't know" wale cards kal phir aayenge.</div><button class="btn blk mt" data-a="fxClose">Done</button></div>`}
+function fxRate(known){const q=FX.cards[FX.i];if(!q||FX.busy)return;FX.busy=true;q.seen=(q.seen||0)+1;q.known=known?((q.known||0)+1):0;const days=known?Math.min(30,Math.max(2,(q.interval||1)*2)):1;q.interval=days;const dt=new Date(today()+'T00:00:00');dt.setDate(dt.getDate()+days);q.due=dstr(dt);known?FX.ok++:FX.no++;save();
+const s=$('#fxStage'),d=known?1:-1;s.style.transition='transform .34s cubic-bezier(.5,0,.9,.6),opacity .34s';s.style.transform=`translateX(${d*125}%) rotate(${d*16}deg)`;s.style.opacity='0';setTimeout(()=>{FX.i++;FX.busy=false;fxNext()},300)}
+function fxBind(){const s=$('#fxStage');if(!s)return;let x0=0,y0=0,dx=0,drag=false;const kb=s.querySelector('.fx-badge.k'),nb=s.querySelector('.fx-badge.n');
+s.addEventListener('touchstart',e=>{if(FX.busy)return;x0=e.touches[0].clientX;y0=e.touches[0].clientY;dx=0;drag=true;FX.moved=false;s.style.transition='none'},{passive:true});
+s.addEventListener('touchmove',e=>{if(!drag)return;dx=e.touches[0].clientX-x0;if(Math.abs(dx)>10)FX.moved=true;if(!FX.moved)return;s.style.transform=`translateX(${dx}px) rotate(${dx/20}deg)`;kb.style.opacity=Math.max(0,Math.min(1,dx/90));nb.style.opacity=Math.max(0,Math.min(1,-dx/90))},{passive:true});
+s.addEventListener('touchend',()=>{if(!drag)return;drag=false;kb.style.opacity=nb.style.opacity=0;if(dx>90)fxRate(1);else if(dx<-90)fxRate(0);else{s.style.transition='transform .35s cubic-bezier(.2,.9,.3,1.3)';s.style.transform=''}setTimeout(()=>{FX.moved=false},60)},{passive:true})}
+A.fcReview=()=>{const t=today(),list=D.flashcards.filter(x=>(!U.fcChap||U.fcChap==='All'||x.chap===U.fcChap)&&(!x.due||x.due<=t));if(!list.length)return toast('No cards due. Choose All chapters or come back later.');
+list.sort((a,b)=>(b.imp||0)-(a.imp||0)||Math.random()-.5);FX={cards:list.slice(0,100),i:0,ok:0,no:0,busy:false,moved:false};
+sheet('🃏 Flashcards',`<div id="fxMain"><div class="fx-top"><span id="fxPos"></span><div class="fx-bar"><i id="fxBar"></i></div></div><div class="fx-stage" id="fxStage"><div class="fx-badge k">✓ KNOW</div><div class="fx-badge n">✕ REVISE</div><div class="fx-card" id="fxCard" data-a="fxFlip"><div class="fx-face fx-f" id="fxF"></div><div class="fx-face fx-b" id="fxB"></div></div></div><div class="g2 mt"><button class="btn dan" data-a="fxRate" data-known="0">✕ Don't know</button><button class="btn" data-a="fxRate" data-known="1">✓ Know it</button></div><div class="sub mt8" style="text-align:center">Tap = flip · swipe right = know · swipe left = revise</div></div>`,{full:true});
+setTimeout(()=>{fxBind();fxNext()},40)};
+A.fxFlip=()=>{if(FX.moved||FX.busy)return;const c=$('#fxCard');c&&c.classList.toggle('flip')};
+A.fxRate=d=>fxRate(+d.known);A.fxClose=()=>{closeOv();refresh()};
+
+/* ---------- AI speed diagnostics ---------- */
+A.aiReset=()=>{AIQ.act=0;AIQ.cool=0;AIQ.last=0;toast('AI queue reset ho gaya');const o=$('#aiDiag');if(o)o.textContent='Queue reset: active 0, cooldown 0.'};
+A.aiDiag=async()=>{const o=$('#aiDiag');if(!o)return;if(!D.prof.key)return o.innerHTML=noKey();
+const q=`Queue active: ${AIQ.act}/3 · cooldown: ${Math.max(0,Math.round((AIQ.cool-Date.now())/1000))}s · flashcard job: ${FXJ.run?'running':'idle'} · selected: ${esc(D.prof.model||'')}`;
+o.innerHTML=`${q}<br><span class="spin"></span> Network check…`;
+const chk=async(u,mode)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);try{await fetch(u,{mode,cache:'no-store',signal:c.signal});clearTimeout(t);return true}catch(e){clearTimeout(t);return false}};
+const viaProxy=D.prof.key==='__proxy__'&&PROXY_URL;
+const [net,gR,pR,pC]=await Promise.all([chk('https://www.gstatic.com/generate_204','no-cors'),chk('https://generativelanguage.googleapis.com/','no-cors'),viaProxy?chk(PROXY_URL,'no-cors'):true,viaProxy?chk(PROXY_URL.replace(/\/$/,'')+'/v1beta/models','cors'):true]);
+const tk=b=>b?'✅':'❌';let hint='';
+if(!net)hint='Internet hi nahi mil raha — Wi-Fi/mobile data check karo.';
+else if(viaProxy&&!pR&&gR)hint='Proxy (workers.dev) tumhare network par block ya down hai, par Google direct chal raha hai. Fix: Settings → AI provider me apni Gemini API key daalo (aistudio.google.com/apikey).';
+else if(viaProxy&&pR&&!pC)hint='Proxy mil raha hai par browser CORS se rok raha hai (file:// / content:// se khola hai). Fix: app ko https link se kholo, ya apni Gemini key daalo.';
+else if(!gR&&!viaProxy)hint='Google API (generativelanguage.googleapis.com) tumhare network par block hai — DNS/VPN/ad-blocker ya Private DNS check karo.';
+const nw=`<div class="mt8">${tk(net)} Internet · ${tk(gR)} Google API${viaProxy?` · ${tk(pR)} Proxy mil raha · ${tk(pC)} Proxy CORS`:''}<br>Mode: ${viaProxy?'Cloudflare proxy':'own API key'} · Page: ${esc(location.protocol)}//${esc(location.host||'(local file)')}</div>${hint?`<div class="mt8" style="font-weight:700">⚠️ ${esc(hint)}</div>`:''}`;
+o.innerHTML=`${q}${nw}<br><span class="spin"></span> Testing models…`;
+const ms=[...new Set([D.prof.model||'gemini-3.5-flash',...(AIQ.avail&&AIQ.avail.length?AIQ.avail:AI_BACKUPS)])].filter(m=>/gemini/.test(m)).slice(0,4);
+const res=await Promise.all(ms.map(async m=>{const t0=Date.now(),c=new AbortController(),to=setTimeout(()=>c.abort(),25000);try{const body={contents:[{role:'user',parts:[{text:'Reply with the single word: ok'}]}],generationConfig:{maxOutputTokens:16,temperature:0}};
+if(/2\.5-flash/.test(m))body.generationConfig.thinkingConfig={thinkingBudget:0};else if(/gemini-3/.test(m))body.generationConfig.thinkingConfig={thinkingLevel:'minimal'};
+const r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(m)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':D.prof.key},body:JSON.stringify(body),signal:c.signal});clearTimeout(to);return{m,ms:Date.now()-t0,st:r.status}}catch(e){clearTimeout(to);return{m,ms:Date.now()-t0,st:c.signal.aborted?'timeout 25s':'network error'}}}));
+const ok=res.filter(x=>x.st===200).sort((a,b)=>a.ms-b.ms);
+o.innerHTML=`${q}${nw}<div class="mt8">${res.map(x=>`<div class="row sp" style="padding:5px 0"><span>${x.st===200?(x.ms<2500?'🟢':x.ms<6000?'🟡':'🔴'):'⚠️'} <b>${esc(x.m)}</b></span><span>${x.st===200?(x.ms/1000).toFixed(1)+'s':esc(String(x.st))}</span>${x.st===200&&x.m!==D.prof.model?`<button class="btn sec sm" data-a="aiUse" data-m="${esc(x.m)}">Use</button>`:''}</div>`).join('')}</div>${ok.length&&ok[0].m!==D.prof.model?`<button class="btn blk mt8" data-a="aiUse" data-m="${esc(ok[0].m)}">⚡ Sabse tez (${esc(ok[0].m)}) use karo</button>`:''}`};
+A.aiUse=d=>{D.prof.model=d.m;save();AIQ.cool=0;toast('Model: '+d.m);A.aiDiag()};
+
+/* ---------- Backup import: current + old-version backups ---------- */
+function bkConvert(o){const n0=Date.now();let k=0;const nid=()=>'c'+(n0+(k++)).toString(36);
+const norm=s=>String(s||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(),SB=s=>/chem/i.test(s)?'Chemistry':/math/i.test(s)?'Maths':'Physics';
+const grpOf=(sub,nm)=>{if(sub==='Physics')return'Physics';if(sub==='Maths')return'Mathematics';const x=norm(nm);return /organic|hydrocarbon|alcohol|amine|aldehyde|haloalkane|biomolecule|polymer|goc|isomer|carbonyl|phenol|ether/.test(x)?'Organic Chemistry':/periodic|bonding|coordination|block|metallurg|hydrogen|inorganic|qualitative/.test(x)?'Inorganic Chemistry':'Physical Chemistry'};
+const d=DEF(),P=d.prof,pick=(a,b)=>a!=null&&a!==''?a:b;
+P.name=pick(o.userName,P.name);P.date=pick(o.target,P.date);P.aim=pick(o.aim,P.aim);P.sub=pick(o.aimSubtitle,P.sub);P.theme=({blackwhite:'bw',blackandwhite:'bw'})[o.theme]||(THEMES.some(x=>x[0]===o.theme)?o.theme:'bw');
+const idm={};const chaps=(o.chapters||[]).map(c=>{const sub=SB(c.subject),id=nid();idm[c.id]=id;return{id,subj:sub,grp:grpOf(sub,c.name),name:String(c.name||'Chapter'),lec:!!c.lecture,theory:false,notes:false,mod:0,dppTotal:8,pyq:0,rev:!!c.revision,conf:0,last:'',next:'',doneOn:''}});
+const find=(nm,sub)=>{const x=norm(nm);if(!x)return null;return chaps.find(c=>c.subj===sub&&(norm(c.name)===x||x.includes(norm(c.name))||norm(c.name).includes(x)))||null};
+const mk=(nm,sub)=>{let c=find(nm,sub);if(!c){c={id:nid(),subj:sub,grp:grpOf(sub,nm),name:String(nm||'Chapter').replace(/\s+(lecture|lec)$/i,''),lec:false,theory:false,notes:false,mod:0,dppTotal:8,pyq:0,rev:false,conf:0,last:'',next:'',doneOn:''};chaps.push(c)}return c};
+const tasks=(o.tasks||[]).map(t=>({id:uid(),title:String(t.name||t.title||'Task'),text:String(t.name||t.title||'Task'),subj:t.subject?SB(t.subject):'Other',date:t.date||'',prio:['Low','Medium','High'].includes(t.priority)?t.priority:'Medium',est:'',done:!!t.done,doneOn:t.done?(t.date||''):''}));
+const prog={};(o.progress||[]).forEach(r=>{if(!r.date)return;prog[r.date]={p:num(r.phys),c:num(r.chem),m:num(r.math),qp:num(r.physQ),qc:num(r.chemQ),qm:num(r.mathQ),notes:r.note||'',diff:'',ach:''}});
+const mocks=(o.mocks||[]).map(m=>({id:uid(),kind:m.exam==='JEE Advanced'?'JEE Advanced':'JEE Main',paper:'—',name:String(m.name||'Mock'),date:m.date||'',p:num(m.phys),c:num(m.chem),m:num(m.math),max:num(m.total)||300,strong:'',weak:'',notes:m.notes||''}));
+const bt=nm=>/dpp/i.test(nm)?'DPP':/pyq/i.test(nm)?'PYQ':/module|question/i.test(nm)?'Module Questions':/revision/i.test(nm)?'Revision':/note|theory/i.test(nm)?'Theory / Notes':'Lecture';
+const backlog=(o.backlogs||[]).map(b=>{const sub=SB(b.subject),c=mk(b.name,sub);return{id:uid(),subj:sub,chap:c.id,type:bt(b.name),prio:'Medium',est:'',target:b.date||'',note:String(b.name||''),status:b.done?'Done':'Pending',doneOn:b.done?(b.date||''):''}});
+const revs=(o.revisions||[]).map(r=>{const c=r.chapterId&&idm[r.chapterId]?chaps.find(x=>x.id===idm[r.chapterId]):find(String(r.name||'').replace(/^(physics|chemistry|maths?)\s*[—-]\s*/i,''),r.name&&/chem/i.test(r.name)?'Chemistry':/math/i.test(r.name||'')?'Maths':'Physics');const sub=c?c.subj:'Physics';return{id:uid(),subj:sub,chap:c?c.id:'',topic:c?'':String(r.name||''),date:r.date||'',done:!!r.done,doneOn:r.done?(r.date||''):''}});
+Object.assign(d,{tasks,prog,chaps,mocks,backlog,revs,errors:[],v2:1});return d}
+C.imp=(d0,el)=>{const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{let j=JSON.parse(String(r.result).replace(/^\uFEFF/,''));if(j&&!j.prof&&j.D&&j.D.prof)j=j.D;if(j&&!j.prof&&j.data&&j.data.prof)j=j.data;
+const cur=j&&j.prof&&Array.isArray(j.chaps),old=j&&!j.prof&&(Array.isArray(j.tasks)||Array.isArray(j.chapters)||j.progress);if(!cur&&!old)throw 0;
+const nd=cur?Object.assign(DEF(),j):bkConvert(j);if(cur)nd.prof=Object.assign(DEF().prof,j.prof);
+const msg=cur?'Replace ALL current data with this backup?':`Purane version ka backup mila ✅ Convert karke import karu?\n${nd.tasks.length} tasks · ${nd.chaps.length} chapters · ${Object.keys(nd.prog).length} study days · ${nd.mocks.length} mocks · ${nd.backlog.length} backlog · ${nd.revs.length} revisions\nIsse abhi ka saara data replace ho jayega.`;
+ask(msg,'Restore',()=>{const keep=D.prof||{};D=nd;if(!cur){['key','model','lang','sound','reduce','pf','ps','pl','target'].forEach(k=>{if(keep[k]!=null&&keep[k]!=='')D.prof[k]=keep[k]})}save();chrome();go('settings');toast('Backup restored ✅')})}catch(e){toast('Invalid backup file','err')}};r.readAsText(f);el.value=''};
+
+
+/* ---------- Safety snapshots (local, daily) ---------- */
+const SN={open:()=>new Promise((res,rej)=>{try{const q=indexedDB.open('mi28snap',1);q.onupgradeneeded=()=>q.result.createObjectStore('s');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}),
+all:async()=>{const db=await SN.open();return new Promise(res=>{const o={},c=db.transaction('s').objectStore('s').openCursor();c.onsuccess=e=>{const x=e.target.result;if(x){o[x.key]=x.value;x.continue()}else{db.close();res(o)}};c.onerror=()=>{db.close();res(o)}})},
+put:async(k,v)=>{const db=await SN.open();return new Promise(res=>{const t=db.transaction('s','readwrite');t.objectStore('s').put(v,k);t.oncomplete=t.onerror=t.onabort=()=>{db.close();res()}})},
+del:async k=>{const db=await SN.open();return new Promise(res=>{const t=db.transaction('s','readwrite');t.objectStore('s').delete(k);t.oncomplete=t.onerror=t.onabort=()=>{db.close();res()}})}};
+const snScore=o=>(o.tasks||[]).length+(o.chaps||[]).length+Object.keys(o.prog||{}).length+(o.mocks||[]).length+(o.errors||[]).length+(o.dpps||[]).length+(o.revs||[]).length+(o.backlog||[]).length;
+async function snapNow(){try{if(!D||snScore(D)<3)return;const all=await SN.all(),k='d:'+today(),old=all[k],sc=snScore(D);
+if(old&&sc<old.score*.6)return;const j=JSON.stringify(D,function(a,v){return(this===D.prof&&a==='key')?undefined:v});await SN.put(k,{t:Date.now(),score:sc,json:j});
+const ks=Object.keys(all).filter(x=>x[0]==='d').sort();if(!all[k])ks.push(k);while(ks.length>12)await SN.del(ks.shift())}catch(e){}}
+setTimeout(snapNow,9000);setInterval(snapNow,20*60000);document.addEventListener('visibilitychange',()=>{if(document.hidden)snapNow()});
+A.snList=async()=>{const o=$('#snList');if(!o)return;o.innerHTML='<span class="spin"></span>';const all=await SN.all(),ks=Object.keys(all).sort().reverse();
+o.innerHTML=ks.length?ks.map(k=>{let x=all[k],ob={};try{ob=JSON.parse(x.json)}catch(e){}return `<div class="row sp" style="padding:7px 0;border-top:1px solid var(--line)"><div style="min-width:0"><b>${esc(k.slice(2))}</b><div class="sub">${(ob.tasks||[]).length} tasks · ${(ob.chaps||[]).length} chapters · ${Object.keys(ob.prog||{}).length} days · ${(ob.mocks||[]).length} mocks</div></div><div class="row"><button class="btn sec sm" data-a="snDl" data-k="${esc(k)}">⬇️</button><button class="btn sm" data-a="snRestore" data-k="${esc(k)}">Restore</button></div></div>`}).join(''):'<div class="sub">Abhi koi snapshot nahi — data add hone ke baad apne aap ban jayega.</div>'};
+A.snRestore=d=>ask('Is snapshot se data restore karein? Abhi ka data replace ho jayega.','Restore',async()=>{const x=(await SN.all())[d.k];if(!x)return toast('Snapshot nahi mila','err');try{const ob=JSON.parse(x.json),key=D.prof&&D.prof.key;D=Object.assign(DEF(),ob);D.prof=Object.assign(DEF().prof,ob.prof||{});if(key)D.prof.key=key;await persist();toast('Restore ho gaya — reload…');setTimeout(()=>location.reload(),600)}catch(e){toast('Snapshot kharab hai','err')}});
+A.snDl=async d=>{const x=(await SN.all())[d.k];if(!x)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x.json],{type:'application/json'}));a.download='samarth-snapshot-'+d.k.slice(2)+'.json';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+})();
+
+/* ===== v6: iOS-style UI, more themes, nav animation ===== */
+(function(){
+const rmo=()=>{try{return RM()}catch(e){return false}};
+/* themes */
+const TP=[['bw','Classic Violet','#f3f5fa','#fff','#7c3aed','#6366f1',0],['ios','iOS Light','#f2f2f7','#fff','#007aff','#5ac8fa',0],['sunset','Sunset','#fff4ec','#fff','#ff6b35','#ff2e93',0],['ocean','Ocean','#ecf9ff','#fff','#0891b2','#2dd4bf',0],['mint','Mint Fresh','#eefaf3','#fff','#059669','#84cc16',0],['rose','Rose','#fff0f6','#fff','#e11d74','#ff7ab6',0],['violet','Violet White','#f5f1ff','#fff','#7c3aed','#a855f7',0],['red','Red White','#fff5f5','#fff','#dc2626','#f43f5e',0],['brown','Brown White','#faf5ef','#fff','#92400e','#b45309',0],['classic','Classic Light','#f1f5f9','#fff','#2563eb','#3b82f6',0],
+['iosdark','iOS Dark','#000','#1c1c1e','#0a84ff','#64d2ff',1],['midnight','Midnight','#0a0f1f','#131a31','#7c9cff','#b388ff',1],['aurora','Aurora','#070b16','#101828','#22d3ee','#a855f7',1],['gold','Black & Gold','#0b0907','#17130c','#f5b301','#ffd76a',1],['oled','OLED Black','#000','#0e0e12','#8b5cf6','#6366f1',1]];
+TP.forEach(t=>{if(!THEMES.some(x=>x[0]===t[0]))THEMES.push([t[0],t[1],t[4]])});
+const tile=(t,cur)=>`<div class="tp ${cur===t[0]?'on':''}" data-a="theme" data-k="${t[0]}"><div class="tp-p" style="background:${t[2]}"><i style="background:${t[3]}"></i><b style="background:linear-gradient(135deg,${t[4]},${t[5]})"></b><u style="background:${t[5]}"></u></div><span>${t[1]}</span><em>${t[6]?'Dark':'Light'}</em></div>`;
+const _rs6=R.settings;R.settings=function(){let h=_rs6();const st='<div class="card"><b>🎨 App Theme</b>',a=h.indexOf(st);if(a<0)return h;const e=h.indexOf('</div></div></div>',a);if(e<0)return h;const cur=D.prof.theme;
+const card=`<div class="card"><b>🎨 App Theme</b><div class="sub">${TP.length} premium themes — tap karte hi live badal jata hai.</div><div class="tp-sec">☀️ Light</div><div class="tp-g">${TP.filter(t=>!t[6]).map(t=>tile(t,cur)).join('')}</div><div class="tp-sec">🌙 Dark</div><div class="tp-g">${TP.filter(t=>t[6]).map(t=>tile(t,cur)).join('')}</div></div>`;
+return h.slice(0,a)+card+h.slice(e+'</div></div></div>'.length)};
+const _th6=A.theme;A.theme=function(d){const h=document.documentElement;if(!rmo())h.classList.add('tswap');_th6.apply(this,arguments);clearTimeout(A.theme._t);A.theme._t=setTimeout(()=>h.classList.remove('tswap'),700);try{toast('🎨 '+((TP.find(x=>x[0]===d.k)||[])[1]||'Theme'))}catch(e){}};
+/* page-enter stagger */
+function stg(){if(rmo())return;const w=document.querySelector('#view .wrap');if(!w)return;[...w.children].slice(0,9).forEach((c,i)=>c.style.setProperty('--i',i));document.body.classList.add('nav-stg');clearTimeout(stg.t);stg.t=setTimeout(()=>document.body.classList.remove('nav-stg'),750)}
+try{const _g6=go;go=function(){const r=_g6.apply(this,arguments);stg();return r}}catch(e){}
+})();
+(function(){
+/* ===== fresh drawer ===== */
+const GR=[['📅','Plan & Track',['#6366f1','#8b5cf6'],['todo','daily','monthly','cal','pomo','focus']],['📖','Learn',['#f97316','#ec4899'],['chapters','theory','books','flashcards','revision','visual']],['🧪','Practice & Tests',['#0ea5e9','#22d3ee'],['tests','mocks','dpp','pyq','errors','backlog','doubts']],['📈','Insights',['#10b981','#84cc16'],['rank','weak','weekly','achievements','searchall']]];
+drawerHTML=function(){const nv=Object.fromEntries(NAV.map(n=>[n[0],n])),used=new Set(['home','tutor','settings']);let ix=0;const t=today();
+const tile=(k,g)=>{const n=nv[k];if(!n)return'';used.add(k);return`<div class="dt ${S.screen===k?'on':''}" style="--i:${ix++};--g1:${g[0]};--g2:${g[1]}" data-a="navTo" data-s="${k}"><b>${n[2]}</b><span>${esc(n[1])}</span></div>`};
+const sec=(e,tl,g,keys)=>{const h=keys.map(k=>tile(k,g)).join('');return h?`<div class="dsec"><div class="dt-sec">${e} ${tl}</div><div class="dgrid">${h}</div></div>`:''};
+const big=(k,g,l)=>{const n=nv[k];return n?`<div class="dt ${S.screen===k?'on':''}" style="--i:${ix++};--g1:${g[0]};--g2:${g[1]}" data-a="navTo" data-s="${k}"><b>${n[2]}</b><span>${esc(l||n[1])}</span></div>`:''};
+const body=GR.map(g=>sec(g[0],g[1],g[2],g[3])).join(''),rest=NAV.map(n=>n[0]).filter(k=>!used.has(k)),more=sec('✨','More',['#64748b','#94a3b8'],rest);
+const left=Math.max(0,Math.ceil((new Date((D.prof.date||'2028-01-02')+'T00:00:00')-new Date())/864e5)),h=Math.round(hrs(D.prog[t]||{})*10)/10,pend=D.tasks.filter(x=>!x.done&&(x.date||t)===t).length;
+return`<div class="dh2"><div class="r"><div class="av">${esc((D.prof.name||'S')[0].toUpperCase())}</div><div class="nm"><b>${esc(D.prof.name)}</b><small>🎯 ${esc(D.prof.aim)}</small></div><button class="x" data-a="closeOv">✕</button></div><div class="st"><div><b>${left}</b>Days left</div><div><b>${h}h</b>Today</div><div><b>${pend}</b>Pending</div></div></div><div class="dsr2"><input data-i="drQ" placeholder="🔍 Feature dhundo…" autocomplete="off"></div><div class="dm"><div class="dq">${big('home',['#3b82f6','#6366f1'],'Home')}${big('tutor',['#ec4899','#f97316'],'Samarth’s AI')}</div>${body}${more}</div><div class="dfoot">${big('settings',['#64748b','#475569'],'Settings & Themes')}</div>`};
+I.drQ=(d,el)=>{const q=el.value.trim().toLowerCase(),dr=$('#drawer');dr.querySelectorAll('.dt').forEach(i=>{i.style.display=(!q||i.textContent.toLowerCase().includes(q))?'':'none'});dr.querySelectorAll('.dsec').forEach(s=>{s.style.display=[...s.querySelectorAll('.dt')].some(i=>i.style.display!=='none')?'':'none'})};
+})();
+(function(){
+/* chat: suggestion chips + auto-grow textarea */
+const SG=[['📐 Question solve karo','Is question ko step-by-step solve karo: '],['🧠 Concept samjhao','Ye concept simple tarike se samjhao with example: '],['🎯 PYQ practice','Mujhe is chapter ke 5 important JEE PYQ-style questions do: '],['⚡ Quick revision','Is topic ka 2-minute quick revision do with formulas: ']];
+const _rt=R.tutor;R.tutor=function(){let h=_rt.apply(this,arguments);const i=h.indexOf('Namaste! Main');if(i>0){const e=h.indexOf('</p></div>',i);if(e>0)h=h.slice(0,e+10)+`<div class="sug">${SG.map((s,k)=>`<button data-a="tSug" data-k="${k}">${s[0]}</button>`).join('')}</div>`+h.slice(e+10)}return h};
+A.tSug=d=>{const t=$('#tq');if(!t)return;t.value=SG[+d.k][1];t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(e){}t.dispatchEvent(new Event('input',{bubbles:true}))};
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.id==='tq'){t.style.height='auto';t.style.height=Math.min(130,t.scrollHeight)+'px'}},{passive:true});
+})();
+(function(){
+const rmo=()=>{try{return RM()}catch(e){return false}};
+/* drawer -> screen: let the drawer finish sliding out before the heavy render */
+A.navTo=function(d){const s=d.s;closeOv();if(rmo()){go(s);return}clearTimeout(A.navTo._t);A.navTo._t=setTimeout(()=>requestAnimationFrame(()=>go(s)),190)};
+/* number count-up on stat tiles */
+function cu(){if(rmo())return;[...document.querySelectorAll('#view .stat b')].slice(0,14).forEach(b=>{if(b.children.length)return;const m=b.textContent.trim().match(/^(-?\d+(?:\.\d+)?)(\D*)$/);if(!m)return;const to=parseFloat(m[1]),dec=(m[1].split('.')[1]||'').length,suf=m[2];if(!isFinite(to)||Math.abs(to)<3)return;const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/650),e=1-Math.pow(1-p,3);b.textContent=(to*e).toFixed(dec)+suf;if(p<1)requestAnimationFrame(f)})(t0)})}
+try{const _g7=go;go=function(){const r=_g7.apply(this,arguments);cu();return r}}catch(e){}
+})();
+
+</script>
+<style id="nta-calm">
+/* ===== CALM PALETTE: one accent, neutral surfaces, no rainbow ===== */
+[data-theme=bw]{--acc:#4457d6;--acc2:#4457d6;--soft:#eef1fd;--bg:#f5f6f8;--line:#e5e7ec}
+.btn,.seg button.on,.ic,.av,.di.on .e,.cal button.sl,.cp.on,.vl-bar button.on,.cav,.cm.me .cb,.dbar .dc b{background:var(--acc)!important}
+.bar i,.th-prog i,.rich:not(.sol) h2::after,.fx-bar i{background:var(--acc)!important}
+.bar i::after{display:none}
+h2.t{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--text)!important}
+.stat{background:var(--card)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.stat b{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:var(--text)!important}
+.wrap>.card:first-child,.chat .empty,.empty{background:var(--card)!important}
+.wrap>.card:first-child:has(>.row.sp>div>h2.t){background:var(--acc)!important}
+.th-ic{background:var(--soft)!important}
+.dq .dt,.dt b{background:var(--card)!important;color:var(--text)!important;box-shadow:inset 0 0 0 1px var(--line)!important}
+.fx-face,.fx-b{background:var(--acc)!important}
+.fx-st div{background:var(--soft)!important}
+.dh2{background:var(--acc)!important;box-shadow:none!important}
+.btn.sec{background:var(--card)!important;color:var(--text)!important;box-shadow:inset 0 0 0 1px var(--line)}
+.btn.dan{background:var(--bad)!important;color:#fff!important}
+
+/* ===== Theory blocks: quieter, one hairline accent ===== */
+.blk2{box-shadow:none!important;background:var(--card)!important;border:1px solid var(--line)!important;border-left:3px solid var(--acc)!important;border-radius:12px!important}
+.rich h2{font-size:19px;letter-spacing:-.01em;margin-top:26px}
+.rich h3{font-size:15.5px;margin-top:18px}
+.rich p,.rich li{line-height:1.72}
+.th-toc .cp{font-size:11.5px}
+
+/* ===== NTA-style CBT test screen ===== */
+.sheet.nta{max-width:1180px;width:100%;height:100%;max-height:100%;border-radius:0!important;background:#fff;color:#1b1f24}
+.nta .sh-h{padding:8px 14px!important;background:#fff;border-bottom:1px solid #d9dde3;min-height:0}
+.nta .sh-h b{font-size:13.5px!important;font-weight:700;letter-spacing:0!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nta .sh-b{padding:0!important;background:#f3f4f6;display:flex;flex-direction:column}
+.nta .sh-f{display:none}
+.nt-top{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#fff;padding:8px 14px;border-bottom:1px solid #d9dde3}
+.nt-cand{display:flex;align-items:center;gap:9px;min-width:0;font-size:12px;color:#4b5563}
+.nt-cand i{font-style:normal;width:32px;height:32px;border-radius:6px;background:#e5e7eb;display:grid;place-items:center;font-size:15px;flex:none}
+.nt-cand b{display:block;color:#111827;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nt-tm{text-align:right;font-size:11px;color:#4b5563;line-height:1.2;flex:none}
+.nt-tm b{display:block;font-size:17px;color:#111827;font-variant-numeric:tabular-nums;font-weight:800}
+.nt-tm.low b{color:#c62828}
+.nt-tabs{display:flex;gap:0;background:#fff;border-bottom:1px solid #d9dde3;overflow-x:auto;flex:none}
+.nt-tabs button{border:0;background:transparent;padding:10px 18px;font:600 13px inherit;font-family:inherit;color:#4b5563;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.nt-tabs button.on{color:var(--acc);border-bottom-color:var(--acc)}
+.nt-pb{margin-left:auto;border:1px solid #cfd4db;background:#fff;color:#111827;border-radius:6px;padding:0 12px;font:600 12px inherit;font-family:inherit;cursor:pointer}
+.nt-main{flex:1;min-height:0;display:grid;grid-template-columns:1fr;position:relative}
+.nt-l{display:flex;flex-direction:column;min-height:0;background:#fff;margin:0}
+.nt-qh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 14px;border-bottom:1px solid #e5e7eb;font-size:12px;color:#4b5563;flex-wrap:wrap}
+.nt-qh b{font-size:14px;color:#111827}
+.nt-mk{display:flex;gap:6px;align-items:center;font-size:11.5px}
+.nt-mk span{padding:2px 8px;border-radius:4px;background:#f3f4f6;color:#374151;font-weight:600}
+.nt-mk .p{color:#166534;background:#ecf7ef}.nt-mk .n{color:#9f1d1d;background:#fbeeee}
+.nt-qb{flex:1;overflow-y:auto;padding:14px 16px 20px;-webkit-overflow-scrolling:touch;font-size:15px;line-height:1.6}
+.nt-qb .rich{font-size:15px}
+.nt-hint{font-size:12px;color:#6b7280;margin:12px 0 2px}
+.nta .q-opt{display:flex;gap:10px;align-items:flex-start;border:1px solid #d3d8df!important;border-radius:6px!important;background:#fff!important;padding:10px 12px!important;margin-top:8px;font-weight:500!important;font-size:14.5px;box-shadow:none!important;color:#111827}
+.nta .q-opt b{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #9aa3af;display:grid;place-items:center;font-size:11px;color:#4b5563}
+.nta .q-opt.m b{border-radius:5px}
+.nta .q-opt.sel{border-color:var(--acc)!important;background:var(--soft)!important}
+.nta .q-opt.sel b{background:var(--acc);border-color:var(--acc);color:#fff}
+.nt-ans{display:flex;align-items:center;gap:8px;margin-top:6px}
+.nta .tint{width:100%;max-width:240px;border:1px solid #9aa3af;border-radius:6px;padding:10px;font-size:20px;text-align:right;background:#fff;color:#111827;margin:0}
+.nt-kp{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin-top:10px}
+.nt-kp button{height:42px;border:1px solid #cfd4db;background:#f9fafb;border-radius:6px;font:700 16px inherit;font-family:inherit;color:#111827;cursor:pointer}
+.nt-kp button:active{background:#e5e7eb}
+.nt-kp .w{grid-column:span 3;width:auto;font-size:12.5px}
+.nt-act{display:flex;gap:8px;flex-wrap:wrap;padding:10px 12px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid #d9dde3;background:#fff}
+.nt-act button{border:1px solid #cfd4db;background:#fff;color:#111827;border-radius:6px;padding:9px 12px;font:600 12.5px inherit;font-family:inherit;cursor:pointer;min-height:40px}
+.nt-act .pr{background:var(--acc);border-color:var(--acc);color:#fff}
+.nt-act .sb2{margin-left:auto;background:#fff;border-color:var(--acc);color:var(--acc)}
+.nt-act button:disabled{opacity:.4}
+.nt-side{position:absolute;inset:0 0 0 auto;width:min(310px,88%);background:#fff;border-left:1px solid #d9dde3;box-shadow:-10px 0 30px -12px rgba(0,0,0,.3);transform:translateX(105%);transition:transform .25s;z-index:5;display:flex;flex-direction:column;min-height:0}
+.nt-side.open{transform:none}
+.nt-side .x{align-self:flex-end;border:0;background:transparent;font-size:18px;padding:6px 12px;cursor:pointer;color:#4b5563}
+.nt-lg{display:grid;grid-template-columns:1fr 1fr;gap:7px 8px;padding:10px 14px;border-bottom:1px solid #e5e7eb;font-size:11.5px;color:#374151}
+.nt-lg div{display:flex;align-items:center;gap:7px}
+.nt-pw{flex:1;overflow-y:auto;padding:10px 14px}
+.nt-sub{font-size:12px;font-weight:700;color:#111827;margin:8px 0 6px;padding-bottom:4px;border-bottom:1px solid #e5e7eb}
+.nt-g{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+.nt-b{position:relative;height:38px;border:1px solid #cfd4db;background:#e9ebef;color:#374151;border-radius:6px 6px 14px 14px;font:700 12.5px inherit;font-family:inherit;cursor:pointer;padding:0}
+.nt-b.na{background:#fbe9e9;border-color:#e6b4b4;color:#8c1c1c}
+.nt-b.an{background:#e3f4e8;border-color:#a5d6b3;color:#14532d}
+.nt-b.mk{background:#ece8fa;border-color:#b9aeea;color:#40308f;border-radius:50%}
+.nt-b.am{background:#ece8fa;border-color:#b9aeea;color:#40308f;border-radius:50%}
+.nt-b.am::after{content:'';position:absolute;right:1px;bottom:1px;width:9px;height:9px;border-radius:50%;background:#2e9d52;border:1.5px solid #fff}
+.nt-b.c{outline:2px solid #111827;outline-offset:1px}
+.nt-lg .nt-b{width:28px;height:24px;flex:none;font-size:11px;cursor:default;display:grid;place-items:center}
+@media(max-width:899px){.nt-act button{flex:1 1 30%;padding:8px 6px;font-size:12px}.nt-act .sb2{margin-left:0}}
+.nt-sbm{margin:10px 14px 14px;border:0;background:var(--acc);color:#fff;border-radius:6px;padding:11px;font:700 13px inherit;font-family:inherit;cursor:pointer}
+@media(min-width:900px){
+ .nt-main{grid-template-columns:1fr 300px}
+ .nt-side{position:static;transform:none!important;width:auto;box-shadow:none;border-left:1px solid #d9dde3}
+ .nt-side .x,.nt-pb{display:none}
+ .nt-l{border-right:0}
+}
+
+</style>
+<script type="text/plain" class="app-src">
+/* ===== NTA-style CBT test interface (overrides) ===== */
+(function(){
+const st=(i)=>{const q=T.qs[i],a=isAns(q,T.ans[i]),m=!!T.rev[i],v=!!(T.vis&&T.vis[i]);return a&&m?'am':m?'mk':a?'an':v?'na':'nv'};
+const counts=()=>{const c={nv:0,na:0,an:0,mk:0,am:0};T.qs.forEach((q,i)=>c[st(i)]++);return c};
+const clsOf=s=>s==='nv'?'':s;
+tPal=function(){const el=$('#tPal');if(!el||!T)return;
+  const subs=[...new Set(T.qs.map(x=>x.subj))],c=counts();
+  el.innerHTML=`<div class="nt-lg"><div><span class="nt-b an">${c.an}</span>Answered</div><div><span class="nt-b na">${c.na}</span>Not Answered</div><div><span class="nt-b">${c.nv}</span>Not Visited</div><div><span class="nt-b mk">${c.mk}</span>Marked for Review</div><div style="grid-column:span 2"><span class="nt-b am">${c.am}</span>Answered &amp; Marked for Review (will be evaluated)</div></div><div class="nt-pw">${subs.map(s=>`<div class="nt-sub">${esc(s)}</div><div class="nt-g">${T.qs.map((qq,i)=>qq.subj===s?`<button class="nt-b ${clsOf(st(i))} ${i===T.i?'c':''}" data-a="tGo" data-i="${i}">${i+1}</button>`:'').join('')}</div>`).join('')}</div><button class="nt-sbm" data-a="tSubmitAsk">Submit Test</button>`};
+tPaint=function(){if(!T||!T.sb)return;
+  T.vis=T.vis||T.qs.map(()=>false);T.vis[T.i]=true;
+  const sh=$('.sheet',T.sb);if(sh&&!sh.classList.contains('nta'))sh.classList.add('nta');
+  const q=T.qs[T.i],ty=tyOf(q),b=$('.sh-b',T.sb),P=PAT[T.cfg.pat].types[ty],subs=[...new Set(T.qs.map(x=>x.subj))];
+  const same=T.lastI===T.i&&$('#ntQb',b),keep=same?$('#ntQb',b).scrollTop:0,open=$('#tSide',b)&&$('#tSide',b).classList.contains('open');
+  const tabs=subs.length>1?`<div class="nt-tabs">${subs.map(s=>`<button class="${q.subj===s?'on':''}" data-a="tSec" data-s="${esc(s)}">${esc(s)}</button>`).join('')}</div>`:`<div class="nt-tabs"><button class="on">${esc(q.subj)}</button></div>`;
+  let ans;
+  if(ty==='int'){ans=`<div class="nt-hint">Enter your numerical answer (use the keypad or keyboard)</div><div class="nt-ans"><input class="tint" data-i="tInt" type="text" inputmode="none" autocomplete="off" value="${esc(T.ans[T.i])}"></div><div class="nt-kp">${[7,8,9,4,5,6,1,2,3,0,'.','−'].map(k=>`<button data-a="tKey" data-k="${k==='−'?'-':k}">${k}</button>`).join('')}<button class="w" data-a="tKey" data-k="bk">⌫ Backspace</button><button class="w" data-a="tKey" data-k="clr">Clear</button></div>`}
+  else ans=(ty==='multi'?'<div class="nt-hint">One or more options may be correct.</div>':'')+q.options.map((o,i)=>{const on=ty==='multi'?T.ans[T.i].includes(i):T.ans[T.i]===i;return`<button class="q-opt ${ty==='multi'?'m':''} ${on?'sel':''}" data-a="tPick" data-i="${i}"><b>${'ABCD'[i]}</b><span>${ri(o)}</span></button>`}).join('');
+  const last=T.i===T.qs.length-1;
+  b.innerHTML=`<div class="nt-top"><div class="nt-cand"><i>👤</i><div><b>${esc((D.prof&&D.prof.name)||'Candidate')}</b>${esc(T.cfg.title)}</div></div><div class="nt-tm" id="tTmW">Time Left<b id="tTm">--:--:--</b></div><button class="nt-pb" data-a="tPalT">Question Palette</button></div>${tabs}
+  <div class="nt-main"><div class="nt-l"><div class="nt-qh"><b>Question ${T.i+1}</b><div class="nt-mk"><span>${esc(TYL[ty])}</span><span class="p">+${P.pos}</span><span class="n">${P.neg?'−'+P.neg:'0'}</span>${ty==='multi'?'<span>partial</span>':''}</div></div>
+  <div class="nt-qb" id="ntQb">${qBody(q)}${ans}</div>
+  <div class="nt-act"><button class="pr" data-a="tSaveNext">${last?'Save':'Save &amp; Next'}</button><button data-a="tClearA">Clear Response</button><button data-a="tSaveMark">Save &amp; Mark for Review</button><button data-a="tMarkNext">Mark for Review &amp; Next</button><button data-a="tPrev" ${T.i===0?'disabled':''}>← Back</button><button data-a="tNext" ${last?'disabled':''}>Next →</button></div></div>
+  <aside class="nt-side ${open?'open':''}" id="tSide"><button class="x" data-a="tPalT" aria-label="Close palette">✕</button><div id="tPal" style="display:flex;flex-direction:column;min-height:0;flex:1"></div></aside></div>`;
+  tPal();const qb=$('#ntQb',b);if(qb)qb.scrollTop=keep;T.lastI=T.i;tTick()};
+function tTick(){const l=Math.max(0,Math.round((T.end-Date.now())/1000)),e=$('#tTm');if(e)e.textContent=p2(Math.floor(l/3600))+':'+p2(Math.floor(l%3600/60))+':'+p2(l%60);const w=$('#tTmW');if(w)w.classList.toggle('low',l<300)}
+const goNext=()=>{if(T.i<T.qs.length-1)A.tGo({i:T.i+1});else tPaint()};
+A.tPalT=()=>{const s=$('#tSide');if(s)s.classList.toggle('open')};
+A.tSaveNext=()=>goNext();
+A.tSaveMark=()=>{T.rev[T.i]=true;tPaint()};
+A.tMarkNext=()=>{T.rev[T.i]=true;goNext()};
+A.tKey=d=>{const q=T.qs[T.i];if(tyOf(q)!=='int')return;let v=String(T.ans[T.i]==null?'':T.ans[T.i]);const k=d.k;
+  if(k==='bk')v=v.slice(0,-1);else if(k==='clr')v='';else if(k==='.'){if(!v.includes('.'))v+=(v===''||v==='-')?'0.':'.'}else if(k==='-'){v=v.startsWith('-')?v.slice(1):'-'+v}else if(v.replace(/[-.]/g,'').length<10)v+=k;
+  T.ans[T.i]=v;const i=$('.tint');if(i)i.value=v;tPal()};
+/* tapping a palette number on mobile closes the drawer */
+const _go=A.tGo;A.tGo=function(d,el){const r=_go.apply(this,arguments);const s=$('#tSide');if(s&&innerWidth<900)s.classList.remove('open');return r};
+/* subject tab / Clear keep working with new layout (they call tPaint) */
+/* ---- timer tick uses same element id; add low-time styling ---- */
+setInterval(()=>{if(T&&T.sb&&!T.done)tTick()},1000);
+/* ---- calm subject colours ---- */
+Object.assign(SC,{Physics:'#4a6fd0',Chemistry:'#3f8f72',Maths:'#7b66c4',Other:'#8a8170'});
+/* ---- AI prompt upgrades ---- */
+const _vl=window.VL_SYS;
+window.VL_SYS=_vl+`
+CALM VISUAL STYLE (important): use a restrained palette. White/very light-grey background, near-black text, ONE accent (#4457d6) for the key object and a single secondary neutral grey. Use a second colour only for a vector/field that must be distinguished (e.g. force vs velocity) and never more than 3 colours in the figure. No gradients, no neon, no emoji clutter, thin 1.5-2px strokes, 12-14px labels. Keep the layout uncluttered: figure first, controls in a single tidy panel, collapsible sections for Question and Concept. Always label axes/units, show a live numeric readout, and include a short "What to notice" line under the figure.`;
+})();
+
+</script>
+<script type="text/plain" class="app-src">
+/* ============ NOTEBOOK READER + REFERENCE PHOTOS + DEEPER THEORY ============ */
+(function(){
+'use strict';
+let NBP={};try{NBP=JSON.parse(localStorage.getItem('nbPrefs')||'{}')||{}}catch(e){}
+NBP.fs=NBP.fs||15;NBP.paper=NBP.paper||'cream';
+const putP=()=>{try{localStorage.setItem('nbPrefs',JSON.stringify(NBP))}catch(e){}};
+const FS=[12.5,13.5,15,16.5,18,20],PAPERS=['cream','white','night'];
+let NBAC=null;
+
+/* ---------- styles ---------- */
+const css=`
+.nb{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;pointer-events:auto;opacity:0;transition:opacity .35s ease;color:#f5efe3;
+--text:#1d2230;--mut:#6a6f7d;--line:#e3dcc7;--soft:#efe9ff;--inp:#f1ecdc;--card:#fbf7ea;--acc:#5b4bd6;--acc2:#7a6cf0;--paper:#fbf7ea;--rule:rgba(86,128,196,.26);--margin:rgba(214,76,76,.42);--nbfs:15px;
+background:radial-gradient(1100px 650px at 50% -10%,#6b5a48 0,#3a2e24 55%,#241b14 100%)}
+.nb.on{opacity:1}
+.nb *{-webkit-tap-highlight-color:transparent}
+.nb[data-p=white]{--paper:#fff;--card:#fff;--inp:#f3f4f8;--line:#e5e7ee;--rule:rgba(100,116,139,.22);--margin:rgba(239,68,68,.35)}
+.nb[data-p=night]{--text:#e7e5de;--mut:#9aa0ae;--line:#34384a;--soft:#262a40;--inp:#232637;--card:#1b1d27;--acc:#a99cff;--acc2:#8b7cf6;--paper:#1b1d27;--rule:rgba(255,255,255,.07);--margin:rgba(255,120,120,.3);background:radial-gradient(1000px 600px at 50% -10%,#1d2233,#0b0d14 70%)}
+.nb-top{display:flex;align-items:center;gap:6px;padding:calc(env(safe-area-inset-top) + 8px) 10px 6px;transition:opacity .3s,transform .3s}
+.nb-top b{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
+.nb-ib{width:36px;height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:14px;font-weight:700;cursor:pointer;flex:none;transition:transform .15s,background .2s}
+.nb-ib:active{transform:scale(.9);background:rgba(255,255,255,.25)}.nb-ib:disabled{opacity:.35}
+.nb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nb-book{position:relative;perspective:2400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-left:10px;
+box-shadow:3px 3px 0 #eee6d2,6px 6px 0 #e3d9c0,9px 9px 0 #d8ccb0,0 30px 50px -10px rgba(0,0,0,.55)}
+.nb[data-p=night] .nb-book{box-shadow:3px 3px 0 #2a2e3d,6px 6px 0 #232633,9px 9px 0 #1c1f2a,0 30px 50px -10px rgba(0,0,0,.7)}
+.nb-pg{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform;color:var(--text)}
+.nb-f,.nb-b,.nb-cv{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:3px 10px 10px 3px}
+.nb-f{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 43px,var(--margin) 43px,var(--margin) 44.5px,transparent 44.5px),repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 16px;box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.4)}
+.nb-b{transform:rotateY(180deg);background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 16px;filter:brightness(.96)}
+.nb-sh{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to right,rgba(0,0,0,0) 20%,rgba(0,0,0,.55))}
+.nb-b .nb-sh{background:rgba(0,0,0,.35)}
+.nb-un{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0}
+.nb-holes{position:absolute;left:5px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 18px,rgba(0,0,0,.6) 0 4.5px,rgba(255,255,255,.25) 5px 5.8px,transparent 6.4px) 0 0/18px 36px repeat-y}
+.nb-in{position:absolute;left:50px;right:16px;top:20px;bottom:34px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y}
+.nb-in::-webkit-scrollbar{display:none}
+.nb-pn{position:absolute;bottom:9px;left:0;right:0;text-align:center;font-size:10.5px;letter-spacing:.14em;color:var(--mut)}
+.nb .rich{font-size:var(--nbfs);line-height:1.7;color:var(--text);display:flow-root}
+.nb .rich>:first-child{margin-top:0!important}
+.nb .rich h2{font-size:calc(var(--nbfs) + 3.5px)}
+.nb .rich h3{font-size:calc(var(--nbfs) + 1px)}
+.nb .svgbox{padding:6px;margin:8px 0}.nb .svgbox svg{max-height:min(300px,38vh)}
+.nb .blk2{margin:9px 0}
+.nb .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.nb .rich img.big{max-width:100%;border-radius:10px;margin:6px 0}
+.nb-ring{position:absolute;left:-12px;width:34px;height:11px;border-radius:6px;background:linear-gradient(#f6f6f6,#9aa0a8 55%,#d9dde2);box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 -1px 1px rgba(0,0,0,.3)}
+.nb-rings{position:absolute;inset:0;z-index:5000;pointer-events:none}
+.nb-cv{background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 50%,#000));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 8px 0 16px -8px rgba(0,0,0,.55)}
+.nb-cv::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px)}
+.nb-band{position:absolute;right:10%;top:0;bottom:0;width:8px;background:rgba(0,0,0,.38)}
+.nb-lab{position:absolute;left:17%;right:15%;top:20%;background:#fffdf6;border-radius:10px;padding:18px 14px 14px;color:#222;box-shadow:0 8px 20px rgba(0,0,0,.4);text-align:center;transform:rotate(-1.4deg)}
+.nb-lab small{letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:#8a8576;font-weight:700}
+.nb-lab h2{margin:8px 0 4px;font-size:19px;line-height:1.28}
+.nb-lab i{display:block;font-size:12.5px;color:#555}
+.nb-lab hr{border:0;border-top:3px double #cfc8b4;margin:12px 0 8px}
+.nb-lab span{font-size:11.5px;color:#777}
+.nb-hint{position:absolute;left:0;right:0;bottom:7%;text-align:center;color:rgba(255,255,255,.75);font-size:12px;letter-spacing:.06em;animation:nbpulse 1.6s ease-in-out infinite}
+@keyframes nbpulse{50%{opacity:.35;transform:translateX(5px)}}
+.nb-bot{display:flex;align-items:center;gap:10px;padding:6px 14px calc(env(safe-area-inset-bottom) + 10px);transition:opacity .3s,transform .3s}
+.nb-bot input{flex:1;accent-color:#f5c26b;min-width:0}
+.nb-lab2{font-size:12px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
+.nb.hide .nb-top{opacity:0;pointer-events:none;transform:translateY(-14px)}
+.nb.hide .nb-bot{opacity:0;pointer-events:none;transform:translateY(14px)}
+.nb-meas{position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none}
+.nb-load{position:absolute;left:0;right:0;bottom:14px;display:grid;place-items:center;z-index:4000;pointer-events:none}
+.nb-pop{position:absolute;top:calc(env(safe-area-inset-top) + 52px);right:10px;z-index:6000;max-height:62%;overflow:auto;min-width:210px;max-width:84vw;background:var(--card);color:var(--text);border-radius:16px;padding:6px;box-shadow:0 18px 40px -8px rgba(0,0,0,.6);animation:nbpop .22s ease}
+@keyframes nbpop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
+.nb-pop button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;padding:10px 12px;border-radius:10px;cursor:pointer}
+.nb-pop button:active{background:var(--soft)}.nb-pop small{color:var(--mut);flex:none}
+.nb-end{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.nb-refs{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin-top:9px;max-height:210px;overflow:auto}
+.nb-th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.nb-th img{width:100%;height:100%;object-fit:cover;display:block}
+.nb-th button{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:11px;line-height:1;cursor:pointer}
+.nb-th em{position:absolute;left:4px;bottom:3px;font:700 10px/1 sans-serif;color:#fff;text-shadow:0 1px 2px #000}
+@media (prefers-reduced-motion:reduce){.nb-hint{animation:none}}
+`;
+const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
+
+/* ---------- paper sound ---------- */
+function snd(){
+  try{navigator.vibrate&&navigator.vibrate(6)}catch(e){}
+  if(!D.prof.sound||RM())return;
+  try{NBAC=NBAC||new(window.AudioContext||window.webkitAudioContext)();const c=NBAC;if(c.state==='suspended')c.resume();
+    const n=Math.floor(c.sampleRate*.3),b=c.createBuffer(1,n,c.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<n;i++){const e=Math.sin(Math.PI*i/n);d[i]=(Math.random()*2-1)*e*e}
+    const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='bandpass';f.Q.value=.7;
+    f.frequency.setValueAtTime(1300,c.currentTime);f.frequency.exponentialRampToValueAtTime(5200,c.currentTime+.28);
+    const g=c.createGain();g.gain.value=.2;s.connect(f);f.connect(g);g.connect(c.destination);s.start()}catch(e){}
+}
+
+/* ---------- NOTEBOOK READER ---------- */
+function nbOpen(n,o){
+  if(!n)return;o=o||{};
+  const root=document.createElement('div');root.className='nb';root.dataset.p=NBP.paper;root.style.setProperty('--nbfs',NBP.fs+'px');
+  root.innerHTML=`<div class="nb-top"><button class="nb-ib" data-k="x" aria-label="Close">✕</button><b>${esc(n.title)}</b><button class="nb-ib" data-k="fm" aria-label="Smaller text">A−</button><button class="nb-ib" data-k="fp" aria-label="Bigger text">A+</button><button class="nb-ib" data-k="toc" aria-label="Contents">☰</button><button class="nb-ib" data-k="pp" aria-label="Paper style">🎨</button><button class="nb-ib" data-k="mn" aria-label="More">⋯</button></div><div class="nb-stage"><div class="nb-book"><div class="nb-rings"></div><div class="nb-load"><span class="spin"></span></div></div></div><div class="nb-bot"><button class="nb-ib" data-k="pv" aria-label="Previous page">‹</button><input type="range" min="0" max="1" value="0" step="1" aria-label="Page"><span class="nb-lab2">Cover</span><button class="nb-ib" data-k="nx" aria-label="Next page">›</button></div><div class="nb-meas"></div>`;
+  const q=s=>root.querySelector(s);
+  const book=q('.nb-book'),stage=q('.nb-stage'),rng=q('input'),lab=q('.nb-lab2'),meas=q('.nb-meas'),rings=q('.nb-rings');
+  let pages=['@cover'],els=[],ang=[],tw=[],cur=0,N=1,W=300,H=500,closed=false,pop=null,rt=0,tos=[];
+  const col=SC[n.subj]||'#4a6fd0';
+  const cover=`<div class="nb-cv" style="--cc:${col}"><div class="nb-band"></div><div class="nb-lab"><small>${esc(n.subj)}</small><h2>${esc(n.title)}</h2><i>${esc(chapName(n.chap))}</i><hr><span>${esc(D.prof.name||'')} · Mission IIT 2028</span></div><div class="nb-hint">Swipe ya tap karke kholo ›</div><div class="nb-sh"></div></div><div class="nb-b"><div class="nb-holes"></div><div class="nb-in" style="text-align:center;padding-top:34%;color:var(--mut);font-size:12px;letter-spacing:.14em">MISSION IIT 2028<br><br><span style="font-size:14px;letter-spacing:0">${esc(D.prof.name||'')}’s notebook</span></div><div class="nb-sh"></div></div>`;
+  const endHTML=()=>`<div class="rich"><h2>🎉 Chapter khatam!</h2><p>Yahan tak padh liya. Ab revision aur practice ka time.</p><div class="nb-end">${o.tmp?'<button class="btn" data-nb="sv">💾 Save to Library</button>':'<button class="btn" data-nb="done">✅ Theory completed mark karo</button>'}<button class="btn sec" data-nb="first">↺ Shuru se padho</button></div></div>`;
+
+  function layout(){const sw=stage.clientWidth,sh=stage.clientHeight;W=Math.max(250,Math.min(sw-36,620));H=Math.max(320,Math.min(sh-26,Math.round(W*1.8)));
+    book.style.width=W+'px';book.style.height=H+'px';rings.innerHTML='';
+    for(let y=18;y<H-10;y+=36){const r=document.createElement('i');r.className='nb-ring';r.style.top=(y-5)+'px';rings.appendChild(r)}}
+
+  /* split the note into pages that exactly fit the page box */
+  function paginate(){
+    const iw=W-66,ih=H-54;meas.innerHTML='';
+    const m=document.createElement('div');m.className='rich';m.style.width=iw+'px';meas.appendChild(m);
+    const src=document.createElement('div');src.innerHTML=rich(n.content);
+    const kids=[...(src.firstElementChild?src.firstElementChild.children:[])];
+    const out=[];let cu=[];const fits=()=>m.offsetHeight<=ih;
+    const np=()=>{const carry=[];while(cu.length>1&&/^H[1-4]$/.test(cu[cu.length-1].tagName))carry.unshift(cu.pop());
+      if(cu.length)out.push(cu.map(x=>x.outerHTML).join(''));cu=carry;m.innerHTML='';carry.forEach(x=>m.appendChild(x))};
+    for(const k of kids){
+      m.appendChild(k);if(fits()){cu.push(k);continue}
+      m.removeChild(k);
+      if(cu.length){np();m.appendChild(k);if(fits()){cu.push(k);continue}m.removeChild(k)}
+      const ch=[...k.children],ttl=k.classList.contains('blk2')?k.querySelector(':scope>.bt'):null;
+      if(ch.length>1&&/^(UL|OL|DIV)$/.test(k.tagName)&&!k.classList.contains('svgbox')){
+        const items=ch.filter(c=>c!==ttl);let first=true,sn=k.tagName==='OL'?(parseInt(k.getAttribute('start'))||1):1;
+        while(items.length){
+          const sh=k.cloneNode(false);if(k.tagName==='OL')sh.setAttribute('start',sn);
+          if(ttl){const t=ttl.cloneNode(true);if(!first)t.textContent+=' (contd.)';sh.appendChild(t)}
+          m.appendChild(sh);let cnt=0;
+          while(items.length){const it=items[0];sh.appendChild(it);if(!fits()&&cnt>0){sh.removeChild(it);break}items.shift();cnt++;if(k.tagName==='OL')sn++}
+          cu.push(sh);first=false;if(items.length)np();
+        }
+      }else{m.appendChild(k);cu.push(k)}
+    }
+    if(cu.length)out.push(cu.map(x=>x.outerHTML).join(''));
+    if(!out.length)out.push('<p>(Empty note)</p>');
+    const ph=(n.imgs||[]).map((u,i)=>`<h3>📷 Photo ${i+1}</h3><img class="big" src="${u}" alt="">`);
+    pages=['@cover',...out,...ph,'@end'];N=pages.length;
+  }
+
+  function fill(i,inn){const h=pages[i];inn.dataset.f=1;inn.innerHTML=h==='@end'?endHTML():`<div class="rich">${h}</div>`}
+  function win(){for(let i=0;i<N;i++){const inn=els[i]&&els[i].querySelector('.nb-in');if(!inn||i===0)continue;
+    if(Math.abs(i-cur)<=2){if(!inn.dataset.f)fill(i,inn)}else if(inn.dataset.f){inn.innerHTML='';delete inn.dataset.f}}}
+  function paint(i){const p=els[i];if(!p)return;const a=ang[i];
+    p.style.transform=`rotateY(${a}deg)`;p.style.zIndex=a>-90?N-i:N+i;
+    p.style.visibility=(a<=-179.5&&i<cur-1)?'hidden':'';
+    const s=(Math.sin(-a/180*Math.PI)*.45).toFixed(3);p.querySelectorAll('.nb-sh').forEach(e=>e.style.opacity=s);
+    const nx=els[i+1];if(nx){const u=(a<0&&a>-180)?(1+a/180)*.34:0,e=nx.querySelector('.nb-un');if(e)e.style.opacity=u.toFixed(3)}}
+  function build(){
+    els.forEach(e=>e.remove());els=[];ang=[];tw=[];
+    for(let i=0;i<N;i++){const p=document.createElement('div');p.className='nb-pg';
+      p.innerHTML=i===0?cover:`<div class="nb-f"><div class="nb-holes"></div><div class="nb-in"></div><div class="nb-pn">${i<N-1?i+' / '+(N-2):''}</div><div class="nb-sh"></div><div class="nb-un"></div></div><div class="nb-b"><div class="nb-holes"></div><div class="nb-sh"></div></div>`;
+      book.appendChild(p);els.push(p);ang.push(i<cur?-180:0)}
+    for(let i=0;i<N;i++)paint(i);win();
+  }
+  function ui(){lab.textContent=cur===0?'Cover':(cur>=N-1&&N>1?'End':cur+' / '+(N-2));
+    rng.max=Math.max(1,N-1);rng.value=cur;q('[data-k=pv]').disabled=cur<=0;q('[data-k=nx]').disabled=cur>=N-1}
+
+  /* smooth tween with ease-in-out so the page lifts, swings and settles */
+  function anim(i,to,dur,delay){
+    if(tw[i])tw[i].dead=true;const from=ang[i];
+    if(RM()||Math.abs(from-to)<.5||dur<=0){ang[i]=to;paint(i);return}
+    const tk={dead:false};tw[i]=tk;const t0=performance.now()+(delay||0);
+    const step=now=>{if(tk.dead||closed)return;if(now<t0){requestAnimationFrame(step);return}
+      const u=Math.min(1,(now-t0)/dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
+      ang[i]=from+(to-from)*e;paint(i);if(u<1)requestAnimationFrame(step)};
+    requestAnimationFrame(step);
+  }
+  const dur=(k,to)=>Math.round(300+560*Math.abs(ang[k]-to)/180);
+  function flipTo(t){
+    t=Math.max(0,Math.min(N-1,t));if(t===cur)return;
+    const old=cur;cur=t;win();snd();
+    if(t>old){const n2=t-old;for(let k=old;k<t;k++){const j=k-old,riff=Math.max(0,n2-8);
+      if(j<riff){if(tw[k])tw[k].dead=true;ang[k]=-180;paint(k)}else anim(k,-180,dur(k,-180),(j-riff)*70)}}
+    else{const n2=old-t;for(let k=old-1;k>=t;k--){const j=old-1-k,riff=Math.max(0,n2-8);
+      if(j<riff){if(tw[k])tw[k].dead=true;ang[k]=0;paint(k)}else anim(k,0,dur(k,0),(j-riff)*70)}}
+    for(let i=0;i<N;i++)paint(i);ui();
+  }
+
+  /* swipe / drag the page like a real one */
+  let dg=null,pd=null;
+  book.addEventListener('pointerdown',e=>{if(e.button>0)return;const sc=e.target.closest('.katex-display,table');
+    pd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,lx:e.clientX,lt:performance.now(),v:0,skip:!!(sc&&sc.scrollWidth>sc.clientWidth+2)}});
+  book.addEventListener('pointermove',e=>{
+    if(!pd||pd.id!==e.pointerId)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y,now=performance.now();
+    pd.v=(e.clientX-pd.lx)/Math.max(1,now-pd.lt);pd.lx=e.clientX;pd.lt=now;
+    if(!dg){
+      if(pd.skip||Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.15)return;
+      const dir=dx<0?1:-1;if((dir===1&&cur>=N-1)||(dir===-1&&cur<=0)){pd=null;return}
+      const tg=dir===1?cur:cur-1;if(tw[tg])tw[tg].dead=true;
+      dg={dir,tg,x0:e.clientX,fr:0};try{book.setPointerCapture(e.pointerId)}catch(_){}
+    }
+    const d=dg.dir===1?dg.x0-e.clientX:e.clientX-dg.x0,fr=Math.max(0,Math.min(1,d/(W*.85)));
+    dg.fr=fr;ang[dg.tg]=dg.dir===1?-180*fr:-180+180*fr;paint(dg.tg);
+  });
+  const endP=e=>{
+    if(!pd||pd.id!==e.pointerId)return;
+    if(dg){const{dir,tg,fr}=dg,fast=pd.v*(dir===1?-1:1)>.45;dg=null;pd=null;
+      if(fr>.3||fast)flipTo(dir===1?cur+1:cur-1);else anim(tg,dir===1?0:-180,dur(tg,dir===1?0:-180));return}
+    const t=pd;pd=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)>8||performance.now()-t.t>450)return;
+    if(e.target.closest('button,a,input,[data-nb]'))return;
+    const r=book.getBoundingClientRect(),rx=(e.clientX-r.left)/r.width;
+    if(rx>.72)flipTo(cur+1);else if(rx<.2)flipTo(cur-1);else root.classList.toggle('hide');
+  };
+  book.addEventListener('pointerup',endP);
+  book.addEventListener('pointercancel',()=>{if(dg){anim(dg.tg,dg.dir===1?0:-180,300);dg=null}pd=null});
+
+  /* toolbar, popups, actions */
+  const closePop=()=>{if(pop){pop.remove();pop=null}};
+  function popup(kind,html){closePop();pop=document.createElement('div');pop.className='nb-pop';pop.dataset.kind=kind;pop.innerHTML=html;root.appendChild(pop)}
+  function tocItems(){const it=[];pages.forEach((h,i)=>{if(h[0]==='@')return;const re=/<h2[^>]*>([\s\S]*?)<\/h2>/g;let m;
+    while((m=re.exec(h))){const d=document.createElement('div');d.innerHTML=m[1];d.querySelectorAll('.katex-mathml').forEach(x=>x.remove());it.push([i,d.textContent.trim()])}});return it}
+  function repag(){clearTimeout(rt);rt=setTimeout(()=>{if(closed)return;const pos=N>1?cur/(N-1):0;layout();paginate();cur=Math.round(pos*(N-1));build();ui()},140)}
+  root.addEventListener('click',e=>{
+    const b=e.target.closest('[data-k],[data-nb]');const was=pop&&pop.dataset.kind;
+    if(!b){if(pop&&!e.target.closest('.nb-pop'))closePop();return}
+    const k=b.dataset.k||b.dataset.nb;
+    if(k!=='toc'&&k!=='mn')closePop();
+    if(k==='x')closeOv();
+    else if(k==='pv')flipTo(cur-1);else if(k==='nx')flipTo(cur+1);
+    else if(k==='fm'||k==='fp'){let ix=FS.indexOf(NBP.fs);if(ix<0)ix=2;ix=Math.max(0,Math.min(FS.length-1,ix+(k==='fp'?1:-1)));if(FS[ix]!==NBP.fs){NBP.fs=FS[ix];putP();root.style.setProperty('--nbfs',NBP.fs+'px');repag();toast('Text size '+NBP.fs+'px')}}
+    else if(k==='pp'){NBP.paper=PAPERS[(PAPERS.indexOf(NBP.paper)+1)%PAPERS.length];putP();root.dataset.p=NBP.paper;toast('Paper: '+NBP.paper)}
+    else if(k==='toc'){if(was==='toc'){closePop();return}const it=tocItems();popup('toc',it.length?it.map(([i,t])=>`<button data-k="go" data-g="${i}"><span>${esc(t)}</span><small>p.${i}</small></button>`).join(''):'<button disabled>No sections</button>')}
+    else if(k==='mn'){if(was==='mn'){closePop();return}popup('mn',o.tmp?'<button data-k="sv">💾 Save to Library</button>':'<button data-k="ed">✎ Edit note</button><button data-k="del">🗑 Delete note</button>')}
+    else if(k==='go')flipTo(+b.dataset.g);
+    else if(k==='ed')A.editTheory({id:n.id});
+    else if(k==='del')A.delTheory({id:n.id});
+    else if(k==='sv'){if(o.src)A.atSave({id:o.src})}
+    else if(k==='first')flipTo(1);
+    else if(k==='done'){const c=(D.chaps||[]).find(x=>x.id===n.chap);if(c){c.theory=true;c.last=today();save();confetti();chime();toast('✅ Theory marked complete')}else toast('Chapter not found','err')}
+  });
+  rng.addEventListener('input',()=>flipTo(+rng.value));
+  const onKey=e=>{if(!root.isConnected)return;
+    if(e.key==='ArrowRight'||e.key==='PageDown')flipTo(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')flipTo(cur-1);else if(e.key==='Escape')closeOv()};
+  const onRs=()=>{const sw=stage.clientWidth,sh=stage.clientHeight,nW=Math.max(250,Math.min(sw-36,620)),nH=Math.max(320,Math.min(sh-26,Math.round(nW*1.8)));if(Math.abs(nW-W)<3&&Math.abs(nH-H)<110)return;repag()};
+  document.addEventListener('keydown',onKey);window.addEventListener('resize',onRs);
+
+  document.getElementById('ov').appendChild(root);
+  layout();build();ui();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('on')));
+  const ready=async()=>{let t=0;while(!window.katex&&t++<14)await new Promise(r=>setTimeout(r,120));try{if(document.fonts&&document.fonts.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))])}catch(e){}};
+  tos.push(setTimeout(async()=>{await ready();if(closed)return;layout();paginate();build();const ld=q('.nb-load');if(ld)ld.remove();
+    const resume=(!o.tmp&&n.lastPg>1&&n.lastPg<N-1)?n.lastPg:1;ui();
+    tos.push(setTimeout(()=>{if(!closed)flipTo(resume)},RM()?0:550))},90));
+
+  openOv({el:root,onClose(){closed=true;tos.forEach(clearTimeout);clearTimeout(rt);
+    document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onRs);
+    if(!o.tmp&&D.theory.some(x=>x.id===n.id)){n.lastPg=cur>1?cur:0;save()}
+    root.classList.remove('on');setTimeout(()=>root.remove(),380)}});
+}
+A.readTheory=d=>nbOpen(D.theory.find(x=>x.id===d.id));
+A.nbPrev=d=>{const r=ATR[d.id];if(r)nbOpen({id:'tmp-'+r.id,subj:r.subj,chap:r.chap,title:r.title,content:r.content,imgs:[]},{tmp:1,src:r.id})};
+
+/* ---------- reference photos (unlimited, kept on this device) ---------- */
+const NBR={list:[],ready:false,
+  db(){return new Promise((res,rej)=>{const r=indexedDB.open('mi28',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})},
+  async load(){try{const db=await this.db();const v=await new Promise(res=>{const g=db.transaction('kv').objectStore('kv').get('noteRefs');g.onsuccess=()=>res(g.result);g.onerror=()=>res(null)});db.close();this.list=Array.isArray(v)?v:[]}catch(e){this.list=[]}this.ready=true},
+  async save(){try{const db=await this.db();await new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(this.list,'noteRefs');t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)});db.close()}catch(e){toast('Photos save nahi ho paayi (storage full?)','err')}}
+};
+NBR.load();
+function refGrid(){const g=$('#nbRefGrid');if(!g)return;
+  g.innerHTML=NBR.list.map((r,i)=>`<div class="nb-th"><img src="${r.u}" alt=""><button type="button" data-a="nbRefRm" data-ix="${i}" aria-label="Remove">✕</button><em>${i+1}</em></div>`).join('');
+  const c=$('#nbRefCnt');if(c)c.textContent=NBR.list.length?NBR.list.length+' photo'+(NBR.list.length>1?'s':'')+' added · AI inhe dekh kar style copy karega':'Abhi koi photo nahi'}
+C.nbRefPick=async(d,el)=>{const fs=[...el.files];el.value='';if(!fs.length)return;let ok=0,bad='';const c=$('#nbRefCnt');
+  for(let k=0;k<fs.length;k++){if(c)c.textContent='Adding '+(k+1)+' / '+fs.length+'…';
+    try{const u=await compress(fs[k],1400,.72);NBR.list.push({id:uid(),u});ok++}catch(e){bad=e.message}}
+  await NBR.save();refGrid();toast(ok?'✅ '+ok+' photo'+(ok>1?'s':'')+' added'+(bad?' (kuch skip hui: '+bad+')':''):(bad||'No photo added'),ok?'':'err')};
+A.nbRefRm=d=>{NBR.list.splice(+d.ix,1);NBR.save();refGrid()};
+A.nbRefClear=()=>{if(!NBR.list.length)return;ask('Saari reference photos hata dun?','Clear all',()=>{NBR.list=[];NBR.save();refGrid()})};
+const reEnc=(u,mx,qv)=>new Promise(res=>{const im=new Image();im.onerror=()=>res(u);im.onload=()=>{const s=Math.min(1,mx/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.width*s));c.height=Math.max(1,Math.round(im.height*s));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',qv))};im.src=u});
+/* no limit on the number of photos: if the request gets too big they are re-compressed, and only as a last resort evenly sampled */
+async function fitRefs(list){
+  const len=a=>a.reduce((s,u)=>s+u.length,0),LIM=15e6,steps=[[1100,.62],[900,.5],[720,.45],[600,.4]];
+  let arr=list.slice(),lv=0;
+  while(len(arr)>LIM&&lv<steps.length){const[mx,qv]=steps[lv++];const nx=[];for(const u of arr)nx.push(await reEnc(u,mx,qv));arr=nx}
+  if(len(arr)>LIM){const keep=Math.max(1,Math.floor(arr.length*LIM/len(arr))),stp=arr.length/keep;arr=Array.from({length:keep},(_,k)=>arr[Math.floor(k*stp)])}
+  return arr;
+}
+
+/* ---------- deeper prompts ---------- */
+try{AI_OUTPUT_LIMITS.theory=32000;AI_OUTPUT_LIMITS.notes=12000}catch(e){}
+const DEEP=`
+DEPTH UPGRADE (these rules OVERRIDE any earlier length target): this must be a truly deep, textbook-grade chapter of about 7000–10000 words, written to be read page by page in a notebook, so keep paragraphs short and every "##" section moderately sized (about 250–450 words) instead of a few gigantic sections. For EVERY sub-topic: (a) open with an everyday-life analogy or a tiny experiment; (b) build the concept from zero; (c) give at least THREE fully solved :::example blocks — one easy (NCERT/board level), one JEE Main level, one JEE Advanced level — plus a fourth conceptual / trap / multi-concept example wherever possible; every example shows the reasoning in words, not only arithmetic, and ends with a one-line "Key takeaway". DIAGRAMS: draw an SVG for every sub-topic that has anything visual — at least 10 diagrams in total — and ALSO put a "## 🗺️ Chapter Map" concept-map SVG right after the overview, showing how all sub-topics connect. Add a diagram inside every worked example that is visual (FBD, ray diagram, graph, circuit, structure, mechanism). At the very end add "## 🧩 Extra Solved Problem Bank" with 8 more mixed problems (easy to advanced), fully solved. Never say "similar to above" or skip steps; if the answer is getting long, keep going — completeness is the goal.`;
+const DEEP_N=`
+NOTES UPGRADE: make the short notes visually rich — start with a "## 🗺️ Chapter Map" SVG mind-map, include at least 3 compact labeled SVG diagrams, a formula table per sub-topic, and 2 "⚡ Quick example" lines (problem + 2-3 line solution) per sub-topic.`;
+const REF=(m,k)=>`
+STUDENT'S OWN NOTE PHOTOS: the LAST ${k} attached image(s) are photos of the student's REAL notes (handwritten or printed). Study them carefully BEFORE writing: how they organise a chapter (order of headings, boxes, numbering, tables, colour-coding), their abbreviations and shorthand, mnemonics, how they draw diagrams, what they emphasise, how detailed they are, and the language mix. Then write the ${m==='theory'?'THEORY':'SHORT NOTES'} for this chapter INSPIRED by that style and structure (similar section order, similar shorthand and layout using the allowed Markdown/blocks), while still covering the complete syllabus correctly. Keep good points and tricks from the photos that belong to this chapter, silently fix any mistakes, and add whatever is missing. Ignore photos that are unreadable or from another chapter. Never claim to reproduce the handwriting.`;
+const nbSys=(l,m,k)=>thSys(l,m)+(m==='theory'?DEEP:DEEP_N)+(k?REF(m,k):'');
+const _k=THC.key.bind(THC);THC.key=(...a)=>{const k=_k(...a);return k?k.replace(/^v5/,'v6'):k};
+
+/* ---------- generator sheet with reference-photo option ---------- */
+A.aiTheory=()=>{const sj=tab('ths','Physics');
+  sheet('🤖 AI Theory & Short Notes',`${D.prof.key?'':noKey()}<div class="sub">Zyada detailed theory (3+ examples har topic ka, 10+ diagrams) ya quick short notes. Generate hone ke baad notebook ki tarah padho aur Library me save karo.</div><label class="l">Subject</label><select id="at_s" data-c="ats">${optHtml(SUBJ,sj)}</select><label class="l">Chapter</label><select id="at_c">${chapOpts(sj)}</select><label class="l">What to generate</label><select id="at_t">${optHtml([['both','Detailed Theory + Short Notes'],['theory','Detailed Theory only'],['notes','Short Notes only']],'both')}</select><label class="l">Language</label><select id="at_l">${optHtml(['Hinglish','English','Hindi'],U.lang)}</select><label class="l">Extra focus (optional)</label><input id="at_x" placeholder="e.g. JEE Advanced level, derivations, rotational motion"><div class="card mt" style="padding:12px"><b>📸 Reference photos — apne real notes</b><div class="sub">Apni copy / short notes ki photos add karo (jitni chahe, koi limit nahi). AI unka layout, shorthand, tricks aur depth dekh kar usi style me notes banayega. Photos is phone me saved rehti hain.</div><div class="row wr mt8"><label class="btn sec sm" style="cursor:pointer">🖼️ Gallery<input type="file" accept="image/*" multiple hidden data-c="nbRefPick"></label><label class="btn sec sm" style="cursor:pointer">📷 Camera<input type="file" accept="image/*" capture="environment" hidden data-c="nbRefPick"></label><button class="btn sec sm" data-a="nbRefClear">Clear all</button></div><div class="sub mt8" id="nbRefCnt"></div><div class="nb-refs" id="nbRefGrid"></div><label class="row mt8" style="gap:8px;align-items:center;font-size:13px"><input type="checkbox" id="at_rt" style="width:auto"> Detailed theory me bhi in photos se inspire ho</label></div><button class="btn blk mt" id="atGo" data-a="atGo">✨ Generate</button><div id="atOut" class="mt"></div>`,{full:1,onClose(){}});
+  if(NBR.ready)refGrid();else NBR.load().then(refGrid)};
+
+const nbCard=r=>`<div class="card" style="padding:13px"><b style="overflow-wrap:anywhere">${esc(r.title)}</b><div class="row wr mt8"><button class="btn sm" data-a="nbPrev" data-id="${r.id}">📖 Notebook me padho</button><button class="btn sm sec" data-a="atSave" data-id="${r.id}">💾 Save to Library</button></div><details class="mt8"><summary class="sub" style="cursor:pointer">Quick preview</summary><div class="mt8">${rich(r.content)}</div></details></div>`;
+
+A.atGo=async()=>{
+  const subj=$('#at_s').value,chap=$('#at_c').value,t=$('#at_t').value,lang=$('#at_l').value,x=$('#at_x').value.trim();
+  if(!chap)return toast('Choose a chapter first','err');if(!D.prof.key)return toast('Add an API key in Settings first','err');
+  const modes=t==='both'?['theory','notes']:[t],refT=!!($('#at_rt')&&$('#at_rt').checked);
+  const b=$('#atGo'),force=/again/i.test(b.textContent);b.disabled=true;b.innerHTML='<span class="spin"></span> Generating…';
+  CUR=new AbortController();const res=[],live={};let err='',pt=0;
+  JOB.theory={kind:'theory',label:'Writing theory…',state:'run',home:'theory',ctl:CUR};pill();
+  const paint=()=>{pt=0;const o=$('#atOut');if(!o)return;
+    o.innerHTML=`<div class="row" style="justify-content:center;padding:12px"><span class="spin"></span><span>Writing live… <a class="lk" data-a="aiCancel">cancel</a></span></div>`+modes.map(m=>live[m]?`<div class="card" style="padding:13px"><b>${m==='theory'?'📘 Detailed Theory':'⚡ Short Notes'}</b><div class="mt8" style="white-space:pre-wrap;font-size:12.5px;max-height:320px;overflow:auto;overflow-wrap:anywhere">${esc(live[m].slice(-1800))}</div></div>`:'').join('')};
+  paint();
+  await Promise.all(modes.map(async(m,i)=>{
+    const title=(m==='theory'?'📘 Detailed Theory — ':'⚡ Short Notes — ')+chapName(chap);
+    const useRef=NBR.list.length>0&&(m==='notes'||refT);
+    const ck=useRef?null:THC.key(subj,chap,m,lang,x),hit=(force||!ck)?null:THC.get(ck);
+    if(hit){const id=uid();ATR[id]={id,subj,chap,mode:m,title,content:hit};res[i]=ATR[id];if(i===0)toast('⚡ Loaded instantly (saved copy). “Generate again” se fresh version milega.');return}
+    try{
+      const rf=await BK.ctx(subj,[chap],{mode:m,focus:x,maxChars:m==='theory'?60000:24000,maxImgs:8});
+      if(i===0){if(rf.src)toast('📚 Using book: '+rf.src);else if(rf.need.length)toast('📚 Set chapter pages: '+rf.need[0],'err')}
+      let refImgs=[];
+      if(useRef){const fit=await fitRefs(NBR.list.map(r=>r.u));refImgs=fit.map(imgPart).filter(Boolean);
+        if(fit.length<NBR.list.length)toast('Photos bahut zyada the: '+fit.length+' / '+NBR.list.length+' bheji gayi (size limit)','err')}
+      const msg=rf.text+`Subject: ${subj}\nChapter: ${chapName(chap)}\n${x?'Extra focus requested by student: '+x+'\n':''}\nWrite the ${m==='theory'?'DETAILED THEORY':'SHORT NOTES'} for this chapter now, covering the complete JEE syllabus of this chapter. Include diagrams as per the diagram rules.`;
+      const parts=[{text:msg},...rf.imgs,...refImgs],opts={sys:nbSys(lang,m,refImgs.length),signal:CUR.signal,max:m==='theory'?32000:12000};
+      let txt;
+      try{txt=await smartGen([{role:'user',parts}],{...opts,timeout:300000,onText:s=>{live[m]=s;if(!pt)pt=setTimeout(paint,400)}})}
+      catch(e){if(e.message==='Cancelled')throw e;txt=await aiGen([{role:'user',parts}],{...opts,timeout:300000,think:0})}
+      THC.set(ck,txt);const id=uid();ATR[id]={id,subj,chap,mode:m,title,content:txt};res[i]=ATR[id];
+    }catch(e){err=err||e.message}
+  }));
+  clearTimeout(pt);const got=res.filter(Boolean);delete JOB.theory;pill();
+  const bb=$('#atGo');if(bb){bb.disabled=false;bb.textContent='✨ Generate again'}
+  const o=$('#atOut');
+  if(!o){if(got.length){got.forEach(r=>{if(!r.saved){D.theory.push({id:uid(),subj:r.subj,chap:r.chap,title:r.title,content:r.content,imgs:[],at:today(),ai:1});r.saved=1}});save();toast('✅ Theory saved to Library');notify('Theory ready','Saved to your Theory Library')}else if(err)toast(err,'err');return}
+  o.innerHTML=(err?`<div class="empty"><b>${got.length?'Partly generated':'Could not generate'}</b><p>${esc(err)}</p></div>`:'')+got.map(nbCard).join('');
+};
 })();
 
 </script>
@@ -2710,7 +3547,7 @@ return h.includes(mk)?h.replace(mk,card+mk):h+card};
   window.__idbPut=async v=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'D');t.oncomplete=()=>{db.close();res()};t.onerror=t.onabort=()=>{db.close();rej(t.error)}})};
   const get=async()=>{const db=await open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get('D');q.onsuccess=()=>{db.close();res(q.result||null)};q.onerror=()=>{db.close();rej(q.error)}})};
   const start=()=>{document.querySelectorAll('script.app-src').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;document.body.appendChild(n)})};
-  Promise.race([get().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),3000))]).then(v=>{window.__IDB=v}).finally(start);
+  Promise.race([get().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]).then(v=>{window.__IDB=v}).finally(start);
 })();
 </script>
 </body>
