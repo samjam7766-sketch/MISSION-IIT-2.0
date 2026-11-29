@@ -12,8 +12,9 @@
 <meta name="apple-mobile-web-app-title" content="MissionIIT">
 <title>Mission IIT 2028</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css" media="print" onload="this.media='all'">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("mi28_theme")||"luxe"}catch(e){document.documentElement.dataset.theme="luxe"}</script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
 <script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/mhchem.min.js"></script>
 <style>
@@ -491,7 +492,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--acc)!important;backgr
 <body>
 <div id="app">
   <button class="hb fab" data-a="drawer" aria-label="Menu">☰</button>
-  <div id="main"><div id="view"></div></div>
+  <div id="main"><div id="view"><div class="wrap sk" id="boot-sk" aria-hidden="true"><div class="sk-b" style="height:118px;margin-top:14px"></div><div class="sk-r"><div class="sk-b" style="height:84px"></div><div class="sk-b" style="height:84px"></div></div><div class="sk-b" style="height:150px"></div><div class="sk-b" style="height:96px"></div><div class="sk-b" style="height:96px"></div></div></div></div>
   <div id="dim" data-a="closeOv"></div>
   <aside id="drawer"></aside>
   <div id="ov"></div>
@@ -529,7 +530,7 @@ const h=new Headers((o&&o.headers)||{});h.delete('x-goog-api-key');return f(nu,O
 return f(u,o)}})();
 
 /* ============ data ============ */
-const DEF=()=>({prof:{name:'Samarth',aim:'IIT Bombay CSE',date:'2028-01-02',sub:'Small progress every day. Big result in 2028.',theme:'bw',sound:true,reduce:false,target:6,pf:25,ps:5,pl:15,key:'',model:'gemini-3.5-flash',lang:'Hinglish'},
+const DEF=()=>({prof:{name:'Samarth',aim:'IIT Bombay CSE',date:'2028-01-02',sub:'Small progress every day. Big result in 2028.',theme:'luxe',dsv:1,sound:true,reduce:false,target:6,pf:25,ps:5,pl:15,key:'',model:'gemini-3.5-flash',lang:'Hinglish'},
  tasks:[],prog:{},chaps:[],v2:1,dpps:[],mocks:[],backlog:[],revs:[],errors:[],theory:[],tests:[],reports:[],tutor:[],pomo:[],notified:{}});
 let D;
 try{const b=JSON.parse(localStorage.getItem(LS)||'null'),a=window.__IDB;D=(a&&(!b||(a._ts||0)>=(b._ts||0)))?a:b}catch(e){D=window.__IDB||null}
@@ -537,7 +538,7 @@ try{const b=JSON.parse(localStorage.getItem(LS)||'null'),a=window.__IDB;D=(a&&(!
 let _sv=0,_sbusy=false,_sagain=false;
 function save(){clearTimeout(_sv);_sv=setTimeout(persist,900)}
 async function persist(){clearTimeout(_sv);if(_sbusy){_sagain=true;return}_sbusy=true;
-  try{D._ts=Date.now();await window.__idbPut(D);try{localStorage.removeItem(LS)}catch(e){}}
+  try{D._ts=Date.now();await window.__idbSave(D);try{localStorage.removeItem(LS)}catch(e){}}
   catch(e){try{localStorage.setItem(LS,JSON.stringify(D))}catch(e2){toast('Storage full — export a backup and remove large images','err')}}
   _sbusy=false;if(_sagain){_sagain=false;save()}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')persist()});
@@ -764,7 +765,7 @@ const S={screen:'home'};
 function drawerHTML(){return`<div class="dh"><div class="av">${esc((D.prof.name||'S')[0].toUpperCase())}</div><div class="dn"><b>${esc(D.prof.name)}</b><small>🎯 ${esc(D.prof.aim)}</small></div><button class="ib" data-a="closeOv">✕</button></div><div class="dm">${NAV.map(([k,l,e],ix)=>`<div class="di ${S.screen===k?'on':''}" style="--i:${ix}" data-a="navTo" data-s="${k}"><div class="e">${e}</div><span>${l}</span>${k==='tutor'?`<em class="chip" style="font-style:normal">${esc(D.prof.lang)}</em>`:''}<i>›</i></div>`).join('')}</div><div class="df">Mission IIT 2028<br>Target: ${D.prof.date}</div>`}
 function openDrawer(){if(ovl.some(o=>o.drawer))return;$('#drawer').innerHTML=drawerHTML();$('#drawer').classList.add('on');drawerFx();$('#dim').classList.add('on');openOv({drawer:1,onClose(){$('#drawer').classList.remove('on');$('#dim').classList.remove('on')}})}
 A.navTo=d=>{closeOv();go(d.s)};
-function go(s){S.screen=s;U.q='';const v=$('#view');v.innerHTML=`<div class="wrap">${R[s]()}</div>`;$('#main').scrollTop=0;chrome();after();reveal()}
+function go(s){const same=S.screen===s&&!!$('#view .wrap:not(.sk)');S.screen=s;U.q='';const v=$('#view'),h=`<div class="wrap">${R[s]()}</div>`;if(window.mxRender)window.mxRender(v,h,same);else v.innerHTML=h;$('#main').scrollTop=0;chrome();after();reveal()}
 let IO=null;
 function reveal(){if(IO){IO.disconnect();IO=null}const m=$('#main');if(!m||RM()||!window.IntersectionObserver)return;
   IO=new IntersectionObserver(es=>{let k=0;es.forEach(e=>{if(e.isIntersecting){e.target.style.transitionDelay=(k++*70)+'ms';e.target.classList.add('in');IO.unobserve(e.target)}})},{root:m,rootMargin:'0px 0px -5% 0px',threshold:.04});
@@ -773,7 +774,7 @@ function drawerFx(){const dm=$('#drawer .dm');if(!dm||RM())return;const items=[.
   const fx=()=>{raf=0;const r=dm.getBoundingClientRect(),st=dm.scrollTop,mx=dm.scrollHeight-dm.clientHeight;items.forEach(it=>{const b=it.getBoundingClientRect(),d=Math.min(st>4?b.top-r.top:999,st<mx-4?r.bottom-b.bottom:999),f=Math.max(0,Math.min(1,(d+6)/64));it.style.opacity=(.35+.65*f).toFixed(3);it.style.scale=(.93+.07*f).toFixed(3)})};
   
   const on=dm.querySelector('.di.on');if(on)setTimeout(()=>{const t=on.offsetTop-dm.clientHeight/2+on.offsetHeight/2;if(t>0)dm.scrollTo({top:t,behavior:'smooth'})},650)}
-function refresh(){const m=$('#main'),y=m.scrollTop;$('#view').innerHTML=`<div class="wrap" style="animation:none">${R[S.screen]()}</div>`;m.scrollTop=y;chrome();after()}
+function refresh(){const m=$('#main'),y=m.scrollTop,h=`<div class="wrap" style="animation:none">${R[S.screen]()}</div>`;if(window.mxRender)window.mxRender($('#view'),h,true);else $('#view').innerHTML=h;m.scrollTop=y;chrome();after()}
 function after(){if(S.screen==='pomo')pmPaint();if(S.screen==='daily')I.dailyCalc()}
 function chrome(){document.documentElement.dataset.theme=D.prof.theme;document.documentElement.classList.toggle('rm',D.prof.reduce);$('#tc').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#f3f5fa'}
 
@@ -1045,7 +1046,7 @@ Each array item is an object with these keys:
   "match" = Match the Following: "q" is a short instruction such as "Match the entries of List-I with List-II and choose the correct option"; "matchL" = 4 strings like "(P) …", "(Q) …"; "matchR" = 4 or 5 strings like "(1) …"; "options" = 4 distinct strings each giving a full mapping like "P→2; Q→1; R→4; S→3"; exactly ONE mapping is correct; "answer" = its index 0-3.`:''}
 "ch": the 1-based number of the chapter (from the numbered list in the user message) this question belongs to; "topic": short sub-topic name; "difficulty": "Moderate" | "Hard" | "Advanced"; "q": the question text in clear English exam style (LaTeX in $...$); "options": exactly 4 distinct strings (empty array for int); "answer"; "matchL"/"matchR" only for match; "diagram": SVG string or ""; "solution": detailed step-by-step Markdown in ${langName(lang)} (concept, formula, working, and the final answer; for multi-correct justify every option; for match justify every pair; for integer show the calculation and the final value).
 ${TFIG}
-Questions must be varied, conceptual and numerically clean. Keep every solution to 2-4 concise lines. Add a diagram ONLY when the question cannot be understood without one, keep any SVG under 1200 characters, and never mention a figure unless you supply the diagram. Verify every answer by solving twice; for single-correct exactly one option is correct. In JSON strings write every LaTeX backslash doubled (e.g. \\\\frac) and newlines as \\n.`;
+Questions must be varied, conceptual and numerically clean. Keep every solution concise but complete: 2-4 lines for Moderate questions and up to 8 lines for Hard or Advanced questions, showing the key reasoning steps. Add a diagram ONLY when the question cannot be understood without one, keep any SVG under 1200 characters, and never mention a figure unless you supply the diagram. Verify every answer by solving twice; for single-correct exactly one option is correct. In JSON strings write every LaTeX backslash doubled (e.g. \\\\frac) and newlines as \\n.`;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function genTest(cfg,onProg){const SG=()=>cfg.sig||(CUR&&CUR.signal);
   const jobs=[];
@@ -1058,7 +1059,7 @@ async function genTest(cfg,onProg){const SG=()=>cfg.sig||(CUR&&CUR.signal);
     let got=[];
     for(let tries=0;tries<2;tries++){
       if(SG()&&SG().aborted)throw new Error('Cancelled');
-      try{const t=await smartGen([{role:'user',parts:[{text:msg},...rf.imgs]}],{sys:tSys(cfg.pat,cfg.lang,cfg.diff),json:true,think:1,max:5000,timeout:80000,signal:SG()});
+      try{const t=await smartGen([{role:'user',parts:[{text:msg},...rf.imgs]}],{sys:tSys(cfg.pat,cfg.lang,cfg.diff)+(window.nbBooks?window.nbBooks(job.p.subj,cfg,sub):''),json:true,think:1,max:8000,timeout:130000,signal:SG()});
         let j;try{j=parseJ(t)}catch(e){continue}
         const v=valQ(j,cfg.pat);if(v.length>got.length)got=v;if(got.length>=Math.ceil(job.chunk.length*.6))break}
       catch(e){if(e.message==='NOKEY'||e.message==='Cancelled')throw e;if(/Rate limit/i.test(e.message)){await sleep(9000);continue}if(tries===1&&!got.length)throw e}}
@@ -1071,14 +1072,14 @@ async function genTest(cfg,onProg){const SG=()=>cfg.sig||(CUR&&CUR.signal);
 const patSel=(id,cb,cur)=>`<select id="${id}" data-c="${cb}">${optHtml([['main','JEE Main pattern'],['adv','JEE Advanced pattern']],cur)}</select>`;
 const langDiff=(p,cur)=>`<div><label class="l">Difficulty</label><select id="${p}_d">${optHtml(['Moderate','Hard','Advanced'],cur)}</select></div><div><label class="l">Language (solutions)</label><select id="${p}_l">${optHtml(['Hinglish','English','Hindi'],U.lang)}</select></div>`;
 R.tests=()=>{const t=tcv();return`${head('Practice','AI Test Center','AI-generated JEE practice — not official PYQs.','')}<div class="mt">${segs('tcm',[['chap','Chapter-wise'],['full','Full Test'],['hist','Results']],t)}</div></div>`+(t==='chap'?tcChap():t==='full'?tcFull():tcHist())};
-const tcChap=()=>{const p=U.tcp||'main';return`${D.prof.key?'':noKey()}<div class="card"><b>📘 Chapter-wise Test</b><div class="sub">One chapter, JEE-style question types, figures drawn where needed.</div><label class="l">Subject</label><select id="tc_s" data-c="tcs">${optHtml(SUBJ,U.tcs||'Physics')}</select><label class="l">Chapter</label><select id="tc_c">${chapOpts(U.tcs||'Physics')}</select><label class="l">Exam pattern</label>${patSel('tc_p','tcAuto',p)}<div class="sub mt8" id="tc_pd">${PAT[p].desc}</div><div class="g2">${langDiff('tc',p==='adv'?'Advanced':'Moderate')}<div><label class="l">Questions (3–30)</label><input id="tc_n" data-i="tcN" type="number" min="3" max="30" value="10" inputmode="numeric"></div><div><label class="l">Time (min)</label><input id="tc_t" type="number" min="1" max="180" value="${Math.round(10*PAT[p].time)}" inputmode="numeric"></div></div><button class="btn blk mt" id="tcGo" data-a="tcStart">▶ Generate &amp; Start Test</button><div id="tcProg" class="sub mt8"></div></div>`};
+const tcChap=()=>{const p=U.tcp||'main';return`${D.prof.key?'':noKey()}<div class="card"><b>📘 Chapter-wise Test</b><div class="sub">One chapter, JEE-style question types, figures drawn where needed.</div><label class="l">Subject</label><select id="tc_s" data-c="tcs">${optHtml(SUBJ,U.tcs||'Physics')}</select><label class="l">Chapter</label><select id="tc_c">${chapOpts(U.tcs||'Physics')}</select><label class="l">Exam pattern</label>${patSel('tc_p','tcAuto',p)}<div class="sub mt8" id="tc_pd">${PAT[p].desc}</div><div class="g2">${langDiff('tc','Advanced')}<div><label class="l">Questions (3–30)</label><input id="tc_n" data-i="tcN" type="number" min="3" max="30" value="10" inputmode="numeric"></div><div><label class="l">Time (min)</label><input id="tc_t" type="number" min="1" max="180" value="${Math.round(10*PAT[p].time)}" inputmode="numeric"></div></div><button class="btn blk mt" id="tcGo" data-a="tcStart">▶ Generate &amp; Start Test</button><div id="tcProg" class="sub mt8"></div></div>`};
 const tfCount=()=>D.chaps.filter(c=>(U.tfSel||{})[c.id]).length;
 const tcFull=()=>{const p=U.tfp||'main';U.tfSel=U.tfSel||{};const sz=SIZES[p].half;
   const grp=SUBJ.map(s=>{const cs=chapsOf(s);return`<div class="mt8"><div class="row sp"><b style="color:${sc(s)}">${s}</b><a class="lk" data-a="tfAll" data-s="${s}" style="font-size:11px">Select / clear all</a></div>${cs.length?`<div class="chps" id="tfg_${s}">${cs.map(c=>`<button type="button" class="cp ${U.tfSel[c.id]?'on':''}" data-a="tfChap" data-id="${c.id}">${s==='Chemistry'?esc(c.grp.replace(' Chemistry','').slice(0,3))+' · ':''}${esc(c.name)}</button>`).join('')}</div>`:'<div class="sub mt8">No chapters added in Chapter Tracker yet.</div>'}</div>`}).join('');
-  return`${D.prof.key?'':noKey()}<div class="card"><div class="row sp"><b>🎯 Full Test — select chapters</b><span class="chip acc" id="tfCnt">${tfCount()} selected</span></div><div class="sub">Pick any chapters from your tracker, across subjects. Questions are spread equally over the selected subjects.</div>${grp}</div><div class="card"><label class="l" style="margin-top:0">Exam pattern</label>${patSel('tf_p','tfApply',p)}<div class="sub mt8" id="tf_pd">${PAT[p].desc}</div><div class="g2"><div><label class="l">Test size</label><select id="tf_pre" data-c="tfApply">${optHtml([['mini','Mini'],['half','Half'],['full','Full paper'],['custom','Custom']],'half')}</select></div>${langDiff('tf',p==='adv'?'Advanced':'Moderate').replace(/<div><label class="l">Language/,'<div><label class="l">Language')}<div><label class="l">Total questions (3–90)</label><input id="tf_n" type="number" min="3" max="90" value="${sz}" inputmode="numeric"></div><div><label class="l">Time (min)</label><input id="tf_t" type="number" min="1" max="300" value="${Math.round(sz*PAT[p].time)}" inputmode="numeric"></div></div><div class="sub mt8">Larger tests are generated in batches and can take several minutes — keep this screen open.</div><button class="btn blk mt" id="tfGo" data-a="tfStart">▶ Generate &amp; Start Full Test</button><div id="tfProg" class="sub mt8"></div></div>`};
+  return`${D.prof.key?'':noKey()}<div class="card"><div class="row sp"><b>🎯 Full Test — select chapters</b><span class="chip acc" id="tfCnt">${tfCount()} selected</span></div><div class="sub">Pick any chapters from your tracker, across subjects. Questions are spread equally over the selected subjects.</div>${grp}</div><div class="card"><label class="l" style="margin-top:0">Exam pattern</label>${patSel('tf_p','tfApply',p)}<div class="sub mt8" id="tf_pd">${PAT[p].desc}</div><div class="g2"><div><label class="l">Test size</label><select id="tf_pre" data-c="tfApply">${optHtml([['mini','Mini'],['half','Half'],['full','Full paper'],['custom','Custom']],'half')}</select></div>${langDiff('tf','Advanced').replace(/<div><label class="l">Language/,'<div><label class="l">Language')}<div><label class="l">Total questions (3–90)</label><input id="tf_n" type="number" min="3" max="90" value="${sz}" inputmode="numeric"></div><div><label class="l">Time (min)</label><input id="tf_t" type="number" min="1" max="300" value="${Math.round(sz*PAT[p].time)}" inputmode="numeric"></div></div><div class="sub mt8">Larger tests are generated in batches and can take several minutes — keep this screen open.</div><button class="btn blk mt" id="tfGo" data-a="tfStart">▶ Generate &amp; Start Full Test</button><div id="tfProg" class="sub mt8"></div></div>`};
 const tcHist=()=>D.tests.length?D.tests.slice().reverse().map(x=>`<div class="card" data-a="tcView" data-id="${x.id}" style="cursor:pointer;padding:13px"><div class="row sp"><div style="min-width:0"><b style="overflow-wrap:anywhere">${esc(x.title||chapName(x.chap))}</b><div class="sub">${x.mode==='full'?'Full Test':esc(x.subj)} · ${x.pat?PAT[x.pat].name:'Legacy'} · ${esc(x.diff)} · ${fd(x.date)}</div></div><span class="chip ${pct(x.score,x.max)>=40?'ok':'bad'}">${x.score}/${x.max}</span></div><div class="sub mt8">✔ ${x.correct}${x.partial?' · ◐ '+x.partial:''} · ✘ ${x.wrong} · — ${x.skipped} · Accuracy ${x.acc}%</div></div>`).join(''):emptyBox('No tests yet','Your submitted tests with solutions appear here.');
 C.tcs=(d,el)=>{U.tcs=el.value;$('#tc_c').innerHTML=chapOpts(el.value)};
-C.tcAuto=(d,el)=>{const p=el.value;U.tcp=p;$('#tc_pd').textContent=PAT[p].desc;const n=Math.round(num($('#tc_n').value))||10;$('#tc_t').value=Math.round(n*PAT[p].time);$('#tc_d').value=p==='adv'?'Advanced':'Moderate'};
+C.tcAuto=(d,el)=>{const p=el.value;U.tcp=p;$('#tc_pd').textContent=PAT[p].desc;const n=Math.round(num($('#tc_n').value))||10;$('#tc_t').value=Math.round(n*PAT[p].time);$('#tc_d').value='Advanced'};
 I.tcN=(d,el)=>{const p=$('#tc_p').value,n=Math.round(num(el.value));if(n>0)$('#tc_t').value=Math.round(n*PAT[p].time)};
 C.tfApply=()=>{const p=$('#tf_p').value,pre=$('#tf_pre').value;U.tfp=p;$('#tf_pd').textContent=PAT[p].desc;if(pre!=='custom'){const n=SIZES[p][pre];$('#tf_n').value=n;$('#tf_t').value=Math.round(n*PAT[p].time)}};
 const tfCnt=()=>{const e=$('#tfCnt');if(e)e.textContent=tfCount()+' selected'};
@@ -2788,7 +2789,7 @@ A.vzOpen=d=>{const v=D.visuals.find(x=>x.id===d.id);if(!v)return;sheet('🎬 '+e
 /* Drawer v2: grouped accordions + search, Tutor (left) & Settings (right) as hanging circles */
 (function(){
 document.head.insertAdjacentHTML('beforeend','<style>#drawer .dsr{padding:10px 12px 0}#drawer .dsr input{width:100%;padding:10px 14px;border-radius:12px}.dg{margin:6px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}.dgh{width:100%;display:flex;align-items:center;gap:8px;padding:12px 14px;border:0;background:var(--inp);color:var(--text);font:inherit;font-weight:700;font-size:13.5px;cursor:pointer;text-align:left}.dgh span{flex:1}.dgh em{font-style:normal;font-size:11px;color:var(--mut);background:var(--card);border-radius:99px;padding:2px 8px}.dgh i{font-style:normal;font-size:18px;color:var(--mut);transition:transform .2s}.dg.open .dgh i{transform:rotate(90deg)}.dg .dl{display:none;padding:4px}.dg.open .dl{display:block}#drawer .dm{padding-bottom:30px}.dbar{position:relative;display:flex;justify-content:space-between;align-items:flex-end;padding:0 18px calc(env(safe-area-inset-bottom) + 10px);border-top:1px solid var(--line);background:var(--card);min-height:64px}.dbar .dc{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10.5px;font-weight:700;color:var(--mut);cursor:pointer;margin-top:-24px;max-width:96px;text-align:center}.dbar .dc b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:25px;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 8px 18px rgba(0,0,0,.28);border:3px solid var(--card)}.dbar .dc.on b{outline:3px solid var(--acc)}.dbar .dft{flex:1;text-align:center;font-size:10px;color:var(--mut);padding-bottom:6px;line-height:1.4}</style>');
-const G=[['plan','📅','Plan & Track',['todo','daily','monthly','cal','pomo','focus']],['learn','📖','Learn',['chapters','theory','books','flashcards','revision','visual']],['test','🧪','Practice & Tests',['tests','mocks','dpp','pyq','errors','backlog','doubts']],['ins','📈','Insights',['rank','weak','weekly','achievements','searchall']]];
+const G=[['plan','📅','Plan & Track',['todo','daily','monthly','cal','pomo','focus','timetable','distract','well']],['learn','📖','Learn',['chapters','theory','books','flashcards','revision','visual','qnotes','voice']],['test','🧪','Practice & Tests',['tests','mocks','dpp','pyq','errors','backlog','doubts','sim']],['ins','📈','Insights',['rank','weak','weekly','achievements','searchall']]];
 drawerHTML=function(){const nv=Object.fromEntries(NAV.map(n=>[n[0],n])),used=new Set(['tutor','settings']);let ix=0;if(U.drOpen===undefined)U.drOpen={plan:1};
  const item=k=>{const n=nv[k];if(!n)return'';used.add(k);return`<div class="di ${S.screen===k?'on':''}" style="--i:${ix++}" data-a="navTo" data-s="${k}"><div class="e">${n[2]}</div><span>${n[1]}</span><i>›</i></div>`};
  const grp=(g,e,t,keys)=>{const its=keys.map(item).join('');if(!its)return'';const act=keys.includes(S.screen),op=act||U.drOpen[g];return`<div class="dg ${op?'open':''}" data-g="${g}"><button class="dgh" data-a="drG" data-g="${g}"><span>${e} ${t}</span><em>${keys.filter(k=>nv[k]).length}</em><i>›</i></button><div class="dl">${its}</div></div>`};
@@ -3160,6 +3161,7 @@ h2.t{background:none!important;-webkit-background-clip:initial!important;backgro
 <script type="text/plain" class="app-src">
 /* ===== NTA-style CBT test interface (overrides) ===== */
 (function(){
+window.__tAppPaint=tPaint;window.__tAppPal=tPal;
 const st=(i)=>{const q=T.qs[i],a=isAns(q,T.ans[i]),m=!!T.rev[i],v=!!(T.vis&&T.vis[i]);return a&&m?'am':m?'mk':a?'an':v?'na':'nv'};
 const counts=()=>{const c={nv:0,na:0,an:0,mk:0,am:0};T.qs.forEach((q,i)=>c[st(i)]++);return c};
 const clsOf=s=>s==='nv'?'':s;
@@ -3228,17 +3230,19 @@ background:radial-gradient(1100px 650px at 50% -10%,#6b5a48 0,#3a2e24 55%,#241b1
 .nb-top b{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}
 .nb-ib{width:36px;height:36px;border-radius:12px;border:0;background:rgba(255,255,255,.13);color:#fff;font-size:14px;font-weight:700;cursor:pointer;flex:none;transition:transform .15s,background .2s}
 .nb-ib:active{transform:scale(.9);background:rgba(255,255,255,.25)}.nb-ib:disabled{opacity:.35}
-.nb-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.nb-book{position:relative;perspective:2400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-left:10px;
+.nb-stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none}
+.nb-zoom{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;transform-origin:50% 50%}
+.nb-book{position:relative;perspective:2400px;user-select:none;-webkit-user-select:none;margin-left:10px;flex:none;
 box-shadow:3px 3px 0 #eee6d2,6px 6px 0 #e3d9c0,9px 9px 0 #d8ccb0,0 30px 50px -10px rgba(0,0,0,.55)}
 .nb[data-p=night] .nb-book{box-shadow:3px 3px 0 #2a2e3d,6px 6px 0 #232633,9px 9px 0 #1c1f2a,0 30px 50px -10px rgba(0,0,0,.7)}
-.nb-pg{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;will-change:transform;color:var(--text)}
-.nb-f,.nb-b,.nb-cv{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;border-radius:3px 10px 10px 3px}
+.nb-pg{position:absolute;inset:0;transform-origin:left center;transform-style:flat;color:var(--text);contain:layout style}
+.nb-pg.mv{transform-style:preserve-3d;will-change:transform}
+.nb-f,.nb-b,.nb-cv{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:3px 10px 10px 3px}
 .nb-f{background-color:var(--paper);background-image:linear-gradient(90deg,transparent 43px,var(--margin) 43px,var(--margin) 44.5px,transparent 44.5px),repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 0,0 16px;box-shadow:inset 14px 0 18px -14px rgba(0,0,0,.4)}
-.nb-b{transform:rotateY(180deg);background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 16px;filter:brightness(.96)}
-.nb-sh{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to right,rgba(0,0,0,0) 20%,rgba(0,0,0,.55))}
+.nb-b{transform:rotateY(180deg);background:var(--paper) repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 16px}
+.nb-sh{position:absolute;inset:0;pointer-events:none;opacity:var(--sh,0);background:linear-gradient(to right,rgba(0,0,0,0) 20%,rgba(0,0,0,.55))}
 .nb-b .nb-sh{background:rgba(0,0,0,.35)}
-.nb-un{position:absolute;inset:0;pointer-events:none;background:#000;opacity:0}
+.nb-un{position:absolute;inset:0;pointer-events:none;background:#000;opacity:var(--un,0)}
 .nb-holes{position:absolute;left:5px;top:0;bottom:0;width:18px;background:radial-gradient(circle at 9px 18px,rgba(0,0,0,.6) 0 4.5px,rgba(255,255,255,.25) 5px 5.8px,transparent 6.4px) 0 0/18px 36px repeat-y}
 .nb-in{position:absolute;left:50px;right:16px;top:20px;bottom:34px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;touch-action:pan-y}
 .nb-in::-webkit-scrollbar{display:none}
@@ -3254,7 +3258,7 @@ box-shadow:3px 3px 0 #eee6d2,6px 6px 0 #e3d9c0,9px 9px 0 #d8ccb0,0 30px 50px -10
 .nb-ring{position:absolute;left:-12px;width:34px;height:11px;border-radius:6px;background:linear-gradient(#f6f6f6,#9aa0a8 55%,#d9dde2);box-shadow:0 2px 3px rgba(0,0,0,.5),inset 0 -1px 1px rgba(0,0,0,.3)}
 .nb-rings{position:absolute;inset:0;z-index:5000;pointer-events:none}
 .nb-cv{background:linear-gradient(135deg,var(--cc),color-mix(in srgb,var(--cc) 50%,#000));box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 8px 0 16px -8px rgba(0,0,0,.55)}
-.nb-cv::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px)}
+.nb-cv::before{content:'';position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(45deg,rgba(255,255,255,.05) 0 2px,transparent 2px 6px)}
 .nb-band{position:absolute;right:10%;top:0;bottom:0;width:8px;background:rgba(0,0,0,.38)}
 .nb-lab{position:absolute;left:17%;right:15%;top:20%;background:#fffdf6;border-radius:10px;padding:18px 14px 14px;color:#222;box-shadow:0 8px 20px rgba(0,0,0,.4);text-align:center;transform:rotate(-1.4deg)}
 .nb-lab small{letter-spacing:.16em;text-transform:uppercase;font-size:10px;color:#8a8576;font-weight:700}
@@ -3269,8 +3273,15 @@ box-shadow:3px 3px 0 #eee6d2,6px 6px 0 #e3d9c0,9px 9px 0 #d8ccb0,0 30px 50px -10
 .nb-lab2{font-size:12px;min-width:56px;text-align:center;font-variant-numeric:tabular-nums}
 .nb.hide .nb-top{opacity:0;pointer-events:none;transform:translateY(-14px)}
 .nb.hide .nb-bot{opacity:0;pointer-events:none;transform:translateY(14px)}
+.nb-zp{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:2px;background:rgba(20,16,12,.62);border-radius:14px;padding:3px;z-index:7000;transition:opacity .3s}
+.nb-zp button{border:0;background:none;color:#fff;font:700 15px inherit;font-family:inherit;min-width:34px;height:34px;border-radius:10px;cursor:pointer}
+.nb-zp button:active{background:rgba(255,255,255,.2)}.nb-zp button[data-k=zr]{font-size:11.5px;min-width:46px}
+.nb.hide .nb-zp{opacity:0;pointer-events:none}
+.nb-z .nb-in{overflow:hidden;touch-action:none}
+.nb *{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.nb .blk2,.nb .svgbox{box-shadow:none!important;transition:none!important;animation:none!important}
 .nb-meas{position:absolute;left:-9999px;top:0;visibility:hidden;pointer-events:none}
-.nb-load{position:absolute;left:0;right:0;bottom:14px;display:grid;place-items:center;z-index:4000;pointer-events:none}
+.nb-load{position:absolute;left:0;right:0;top:14px;display:grid;place-items:center;z-index:4000;pointer-events:none}
 .nb-pop{position:absolute;top:calc(env(safe-area-inset-top) + 52px);right:10px;z-index:6000;max-height:62%;overflow:auto;min-width:210px;max-width:84vw;background:var(--card);color:var(--text);border-radius:16px;padding:6px;box-shadow:0 18px 40px -8px rgba(0,0,0,.6);animation:nbpop .22s ease}
 @keyframes nbpop{from{opacity:0;transform:translateY(-8px) scale(.97)}}
 .nb-pop button{display:flex;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;background:none;color:inherit;font:inherit;font-size:13.5px;padding:10px 12px;border-radius:10px;cursor:pointer}
@@ -3297,14 +3308,17 @@ function snd(){
     const g=c.createGain();g.gain.value=.2;s.connect(f);f.connect(g);g.connect(c.destination);s.start()}catch(e){}
 }
 
-/* ---------- NOTEBOOK READER ---------- */
+/* ---------- NOTEBOOK READER (smooth + zoom) ---------- */
+const idle=window.requestIdleCallback?f=>requestIdleCallback(f,{timeout:500}):f=>setTimeout(f,60);
+const yld=()=>new Promise(r=>setTimeout(r,0));
 function nbOpen(n,o){
   if(!n)return;o=o||{};
   const root=document.createElement('div');root.className='nb';root.dataset.p=NBP.paper;root.style.setProperty('--nbfs',NBP.fs+'px');
-  root.innerHTML=`<div class="nb-top"><button class="nb-ib" data-k="x" aria-label="Close">✕</button><b>${esc(n.title)}</b><button class="nb-ib" data-k="fm" aria-label="Smaller text">A−</button><button class="nb-ib" data-k="fp" aria-label="Bigger text">A+</button><button class="nb-ib" data-k="toc" aria-label="Contents">☰</button><button class="nb-ib" data-k="pp" aria-label="Paper style">🎨</button><button class="nb-ib" data-k="mn" aria-label="More">⋯</button></div><div class="nb-stage"><div class="nb-book"><div class="nb-rings"></div><div class="nb-load"><span class="spin"></span></div></div></div><div class="nb-bot"><button class="nb-ib" data-k="pv" aria-label="Previous page">‹</button><input type="range" min="0" max="1" value="0" step="1" aria-label="Page"><span class="nb-lab2">Cover</span><button class="nb-ib" data-k="nx" aria-label="Next page">›</button></div><div class="nb-meas"></div>`;
+  root.innerHTML=`<div class="nb-top"><button class="nb-ib" data-k="x" aria-label="Close">✕</button><b>${esc(n.title)}</b><button class="nb-ib" data-k="fm" aria-label="Smaller text">A−</button><button class="nb-ib" data-k="fp" aria-label="Bigger text">A+</button><button class="nb-ib" data-k="toc" aria-label="Contents">☰</button><button class="nb-ib" data-k="pp" aria-label="Paper style">🎨</button><button class="nb-ib" data-k="mn" aria-label="More">⋯</button></div><div class="nb-stage"><div class="nb-zoom"><div class="nb-book"><div class="nb-rings"></div></div></div><div class="nb-zp"><button data-k="zo" aria-label="Zoom out">−</button><button data-k="zr" aria-label="Reset zoom">100%</button><button data-k="zi" aria-label="Zoom in">+</button></div><div class="nb-load"><span class="spin"></span></div></div><div class="nb-bot"><button class="nb-ib" data-k="pv" aria-label="Previous page">‹</button><input type="range" min="0" max="1" value="0" step="1" aria-label="Page"><span class="nb-lab2">Cover</span><button class="nb-ib" data-k="nx" aria-label="Next page">›</button></div><div class="nb-meas"></div>`;
   const q=s=>root.querySelector(s);
-  const book=q('.nb-book'),stage=q('.nb-stage'),rng=q('input'),lab=q('.nb-lab2'),meas=q('.nb-meas'),rings=q('.nb-rings');
-  let pages=['@cover'],els=[],ang=[],tw=[],cur=0,N=1,W=300,H=500,closed=false,pop=null,rt=0,tos=[];
+  const book=q('.nb-book'),stage=q('.nb-stage'),zoomEl=q('.nb-zoom'),zl=q('[data-k=zr]'),rng=q('input'),lab=q('.nb-lab2'),meas=q('.nb-meas'),rings=q('.nb-rings');
+  let pages=['@cover'],els=[],inns=[],ang=[],tw=[],cur=0,N=1,W=300,H=500,closed=false,pop=null,rt=0,tos=[],ptok=0,stT=0,dg=null,pd=null,pz=null,lastTap=null,tapTm=0,dr=0;
+  const Z={s:1,x:0,y:0},ptr=new Map();
   const col=SC[n.subj]||'#4a6fd0';
   const cover=`<div class="nb-cv" style="--cc:${col}"><div class="nb-band"></div><div class="nb-lab"><small>${esc(n.subj)}</small><h2>${esc(n.title)}</h2><i>${esc(chapName(n.chap))}</i><hr><span>${esc(D.prof.name||'')} · Mission IIT 2028</span></div><div class="nb-hint">Swipe ya tap karke kholo ›</div><div class="nb-sh"></div></div><div class="nb-b"><div class="nb-holes"></div><div class="nb-in" style="text-align:center;padding-top:34%;color:var(--mut);font-size:12px;letter-spacing:.14em">MISSION IIT 2028<br><br><span style="font-size:14px;letter-spacing:0">${esc(D.prof.name||'')}’s notebook</span></div><div class="nb-sh"></div></div>`;
   const endHTML=()=>`<div class="rich"><h2>🎉 Chapter khatam!</h2><p>Yahan tak padh liya. Ab revision aur practice ka time.</p><div class="nb-end">${o.tmp?'<button class="btn" data-nb="sv">💾 Save to Library</button>':'<button class="btn" data-nb="done">✅ Theory completed mark karo</button>'}<button class="btn sec" data-nb="first">↺ Shuru se padho</button></div></div>`;
@@ -3313,16 +3327,17 @@ function nbOpen(n,o){
     book.style.width=W+'px';book.style.height=H+'px';rings.innerHTML='';
     for(let y=18;y<H-10;y+=36){const r=document.createElement('i');r.className='nb-ring';r.style.top=(y-5)+'px';rings.appendChild(r)}}
 
-  /* split the note into pages that exactly fit the page box */
-  function paginate(){
+  /* split the note into pages that fit the page box (async: yields so the UI never freezes) */
+  async function paginate(tok){
     const iw=W-66,ih=H-54;meas.innerHTML='';
     const m=document.createElement('div');m.className='rich';m.style.width=iw+'px';meas.appendChild(m);
     const src=document.createElement('div');src.innerHTML=rich(n.content);
     const kids=[...(src.firstElementChild?src.firstElementChild.children:[])];
-    const out=[];let cu=[];const fits=()=>m.offsetHeight<=ih;
+    const out=[];let cu=[],cnt=0;const fits=()=>m.offsetHeight<=ih;
     const np=()=>{const carry=[];while(cu.length>1&&/^H[1-4]$/.test(cu[cu.length-1].tagName))carry.unshift(cu.pop());
       if(cu.length)out.push(cu.map(x=>x.outerHTML).join(''));cu=carry;m.innerHTML='';carry.forEach(x=>m.appendChild(x))};
     for(const k of kids){
+      if((++cnt&7)===0){await yld();if(tok!==ptok||closed)return false}
       m.appendChild(k);if(fits()){cu.push(k);continue}
       m.removeChild(k);
       if(cu.length){np();m.appendChild(k);if(fits()){cu.push(k);continue}m.removeChild(k)}
@@ -3332,8 +3347,8 @@ function nbOpen(n,o){
         while(items.length){
           const sh=k.cloneNode(false);if(k.tagName==='OL')sh.setAttribute('start',sn);
           if(ttl){const t=ttl.cloneNode(true);if(!first)t.textContent+=' (contd.)';sh.appendChild(t)}
-          m.appendChild(sh);let cnt=0;
-          while(items.length){const it=items[0];sh.appendChild(it);if(!fits()&&cnt>0){sh.removeChild(it);break}items.shift();cnt++;if(k.tagName==='OL')sn++}
+          m.appendChild(sh);let c2=0;
+          while(items.length){const it=items[0];sh.appendChild(it);if(!fits()&&c2>0){sh.removeChild(it);break}items.shift();c2++;if(k.tagName==='OL')sn++}
           cu.push(sh);first=false;if(items.length)np();
         }
       }else{m.appendChild(k);cu.push(k)}
@@ -3341,82 +3356,132 @@ function nbOpen(n,o){
     if(cu.length)out.push(cu.map(x=>x.outerHTML).join(''));
     if(!out.length)out.push('<p>(Empty note)</p>');
     const ph=(n.imgs||[]).map((u,i)=>`<h3>📷 Photo ${i+1}</h3><img class="big" src="${u}" alt="">`);
-    pages=['@cover',...out,...ph,'@end'];N=pages.length;
+    pages=['@cover',...out,...ph,'@end'];N=pages.length;meas.innerHTML='';return true;
   }
 
-  function fill(i,inn){const h=pages[i];inn.dataset.f=1;inn.innerHTML=h==='@end'?endHTML():`<div class="rich">${h}</div>`}
-  function win(){for(let i=0;i<N;i++){const inn=els[i]&&els[i].querySelector('.nb-in');if(!inn||i===0)continue;
-    if(Math.abs(i-cur)<=2){if(!inn.dataset.f)fill(i,inn)}else if(inn.dataset.f){inn.innerHTML='';delete inn.dataset.f}}}
+  /* ---- page content is filled lazily and only when the browser is idle ---- */
+  const busy=()=>!!dg||tw.some(t=>t&&!t.dead&&!t.done);
+  function fill(i){const inn=inns[i];if(!inn||inn.dataset.f)return;const h=pages[i];inn.dataset.f=1;inn.innerHTML=h==='@end'?endHTML():`<div class="rich">${h}</div>`}
+  function win(){
+    if(inns[cur])fill(cur);
+    for(let i=1;i<N;i++){const inn=inns[i];if(!inn)continue;const d=Math.abs(i-cur);
+      if(d>0&&d<=3){if(!inn.dataset.f&&!inn.dataset.q){inn.dataset.q=1;idle(()=>{delete inn.dataset.q;if(closed)return;if(busy()){setTimeout(win,160);return}if(Math.abs(i-cur)<=3)fill(i)})}}
+      else if(d>3&&inn.dataset.f&&!inn.dataset.u){inn.dataset.u=1;idle(()=>{delete inn.dataset.u;if(closed||busy()||Math.abs(i-cur)<=3)return;inn.innerHTML='';delete inn.dataset.f})}}
+  }
+  /* only a handful of pages are ever rendered; everything else is display:none */
+  function place(i){const p=els[i];if(!p)return;const t=tw[i],b=(t&&!t.dead&&!t.done)||(dg&&dg.tg===i);
+    p.style.display=(i>=cur-2&&i<=cur+3)||b?'':'none'}
   function paint(i){const p=els[i];if(!p)return;const a=ang[i];
-    p.style.transform=`rotateY(${a}deg)`;p.style.zIndex=a>-90?N-i:N+i;
-    p.style.visibility=(a<=-179.5&&i<cur-1)?'hidden':'';
-    const s=(Math.sin(-a/180*Math.PI)*.45).toFixed(3);p.querySelectorAll('.nb-sh').forEach(e=>e.style.opacity=s);
-    const nx=els[i+1];if(nx){const u=(a<0&&a>-180)?(1+a/180)*.34:0,e=nx.querySelector('.nb-un');if(e)e.style.opacity=u.toFixed(3)}}
+    p.style.transform=a===0?'none':`rotateY(${a}deg)`;p.classList.toggle('mv',a!==0);
+    p.style.zIndex=a>-90?N-i:N+i;p.style.visibility=(a<=-179.5&&i<cur-1)?'hidden':'';
+    p.style.setProperty('--sh',(Math.sin(-a/180*Math.PI)*.45).toFixed(3));
+    const nx=els[i+1];if(nx)nx.style.setProperty('--un',((a<0&&a>-180)?(1+a/180)*.34:0).toFixed(3))}
+  function settle(){clearTimeout(stT);stT=setTimeout(()=>{if(closed)return;for(let i=0;i<N;i++){place(i);paint(i)}win()},90)}
   function build(){
-    els.forEach(e=>e.remove());els=[];ang=[];tw=[];
+    els.forEach(e=>e.remove());els=[];inns=[];ang=[];tw=[];const fr=document.createDocumentFragment();
     for(let i=0;i<N;i++){const p=document.createElement('div');p.className='nb-pg';
       p.innerHTML=i===0?cover:`<div class="nb-f"><div class="nb-holes"></div><div class="nb-in"></div><div class="nb-pn">${i<N-1?i+' / '+(N-2):''}</div><div class="nb-sh"></div><div class="nb-un"></div></div><div class="nb-b"><div class="nb-holes"></div><div class="nb-sh"></div></div>`;
-      book.appendChild(p);els.push(p);ang.push(i<cur?-180:0)}
-    for(let i=0;i<N;i++)paint(i);win();
+      fr.appendChild(p);els.push(p);inns.push(p.querySelector('.nb-in'));ang.push(i<cur?-180:0)}
+    book.appendChild(fr);for(let i=0;i<N;i++){paint(i);place(i)}win();
   }
   function ui(){lab.textContent=cur===0?'Cover':(cur>=N-1&&N>1?'End':cur+' / '+(N-2));
     rng.max=Math.max(1,N-1);rng.value=cur;q('[data-k=pv]').disabled=cur<=0;q('[data-k=nx]').disabled=cur>=N-1}
 
-  /* smooth tween with ease-in-out so the page lifts, swings and settles */
+  /* ease-in-out tween: lifts, swings, settles */
   function anim(i,to,dur,delay){
     if(tw[i])tw[i].dead=true;const from=ang[i];
-    if(RM()||Math.abs(from-to)<.5||dur<=0){ang[i]=to;paint(i);return}
-    const tk={dead:false};tw[i]=tk;const t0=performance.now()+(delay||0);
+    if(RM()||Math.abs(from-to)<.5||dur<=0){ang[i]=to;paint(i);settle();return}
+    const tk={dead:false,done:false};tw[i]=tk;const t0=performance.now()+(delay||0);
     const step=now=>{if(tk.dead||closed)return;if(now<t0){requestAnimationFrame(step);return}
       const u=Math.min(1,(now-t0)/dur),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;
-      ang[i]=from+(to-from)*e;paint(i);if(u<1)requestAnimationFrame(step)};
+      ang[i]=from+(to-from)*e;paint(i);if(u<1)requestAnimationFrame(step);else{tk.done=true;settle()}};
     requestAnimationFrame(step);
   }
-  const dur=(k,to)=>Math.round(300+560*Math.abs(ang[k]-to)/180);
+  const dur=(k,to)=>Math.round(320+520*Math.abs(ang[k]-to)/180);
   function flipTo(t){
     t=Math.max(0,Math.min(N-1,t));if(t===cur)return;
-    const old=cur;cur=t;win();snd();
-    if(t>old){const n2=t-old;for(let k=old;k<t;k++){const j=k-old,riff=Math.max(0,n2-8);
-      if(j<riff){if(tw[k])tw[k].dead=true;ang[k]=-180;paint(k)}else anim(k,-180,dur(k,-180),(j-riff)*70)}}
-    else{const n2=old-t;for(let k=old-1;k>=t;k--){const j=old-1-k,riff=Math.max(0,n2-8);
-      if(j<riff){if(tw[k])tw[k].dead=true;ang[k]=0;paint(k)}else anim(k,0,dur(k,0),(j-riff)*70)}}
-    for(let i=0;i<N;i++)paint(i);ui();
+    const old=cur;cur=t;fill(cur);snd();
+    if(t>old){const n2=t-old,riff=Math.max(0,n2-8);for(let k=old;k<t;k++){const j=k-old;
+      if(j<riff){if(tw[k])tw[k].dead=true;ang[k]=-180}else anim(k,-180,dur(k,-180),(j-riff)*70)}}
+    else{const n2=old-t,riff=Math.max(0,n2-8);for(let k=old-1;k>=t;k--){const j=old-1-k;
+      if(j<riff){if(tw[k])tw[k].dead=true;ang[k]=0}else anim(k,0,dur(k,0),(j-riff)*70)}}
+    const lo=Math.max(0,Math.min(old,t)-3),hi=Math.min(N-1,Math.max(old,t)+3);
+    for(let i=lo;i<=hi;i++){place(i);paint(i)}
+    win();ui();clampZ();applyZ(false);
   }
 
-  /* swipe / drag the page like a real one */
-  let dg=null,pd=null;
-  book.addEventListener('pointerdown',e=>{if(e.button>0)return;const sc=e.target.closest('.katex-display,table');
-    pd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,lx:e.clientX,lt:performance.now(),v:0,skip:!!(sc&&sc.scrollWidth>sc.clientWidth+2)}});
-  book.addEventListener('pointermove',e=>{
-    if(!pd||pd.id!==e.pointerId)return;const dx=e.clientX-pd.x,dy=e.clientY-pd.y,now=performance.now();
-    pd.v=(e.clientX-pd.lx)/Math.max(1,now-pd.lt);pd.lx=e.clientX;pd.lt=now;
+  /* ---- zoom (pinch, double-tap, buttons, ctrl+wheel) ---- */
+  function applyZ(an){zoomEl.style.transition=an?'transform .3s cubic-bezier(.2,.8,.2,1)':'none';
+    zoomEl.style.transform=(Z.s===1&&!Z.x&&!Z.y)?'none':`translate(${Z.x}px,${Z.y}px) scale(${Z.s})`;
+    root.classList.toggle('nb-z',Z.s>1.02);zl.textContent=Math.round(Z.s*100)+'%'}
+  function clampZ(){if(Z.s<=1.001){Z.s=1;Z.x=0;Z.y=0;return}const sw=stage.clientWidth,sh=stage.clientHeight;
+    const mx=Math.max(0,(W*Z.s-sw)/2)+28,my=Math.max(0,(H*Z.s-sh)/2)+28;Z.x=Math.max(-mx,Math.min(mx,Z.x));Z.y=Math.max(-my,Math.min(my,Z.y))}
+  function zoomAt(ns,px,py,an){ns=Math.max(1,Math.min(4,ns));const r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    const qx=(px-cx-Z.x)/Z.s,qy=(py-cy-Z.y)/Z.s;Z.s=ns;Z.x=px-cx-ns*qx;Z.y=py-cy-ns*qy;clampZ();applyZ(an)}
+  const zc=()=>{const r=stage.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
+
+  /* ---- gestures: swipe to turn, drag to pan when zoomed, pinch to zoom ---- */
+  function pinchStart(){const[a,b]=[...ptr.values()],r=stage.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
+    pz={d:Math.hypot(a.x-b.x,a.y-b.y)||1,s:Z.s,qx:(mx-cx-Z.x)/Z.s,qy:(my-cy-Z.y)/Z.s,cx,cy}}
+  stage.addEventListener('pointerdown',e=>{
+    if(e.target.closest('button,input,.nb-pop'))return;
+    ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(ptr.size===2){if(dg){anim(dg.tg,dg.dir===1?0:-180,220);dg=null}pd=null;pinchStart();try{stage.setPointerCapture(e.pointerId)}catch(_){}return}
+    if(ptr.size>2)return;
+    const sc=e.target.closest('.katex-display,table');
+    pd={x:e.clientX,y:e.clientY,t:performance.now(),id:e.pointerId,lx:e.clientX,ly:e.clientY,lt:performance.now(),v:0,mv:0,skip:!!(sc&&sc.scrollWidth>sc.clientWidth+2)};
+  });
+  stage.addEventListener('pointermove',e=>{
+    if(ptr.has(e.pointerId))ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pz&&ptr.size>=2){const[a,b]=[...ptr.values()],d=Math.hypot(a.x-b.x,a.y-b.y)||1,mx=(a.x+b.x)/2,my=(a.y+b.y)/2,ns=Math.max(1,Math.min(4,pz.s*d/pz.d));
+      Z.s=ns;Z.x=mx-pz.cx-ns*pz.qx;Z.y=my-pz.cy-ns*pz.qy;clampZ();applyZ(false);return}
+    if(!pd||pd.id!==e.pointerId)return;
+    const dx=e.clientX-pd.x,dy=e.clientY-pd.y,now=performance.now();
+    pd.v=(e.clientX-pd.lx)/Math.max(1,now-pd.lt);pd.mv=Math.max(pd.mv,Math.hypot(dx,dy));
+    if(Z.s>1.02){Z.x+=e.clientX-pd.lx;Z.y+=e.clientY-pd.ly;pd.lx=e.clientX;pd.ly=e.clientY;pd.lt=now;clampZ();applyZ(false);return}
+    pd.lx=e.clientX;pd.ly=e.clientY;pd.lt=now;
     if(!dg){
       if(pd.skip||Math.abs(dx)<9||Math.abs(dx)<Math.abs(dy)*1.15)return;
       const dir=dx<0?1:-1;if((dir===1&&cur>=N-1)||(dir===-1&&cur<=0)){pd=null;return}
       const tg=dir===1?cur:cur-1;if(tw[tg])tw[tg].dead=true;
-      dg={dir,tg,x0:e.clientX,fr:0};try{book.setPointerCapture(e.pointerId)}catch(_){}
+      dg={dir,tg,x0:e.clientX,fr:0};place(tg);try{stage.setPointerCapture(e.pointerId)}catch(_){}
     }
     const d=dg.dir===1?dg.x0-e.clientX:e.clientX-dg.x0,fr=Math.max(0,Math.min(1,d/(W*.85)));
-    dg.fr=fr;ang[dg.tg]=dg.dir===1?-180*fr:-180+180*fr;paint(dg.tg);
+    dg.fr=fr;ang[dg.tg]=dg.dir===1?-180*fr:-180+180*fr;
+    if(!dr)dr=requestAnimationFrame(()=>{dr=0;if(dg)paint(dg.tg)});
   });
+  function tapAt(e){
+    const now=performance.now(),r=book.getBoundingClientRect(),rx=(e.clientX-r.left)/r.width,zone=rx>.72?'r':rx<.2?'l':'c';
+    const dbl=lastTap&&now-lastTap.t<320&&Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<36&&(Z.s>1.02||(lastTap.z==='c'&&zone==='c'));
+    if(dbl){clearTimeout(tapTm);lastTap=null;if(Z.s>1.02)zoomAt(1,e.clientX,e.clientY,true);else zoomAt(2.4,e.clientX,e.clientY,true);return}
+    lastTap={t:now,x:e.clientX,y:e.clientY,z:zone};
+    if(Z.s>1.02)return;
+    if(zone==='r'){clearTimeout(tapTm);flipTo(cur+1)}else if(zone==='l'){clearTimeout(tapTm);flipTo(cur-1)}
+    else{clearTimeout(tapTm);tapTm=setTimeout(()=>root.classList.toggle('hide'),300)}
+  }
   const endP=e=>{
+    ptr.delete(e.pointerId);
+    if(pz){if(ptr.size<2){pz=null;pd=null;if(Z.s<1.06){Z.s=1;Z.x=0;Z.y=0;applyZ(true)}}return}
     if(!pd||pd.id!==e.pointerId)return;
     if(dg){const{dir,tg,fr}=dg,fast=pd.v*(dir===1?-1:1)>.45;dg=null;pd=null;
       if(fr>.3||fast)flipTo(dir===1?cur+1:cur-1);else anim(tg,dir===1?0:-180,dur(tg,dir===1?0:-180));return}
-    const t=pd;pd=null;if(Math.hypot(e.clientX-t.x,e.clientY-t.y)>8||performance.now()-t.t>450)return;
+    const t=pd;pd=null;if(t.mv>8||performance.now()-t.t>450)return;
     if(e.target.closest('button,a,input,[data-nb]'))return;
-    const r=book.getBoundingClientRect(),rx=(e.clientX-r.left)/r.width;
-    if(rx>.72)flipTo(cur+1);else if(rx<.2)flipTo(cur-1);else root.classList.toggle('hide');
+    tapAt(e);
   };
-  book.addEventListener('pointerup',endP);
-  book.addEventListener('pointercancel',()=>{if(dg){anim(dg.tg,dg.dir===1?0:-180,300);dg=null}pd=null});
+  stage.addEventListener('pointerup',endP);
+  stage.addEventListener('pointercancel',e=>{ptr.delete(e.pointerId);if(dg){anim(dg.tg,dg.dir===1?0:-180,300);dg=null}pd=null;if(ptr.size<2)pz=null});
+  stage.addEventListener('wheel',e=>{
+    if(e.ctrlKey||e.metaKey){e.preventDefault();zoomAt(Z.s*(e.deltaY<0?1.15:1/1.15),e.clientX,e.clientY,false)}
+    else if(Z.s>1.02){e.preventDefault();Z.x-=e.deltaX;Z.y-=e.deltaY;clampZ();applyZ(false)}},{passive:false});
 
-  /* toolbar, popups, actions */
+  /* ---- toolbar, popups, actions ---- */
   const closePop=()=>{if(pop){pop.remove();pop=null}};
   function popup(kind,html){closePop();pop=document.createElement('div');pop.className='nb-pop';pop.dataset.kind=kind;pop.innerHTML=html;root.appendChild(pop)}
   function tocItems(){const it=[];pages.forEach((h,i)=>{if(h[0]==='@')return;const re=/<h2[^>]*>([\s\S]*?)<\/h2>/g;let m;
     while((m=re.exec(h))){const d=document.createElement('div');d.innerHTML=m[1];d.querySelectorAll('.katex-mathml').forEach(x=>x.remove());it.push([i,d.textContent.trim()])}});return it}
-  function repag(){clearTimeout(rt);rt=setTimeout(()=>{if(closed)return;const pos=N>1?cur/(N-1):0;layout();paginate();cur=Math.round(pos*(N-1));build();ui()},140)}
+  async function repag(){clearTimeout(rt);rt=setTimeout(async()=>{if(closed)return;const pos=N>1?cur/(N-1):0;layout();const tk=++ptok;
+      const ld=q('.nb-load');if(ld)ld.style.display='';if(!await paginate(tk))return;cur=Math.round(pos*(N-1));build();ui();clampZ();applyZ(false);if(ld)ld.style.display='none'},140)}
   root.addEventListener('click',e=>{
     const b=e.target.closest('[data-k],[data-nb]');const was=pop&&pop.dataset.kind;
     if(!b){if(pop&&!e.target.closest('.nb-pop'))closePop();return}
@@ -3424,6 +3489,9 @@ function nbOpen(n,o){
     if(k!=='toc'&&k!=='mn')closePop();
     if(k==='x')closeOv();
     else if(k==='pv')flipTo(cur-1);else if(k==='nx')flipTo(cur+1);
+    else if(k==='zi'){const[x,y]=zc();zoomAt(Z.s+.5,x,y,true)}
+    else if(k==='zo'){const[x,y]=zc();zoomAt(Z.s-.5,x,y,true)}
+    else if(k==='zr'){Z.s=1;Z.x=0;Z.y=0;applyZ(true)}
     else if(k==='fm'||k==='fp'){let ix=FS.indexOf(NBP.fs);if(ix<0)ix=2;ix=Math.max(0,Math.min(FS.length-1,ix+(k==='fp'?1:-1)));if(FS[ix]!==NBP.fs){NBP.fs=FS[ix];putP();root.style.setProperty('--nbfs',NBP.fs+'px');repag();toast('Text size '+NBP.fs+'px')}}
     else if(k==='pp'){NBP.paper=PAPERS[(PAPERS.indexOf(NBP.paper)+1)%PAPERS.length];putP();root.dataset.p=NBP.paper;toast('Paper: '+NBP.paper)}
     else if(k==='toc'){if(was==='toc'){closePop();return}const it=tocItems();popup('toc',it.length?it.map(([i,t])=>`<button data-k="go" data-g="${i}"><span>${esc(t)}</span><small>p.${i}</small></button>`).join(''):'<button disabled>No sections</button>')}
@@ -3437,7 +3505,9 @@ function nbOpen(n,o){
   });
   rng.addEventListener('input',()=>flipTo(+rng.value));
   const onKey=e=>{if(!root.isConnected)return;
-    if(e.key==='ArrowRight'||e.key==='PageDown')flipTo(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')flipTo(cur-1);else if(e.key==='Escape')closeOv()};
+    if(e.key==='ArrowRight'||e.key==='PageDown')flipTo(cur+1);else if(e.key==='ArrowLeft'||e.key==='PageUp')flipTo(cur-1);
+    else if(e.key==='+'||e.key==='='){const[x,y]=zc();zoomAt(Z.s+.4,x,y,true)}else if(e.key==='-'){const[x,y]=zc();zoomAt(Z.s-.4,x,y,true)}else if(e.key==='0'){Z.s=1;Z.x=0;Z.y=0;applyZ(true)}
+    else if(e.key==='Escape')closeOv()};
   const onRs=()=>{const sw=stage.clientWidth,sh=stage.clientHeight,nW=Math.max(250,Math.min(sw-36,620)),nH=Math.max(320,Math.min(sh-26,Math.round(nW*1.8)));if(Math.abs(nW-W)<3&&Math.abs(nH-H)<110)return;repag()};
   document.addEventListener('keydown',onKey);window.addEventListener('resize',onRs);
 
@@ -3445,11 +3515,12 @@ function nbOpen(n,o){
   layout();build();ui();
   requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.add('on')));
   const ready=async()=>{let t=0;while(!window.katex&&t++<14)await new Promise(r=>setTimeout(r,120));try{if(document.fonts&&document.fonts.ready)await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1200))])}catch(e){}};
-  tos.push(setTimeout(async()=>{await ready();if(closed)return;layout();paginate();build();const ld=q('.nb-load');if(ld)ld.remove();
+  tos.push(setTimeout(async()=>{await ready();if(closed)return;layout();const tk=++ptok;if(!await paginate(tk))return;build();
+    const ld=q('.nb-load');if(ld)ld.style.display='none';
     const resume=(!o.tmp&&n.lastPg>1&&n.lastPg<N-1)?n.lastPg:1;ui();
-    tos.push(setTimeout(()=>{if(!closed)flipTo(resume)},RM()?0:550))},90));
+    tos.push(setTimeout(()=>{if(!closed)flipTo(resume)},RM()?0:450))},60));
 
-  openOv({el:root,onClose(){closed=true;tos.forEach(clearTimeout);clearTimeout(rt);
+  openOv({el:root,onClose(){closed=true;tos.forEach(clearTimeout);clearTimeout(rt);clearTimeout(stT);clearTimeout(tapTm);
     document.removeEventListener('keydown',onKey);window.removeEventListener('resize',onRs);
     if(!o.tmp&&D.theory.some(x=>x.id===n.id)){n.lastPg=cur>1?cur:0;save()}
     root.classList.remove('on');setTimeout(()=>root.remove(),380)}});
@@ -3484,7 +3555,7 @@ async function fitRefs(list){
 }
 
 /* ---------- deeper prompts ---------- */
-try{AI_OUTPUT_LIMITS.theory=32000;AI_OUTPUT_LIMITS.notes=12000}catch(e){}
+try{AI_OUTPUT_LIMITS.theory=32000;AI_OUTPUT_LIMITS.notes=12000;AI_OUTPUT_LIMITS.json=9000;AI_OUTPUT_LIMITS.test=9000}catch(e){}
 const DEEP=`
 DEPTH UPGRADE (these rules OVERRIDE any earlier length target): this must be a truly deep, textbook-grade chapter of about 7000–10000 words, written to be read page by page in a notebook, so keep paragraphs short and every "##" section moderately sized (about 250–450 words) instead of a few gigantic sections. For EVERY sub-topic: (a) open with an everyday-life analogy or a tiny experiment; (b) build the concept from zero; (c) give at least THREE fully solved :::example blocks — one easy (NCERT/board level), one JEE Main level, one JEE Advanced level — plus a fourth conceptual / trap / multi-concept example wherever possible; every example shows the reasoning in words, not only arithmetic, and ends with a one-line "Key takeaway". DIAGRAMS: draw an SVG for every sub-topic that has anything visual — at least 10 diagrams in total — and ALSO put a "## 🗺️ Chapter Map" concept-map SVG right after the overview, showing how all sub-topics connect. Add a diagram inside every worked example that is visual (FBD, ray diagram, graph, circuit, structure, mechanism). At the very end add "## 🧩 Extra Solved Problem Bank" with 8 more mixed problems (easy to advanced), fully solved. Never say "similar to above" or skip steps; if the answer is getting long, keep going — completeness is the goal.`;
 const DEEP_N=`
@@ -3538,16 +3609,718 @@ A.atGo=async()=>{
 };
 })();
 
+/* ============ ADVANCED TEST QUESTIONS + NTA / APP STYLE TEST UI SWITCH ============ */
+(function(){
+'use strict';
+const st=document.createElement('style');
+st.textContent='.nbsw{border:1px solid #cfd4db;background:#fff;color:#111827;border-radius:6px;padding:7px 10px;font:600 11.5px inherit;font-family:inherit;cursor:pointer;white-space:nowrap}';
+document.head.appendChild(st);
+
+/* ---------- advanced, book-level question style ---------- */
+const COMMON=`
+Never copy or quote problems from any book; write ORIGINAL problems at that depth and never mention a book name inside a question. Every question must need at least 3 reasoning steps, with a non-obvious twist (a hidden constraint, a limiting case, a trap in sign or units, or two concepts chained together). Avoid direct formula plug-in. Wrong options must be built from realistic student mistakes (missed factor, wrong sign, wrong frame, ignoring a constraint, using the wrong formula). Numbers must be clean so the answer is exact. Solve every problem twice and make sure exactly one option is correct for single-correct questions.`;
+const BOOKS={
+ Physics:lv=>`SOURCE LEVEL (${lv}): match the depth and style of Irodov's Problems in General Physics, HC Verma's Concepts of Physics (the harder exercises) and Cengage Physics (BM Sharma) JEE-Advanced sections. Irodov-style: short statement, vectors and calculus, 2-3 ideas chained (variable mass with friction and energy, Gauss's law with a cavity, EMI with non-uniform B, thermodynamic processes with constraints, interference with changing path, SHM with coupled systems, modern physics combining photoelectric effect, de Broglie and Bohr). HC Verma-style: clean conceptual set-ups with careful numerics. Cengage-style: multi-correct, comprehension-linked, integer-answer and graph-based questions with limiting-case reasoning.`,
+ Phys:lv=>`SOURCE LEVEL (${lv}): N. Awasthi (Physical Chemistry) and Cengage Physical Chemistry depth: multi-step mole concept with limiting reagent and percentage yield, equilibrium with degree of dissociation and simultaneous equilibria, ionic equilibrium (buffer, hydrolysis, solubility with common ion), electrochemistry (Nernst, concentration cells, Faraday), kinetics (parallel, consecutive, Arrhenius), thermodynamics (Hess, Kirchhoff, entropy and Gibbs), solutions (colligative properties with association or dissociation), atomic structure and gaseous state with real numerical depth.`,
+ Org:lv=>`SOURCE LEVEL (${lv}): VK Jaiswal (Organic Chemistry) and MS Chouhan (Advanced Problems in Organic Chemistry) depth: reaction mechanisms and intermediate stability, multi-step conversions and product identification, stereochemistry (R/S, E/Z, optical activity, counting stereoisomers), named reactions and rearrangements (pinacol, Beckmann, Hofmann, Claisen, Cannizzaro, aldol), acidity and basicity orders with resonance and inductive effects, structure elucidation from reactions, and count-type integer answers (number of products, isomers, chiral centres). Supply a structure diagram wherever a structure is required.`,
+ Inorg:lv=>`SOURCE LEVEL (${lv}): Cengage Inorganic Chemistry with NCERT-deep reasoning: coordination compounds (CFSE, spin-only magnetic moment, geometrical and optical isomer counting, hybridisation), periodic trends and their exceptions, structures, hybridisation and bonding of p-block compounds, metallurgy, qualitative analysis, and properties of d and f block elements.`,
+ Maths:lv=>`SOURCE LEVEL (${lv}): Cengage Mathematics JEE-Advanced sections: multi-concept problems (calculus with inequalities, functional equations, definite-integral properties, probability with conditional probability and expectation, complex numbers with geometry, conics with tangents and normals, 3D geometry with vectors, sequences with combinatorics, matrices and determinants with parameters). Prefer integer-answer, multi-correct and comprehension-style questions over routine drill.`
+};
+window.nbBooks=function(subj,cfg,ids){
+  const d=cfg&&cfg.diff;if(d!=='Hard'&&d!=='Advanced')return '';
+  const lv=d==='Advanced'?'VERY HARD, top-tier JEE Advanced / Irodov-Cengage level':'HARD, upper JEE Main / lower JEE Advanced level';
+  let key=subj;
+  if(subj==='Chemistry'){let g='';try{g=(ids||[]).map(id=>chap(id).grp).join('|')}catch(e){}key=/Organic Chemistry/.test(g)&&!/Inorganic/.test(g)?'Org':/Inorganic/.test(g)&&!/Organic Chemistry/.test(g.replace(/Inorganic Chemistry/g,''))?'Inorg':'Phys'}
+  const f=BOOKS[key]||BOOKS.Maths;
+  return '\n\n'+f(lv)+(d==='Advanced'?' At least 70% of the questions must chain two or more concepts.':'')+COMMON;
+};
+
+/* ---------- Test screen style switch (NTA = the existing CBT screen, App = the original app screen) ---------- */
+const uiNow=()=>D.prof.testUI==='app'?'app':'nta';
+const uiCard=()=>`<div class="card" style="padding:12px;margin:10px 0"><b>🖥️ Test screen style</b><div class="seg mt8"><button class="${uiNow()==='app'?'on':''}" data-a="nbTui" data-v="app">📱 App style</button><button class="${uiNow()==='nta'?'on':''}" data-a="nbTui" data-v="nta">🏛️ NTA style</button></div><div class="sub mt8">NTA style = asli JEE CBT jaisa screen (Save &amp; Next, Mark for Review, colour palette, numeric keypad). App style = simple app screen. Test ke beech me bhi switch kar sakte ho.</div><div class="sub mt8">Difficulty: <b>Hard</b> = HCV / Cengage / Awasthi level · <b>Advanced</b> = Irodov / Cengage / VK Jaiswal / MS Chouhan level.</div></div>`;
+const _rT=R.tests;
+R.tests=()=>{let h=_rT();
+  h=h.replace('<div class="card"><b>📘 Chapter-wise Test</b>',m=>uiCard()+m);
+  h=h.replace('<div class="card"><div class="row sp"><b>🎯 Full Test',m=>uiCard()+m);return h};
+A.nbTui=d=>{D.prof.testUI=d.v==='app'?'app':'nta';save();
+  if(T&&T.sb){T.ui=D.prof.testUI;tPaint();toast(T.ui==='nta'?'NTA style':'App style')}else refresh()};
+
+const nP=tPaint,nL=tPal,aP=window.__tAppPaint,aL=window.__tAppPal,_run=runTest;
+tPaint=function(){
+  if(!T||!T.sb)return;
+  const sh=$('.sheet',T.sb);
+  if(T.ui==='app'&&aP){
+    if(sh)sh.classList.remove('nta');
+    aP();const b=$('.sh-b',T.sb);if(b)b.insertAdjacentHTML('beforeend','<div class="sub" style="text-align:center;margin-top:12px"><a class="lk" data-a="nbTui" data-v="nta">🏛️ Switch to NTA style</a></div>');
+    return}
+  nP();const top=$('.nt-top',T.sb);if(top&&!top.querySelector('.nbsw'))top.insertAdjacentHTML('beforeend','<button class="nbsw" data-a="nbTui" data-v="app">📱 App style</button>');
+};
+tPal=function(){if(T&&T.ui==='app'&&aL)aL();else nL()};
+runTest=function(){T.ui=uiNow();_run()};
+})();
+
+</script>
+<style id="lux-p1">
+/* ===== PHASE 1: Luxe design system (tokens, type, icons, perf) ===== */
+[data-theme=luxe]{--bg:#0a0a0b;--card:#131315;--text:#f1ece0;--mut:#968f7f;--line:#25231e;--hdr:#0a0a0b;--hdrt:#f1ece0;--acc:#c8a45d;--acc2:#c8a45d;--soft:#1d1a12;--inp:#18171a;--ok:#7fb08a;--bad:#d27a72;--okbg:#121c15;--onacc:#15110a}
+[data-theme=ivory]{--bg:#f6f2e9;--card:#fffdf8;--text:#1a160d;--mut:#7b7365;--line:#e6dfcf;--hdr:#fffdf8;--hdrt:#1a160d;--acc:#8f6f26;--acc2:#8f6f26;--soft:#f3ecd8;--inp:#f8f4ea;--ok:#3f7d52;--bad:#b2493f;--okbg:#eaf4ec;--onacc:#fff}
+:root{--sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;--r:16px;--r-sm:12px;
+ --serif:'Cormorant Garamond','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+ --sans:'Inter','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ --spring:cubic-bezier(.32,.72,0,1);--spr:cubic-bezier(.34,1.25,.5,1)}
+@supports(transition-timing-function:linear(0,1)){:root{--spr:linear(0,.22 2.2%,.82 7%,1.12 12%,1.2 15%,1.12 20%,1.02 28%,.99 38%,1 55%,1)}}
+html,body,button,input,select,textarea{font-family:var(--sans)}
+h2.t,.rich h2,.sh-h b,.dn b,.empty b{font-family:var(--serif)!important;font-weight:700;letter-spacing:.005em}
+h2.t{font-size:26px!important;line-height:1.1}
+.rich h2{font-size:23px}
+.eyebrow{letter-spacing:.16em;text-transform:uppercase;font-size:10px;font-weight:600;color:var(--acc)}
+/* one radius, one border, no shadows */
+.card,.stat,.task,.empty,.th,.chat .cb{border-radius:var(--r)!important}
+.btn,input,select,textarea,.seg,.seg button,.q-opt{border-radius:var(--r-sm)}
+.card,.stat,.task,.empty,.sheet,.btn,.seg button,.cp,.chip,.di,.dh2,.dbar,.fab,.ib,.q-opt,.cm .cb,.vl,.th,.toast,#toast{box-shadow:none!important}
+.card,.task,.stat{border:1px solid var(--line)!important}
+.sheet,.sb,.dim,#dim,header,.dh2,.dbar,.fab{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none}
+.sheet{border:1px solid var(--line);border-bottom:0}
+html.tswap *{transition:none!important}
+/* on-accent text for gold */
+[data-theme=luxe] .btn,[data-theme=luxe] .seg button.on,[data-theme=luxe] .cp.on,[data-theme=luxe] .ic,[data-theme=luxe] .av,[data-theme=luxe] .cal button.sl,[data-theme=luxe] .vl-bar button.on,[data-theme=luxe] .cm.me .cb,[data-theme=luxe] .di.on .e,[data-theme=luxe] .nta .nt-act .pr{color:var(--onacc)!important}
+[data-theme=luxe] .btn.sec,[data-theme=luxe] .btn.dan{color:var(--text)!important}
+[data-theme=luxe] .btn.dan{color:#fff!important}
+[data-theme=luxe] .pal .a{color:#0a0a0b}
+/* hero card (home & section heads): quiet, bordered, gold type */
+[data-theme=luxe] .wrap>.card[style*="linear-gradient"],[data-theme=luxe] .wrap>.card:first-child:has(>.row.sp>div>h2.t),[data-theme=ivory] .wrap>.card[style*="linear-gradient"],[data-theme=ivory] .wrap>.card:first-child:has(>.row.sp>div>h2.t){background:var(--card)!important;color:var(--text)!important;border:1px solid color-mix(in srgb,var(--acc) 40%,var(--line))!important;border-radius:var(--r)!important}
+[data-theme=luxe] .wrap>.card:first-child:has(>.row.sp>div>h2.t)::before,[data-theme=luxe] .wrap>.card:first-child:has(>.row.sp>div>h2.t)::after,[data-theme=ivory] .wrap>.card:first-child:has(>.row.sp>div>h2.t)::before,[data-theme=ivory] .wrap>.card:first-child:has(>.row.sp>div>h2.t)::after{display:none}
+[data-theme=luxe] .wrap>.card:first-child>.row.sp>div h2.t,[data-theme=luxe] h2.t[style*="color:#fff"],[data-theme=ivory] .wrap>.card:first-child>.row.sp>div h2.t,[data-theme=ivory] h2.t[style*="color:#fff"]{color:var(--acc)!important;-webkit-text-fill-color:var(--acc)!important}
+[data-theme=luxe] .wrap>.card:first-child>.row.sp>div .sub,[data-theme=ivory] .wrap>.card:first-child>.row.sp>div .sub{color:var(--mut)}
+[data-theme=luxe] .wrap>.card:first-child>.row.sp>div .eyebrow,[data-theme=ivory] .wrap>.card:first-child>.row.sp>div .eyebrow{background:transparent;color:var(--acc);padding:0}
+[data-theme=luxe] .wrap>.card:first-child:has(>.row.sp>div>h2.t) .btn:not(.dan),[data-theme=ivory] .wrap>.card:first-child:has(>.row.sp>div>h2.t) .btn:not(.dan){background:var(--acc)!important;color:var(--onacc)!important}
+.dh2{background:var(--card)!important;color:var(--text)!important;border:1px solid var(--line)}
+/* line icons */
+.ii{display:inline-block;width:1.18em;height:1.18em;vertical-align:-.22em;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.di .e .ii{width:19px;height:19px;color:var(--acc)}
+.di.on .e .ii{color:inherit}
+.ib .ii,.btn .ii,.cp .ii{margin-right:.28em}
+/* performance: skip layout/paint for off-screen cards */
+#list>.card,#list>.task,.wrap>.card:not(:first-child),.wrap>.task{content-visibility:auto;contain-intrinsic-size:auto 130px}
+.wrap{will-change:auto}
+*{-webkit-tap-highlight-color:transparent}
+/* spring screen transition */
+.wrap:not(.sk){animation:lxIn .46s var(--spr) both!important}
+@keyframes lxIn{from{opacity:0;transform:translate3d(0,16px,0) scale(.988)}to{opacity:1;transform:none}}
+.nav-stg .wrap>*:nth-child(-n+9){animation:lxIn .5s var(--spr) both;animation-delay:calc(var(--i,0)*35ms)}
+.dh2::before,.dh2::after{display:none!important}
+.dt b .ii{width:20px;height:20px;color:var(--acc)}.dt.on b .ii{color:var(--acc)}.dt-sec .ii{color:var(--acc);margin-right:.35em}.ic .ii{width:19px;height:19px}.stat b .ii{width:.95em;height:.95em;color:var(--acc)}
+.dt{border:1px solid var(--line)!important}
+/* skeleton shown while the app boots */
+.sk{pointer-events:none}
+.sk-b{border-radius:var(--r);background:linear-gradient(90deg,var(--line) 0,color-mix(in srgb,var(--line) 45%,var(--card)) 50%,var(--line) 100%);background-size:220% 100%;animation:skm 1.5s ease-in-out infinite;margin-bottom:12px}
+@keyframes skm{from{background-position:120% 0}to{background-position:-120% 0}}
+.sk-r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(prefers-reduced-motion:reduce){.sk-b{animation:none}.wrap:not(.sk){animation:none!important}}
+.rm .sk-b,.rm .wrap{animation:none!important}
+
+</style>
+<script type="text/plain" class="app-src">
+/* ===== PHASE 1: speed + design system runtime ===== */
+(function(){
+/* ---- themes ---- */
+if(!THEMES.some(x=>x[0]==='luxe')){THEMES.unshift(['luxe','Luxe Black & Gold (Default)','#c8a45d'],['ivory','Ivory & Gold','#8f6f26'])}
+const _chrome=chrome;chrome=function(){_chrome.apply(this,arguments);try{localStorage.setItem('mi28_theme',D.prof.theme)}catch(e){}};
+if(!D.prof.dsv){D.prof.dsv=1;if(!D.prof.theme||D.prof.theme==='bw')D.prof.theme='luxe';try{save()}catch(e){}chrome()}
+
+/* ---- line icons (replace emoji in app chrome only) ---- */
+const P={
+ home:'<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>',
+ book:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 1 2-2h13"/>',
+ flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4A2 2 0 0 0 19 18l-5-9V3M8 14h8"/>',
+ target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+ flame:'<path d="M12 3c1 4 5 5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-3-1-5 1-9z"/>',
+ chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+ trend:'<path d="M3 17l6-6 4 4 8-9M15 6h6v6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ check:'<path d="M5 12l5 5 9-10"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18"/>',
+ star:'<path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.2 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/>',
+ pencil:'<path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/>',
+ trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+ search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10c1 1 1 2 1 3h6c0-1 0-2 1-3a6 6 0 0 0-4-10z"/>',
+ rocket:'<path d="M5 15c-1 1-2 4-2 6 2 0 5-1 6-2M14 4c3 0 6 1 6 1s1 3 1 6l-7 7-6-6zM9 9l-3 .5-2 3 4 1M15 15l-.5 3-3 2-1-4"/><circle cx="15" cy="9" r="1.2"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ bell:'<path d="M6 17V11a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/>',
+ medal:'<circle cx="12" cy="15" r="5"/><path d="M8.5 11L6 3h4l2 4 2-4h4l-2.5 8"/>',
+ trophy:'<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4v2a3 3 0 0 0 4 3M16 6h4v2a3 3 0 0 1-4 3M12 14v4M8 21h8M10 18h4"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+ brain:'<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1"/>',
+ bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 4v4M9 13v1M15 13v1M2 13v2M22 13v2"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+ cards:'<rect x="3" y="6" width="13" height="15" rx="2"/><path d="M8 6V4a1 1 0 0 1 1-1h11a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1h-3"/>',
+ bolt:'<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>',
+ sparkle:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',
+ play:'<path d="M7 4l13 8-13 8z"/>',
+ pause:'<path d="M8 5v14M16 5v14"/>',
+ camera:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13" r="3.5"/>',
+ mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+ down:'<path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>',
+ up:'<path d="M12 20V8M7 13l5-5 5 5M5 4h14"/>',
+ pin:'<path d="M12 21v-7M8 4h8l-1 6 3 4H6l3-4z"/>',
+ flag:'<path d="M5 21V4M5 5h13l-2 4 2 4H5"/>',
+ warn:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+ moon:'<path d="M20 14A8 8 0 0 1 10 4a8 8 0 1 0 10 10z"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-1-2 0-3 2-1 4-1a3 3 0 0 0 3-3c0-5-4-9-9-9z"/><circle cx="8" cy="11" r=".8"/><circle cx="12" cy="7.5" r=".8"/><circle cx="16" cy="11" r=".8"/>',
+ list:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.5M3 12h.5M3 18h.5"/>',
+ note:'<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+ link:'<path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/>',
+ heart:'<path d="M12 20S4 15 4 9a4 4 0 0 1 8-1 4 4 0 0 1 8 1c0 6-8 11-8 11z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
+ hourglass:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',
+ repeat:'<path d="M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5"/>',
+ eye:'<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ dumb:'<path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/>',
+ money:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9a3 2 0 0 0-5 1c0 3 5 1 5 4a3 2 0 0 1-5 1M12 6.5v1.5M12 16v1.5"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ menu:'<path d="M4 7h16M4 12h16M4 17h10"/>',
+ dot:'<circle cx="12" cy="12" r="3"/>'
+};
+const M={'🏠':'home','📘':'book','📚':'book','📖':'book','📕':'book','📗':'book','📙':'book','📓':'book','📔':'book','🧪':'flask','⚗':'flask','🔬':'flask','🎯':'target','🔥':'flame','📊':'chart','📈':'trend','📉':'trend','⏱':'clock','⏰':'clock','⏳':'hourglass','⌛':'hourglass','🕐':'clock','✅':'check','✔':'check','☑':'check','❌':'x','✖':'x','⭐':'star','★':'star','☆':'star','🌟':'star','✎':'pencil','✏':'pencil','📝':'note','🗑':'trash','🔍':'search','🔎':'search','💡':'bulb','🚀':'rocket','📅':'cal','🗓':'cal','📆':'cal','🔔':'bell','⏰':'bell','🏅':'medal','🥇':'medal','🏆':'trophy','🔐':'lock','🔒':'lock','🔓':'lock','👤':'user','🧑':'user','🎓':'user','🧠':'brain','🤖':'bot','🤔':'bot','⚙':'gear','🛠':'gear','🔧':'gear','🃏':'cards','⚡':'bolt','✨':'sparkle','▶':'play','⏸':'pause','📷':'camera','📸':'camera','🖼':'camera','🎤':'mic','🎙':'mic','📥':'down','⬇':'down','📤':'up','⬆':'up','📌':'pin','📍':'pin','🚩':'flag','⚠':'warn','🚨':'warn','ℹ':'info','☀':'sun','🌙':'moon','🎨':'palette','📋':'list','🗒':'note','📄':'note','📃':'note','🔗':'link','❤':'heart','💪':'dumb','🌐':'globe','🔁':'repeat','🔄':'repeat','👁':'eye','💰':'money','🔖':'pin','📎':'link','🧮':'chart','🎉':'sparkle','💥':'bolt','🧾':'list','🗂':'list','📁':'list','🧩':'dot','🎧':'dot','🔊':'dot','🔈':'dot','💬':'dot','🔴':'dot','🟢':'dot','🟡':'dot','🔵':'dot','⚪':'dot','⚫':'dot','👍':'check','🙌':'check','😊':'dot','💾':'down','📐':'note','📲':'down','🎬':'play','🗺':'globe','➕':'plus','🔑':'lock','🖨':'note','🕘':'clock','⏹':'pause','🧹':'trash','🏷':'pin','📑':'list','📦':'list','📜':'note','✍':'pencil','🧭':'globe','➤':'play','✘':'x'};
+const RE=/(?:\p{Extended_Pictographic}|[★☆✔✖])️?/gu;
+const svg=k=>`<svg class="ii" viewBox="0 0 24 24" aria-hidden="true">${P[k]||P.dot}</svg>`;
+const SEL='.di .e,.btn,.cp,.chip,.eyebrow,h2.t,.card>b,.card>.row>b,.card>.row>div>b,.sh-h b,.empty b,.seg button,.stat small,.dn small,.nta .sh-h b,.th,.ib,.nt-pb,.df,.hb,.toast,#toast,.th-it .th-ic,.dt b,.dt-sec,.nm small,.ic,.stat b,.stat small,.dh2 .st div';
+function iconifyNode(root){if(!root||!root.querySelectorAll)return;
+  const els=[];if(root.matches&&root.matches(SEL))els.push(root);root.querySelectorAll(SEL).forEach(e=>els.push(e));
+  els.forEach(el=>{if(el.closest('.rich,textarea,.q-opt,.ii'))return;
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;return p&&p.nodeName!=='SCRIPT'&&p.nodeName!=='STYLE'&&p.nodeName!=='TEXTAREA'&&p.nodeName!=='OPTION'&&!(p.closest&&p.closest('.rich,.q-opt'))&&RE.test(n.nodeValue)?(RE.lastIndex=0,1):(RE.lastIndex=0,2)}}),list=[];
+    while(w.nextNode())list.push(w.currentNode);
+    list.forEach(n=>{const frag=document.createDocumentFragment();let last=0,s=n.nodeValue;s.replace(RE,(m,i)=>{const base=m.replace(/️/g,''),k=M[base];if(!k&&base.codePointAt(0)<0x2300)return m;if(i>last)frag.appendChild(document.createTextNode(s.slice(last,i)));const sp=document.createElement('span');sp.innerHTML=k?svg(k):'';while(sp.firstChild)frag.appendChild(sp.firstChild);last=i+m.length;return m});
+      if(last<s.length)frag.appendChild(document.createTextNode(s.slice(last)));
+      n.parentNode.replaceChild(frag,n)})})}
+window.iconify=iconifyNode;window.lxSvg=svg;
+/* leading emoji inside inputs' placeholders: strip */
+function stripPh(root){root.querySelectorAll&&root.querySelectorAll('[placeholder]').forEach(e=>{const p=e.getAttribute('placeholder');if(RE.test(p)){e.setAttribute('placeholder',p.replace(RE,'').trim())}RE.lastIndex=0})}
+
+/* ---- DOM morph: update only what changed ---- */
+function keyOf(n){return n.nodeType===1?(n.id||n.getAttribute('data-key')||''):''}
+function same(a,b){if(a.nodeType!==b.nodeType)return false;if(a.nodeType!==1)return true;return a.nodeName===b.nodeName&&keyOf(a)===keyOf(b)}
+function syncAttrs(a,b){if(a.hasAttribute&&a.hasAttribute('data-nomorph'))return;
+  for(const at of [...a.attributes]){if(!b.hasAttribute(at.name)&&at.name!=='value'&&at.name!=='checked')a.removeAttribute(at.name)}
+  for(const at of [...b.attributes]){if(a.getAttribute(at.name)!==at.value){if(a.nodeName==='CANVAS'&&(at.name==='width'||at.name==='height')&&a.getAttribute(at.name)===at.value)continue;a.setAttribute(at.name,at.value)}}}
+function patch(a,b){
+  if(a.nodeType!==1){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
+  if(a.hasAttribute('data-nomorph'))return;
+  syncAttrs(a,b);const tn=a.nodeName;
+  if(tn==='INPUT'){if(a.type==='checkbox'||a.type==='radio'){a.checked=b.hasAttribute('checked')}else if(document.activeElement!==a){const v=b.getAttribute('value')||'';if(a.value!==v)a.value=v}return}
+  if(tn==='TEXTAREA'){if(document.activeElement!==a){const v=b.value!==undefined?b.value:b.textContent;if(a.value!==v)a.value=v}return}
+  if(tn==='SELECT'){morphKids(a,b);if(document.activeElement!==a){const i=[...b.options].findIndex(o=>o.hasAttribute('selected'));a.selectedIndex=i>=0?i:0}return}
+  if(tn==='IFRAME'||tn==='CANVAS'||tn==='SCRIPT'||tn==='STYLE')return;
+  morphKids(a,b)}
+function morphKids(a,b){let ac=a.firstChild,bc=b.firstChild;
+  while(bc){const bn=bc.nextSibling;
+    if(!ac){a.appendChild(bc);bc=bn;continue}
+    const an=ac.nextSibling;
+    if(same(ac,bc)){patch(ac,bc);ac=an;bc=bn}
+    else{
+      /* keyed lookahead: reuse a later node with the same id */
+      const k=keyOf(bc);let found=null;if(k){for(let n=an;n;n=n.nextSibling){if(keyOf(n)===k&&n.nodeName===bc.nodeName){found=n;break}}}
+      if(found){a.insertBefore(found,ac);patch(found,bc);bc=bn}
+      else{a.replaceChild(bc,ac);ac=an;bc=bn}}}
+  while(ac){const n=ac.nextSibling;a.removeChild(ac);ac=n}}
+window.mxRender=function(v,html,morphIt){
+  const old=v.firstElementChild;
+  const t=document.createElement('template');t.innerHTML=html;iconifyNode(t.content);stripPh(t.content);
+  const nw=t.content.firstElementChild;
+  if(morphIt&&old&&nw&&old.classList.contains('wrap')&&!old.classList.contains('sk')){
+    if(nw.getAttribute('style')==='animation:none'&&!old.style.animation)old.style.animation='none';
+    morphKids(old,nw);return}
+  v.textContent='';v.appendChild(t.content)};
+/* icons for anything inserted later (sheets, drawer, toasts) */
+let q=new Set(),raf=0;
+const mo=new MutationObserver(ms=>{for(const m of ms)m.addedNodes.forEach(n=>{if(n.nodeType===1&&!(n.classList&&n.classList.contains('ii'))&&!(n.closest&&n.closest('.rich')))q.add(n)});if(q.size&&!raf)raf=requestAnimationFrame(()=>{raf=0;const s=[...q];q.clear();s.forEach(n=>{if(n.isConnected){iconifyNode(n);stripPh(n)}})})});
+mo.observe(document.getElementById('app'),{childList:true,subtree:true});
+const sk=document.getElementById('boot-sk');if(sk)sk.remove();
+iconifyNode(document.getElementById('app'));
+})();
+
+</script>
+<style id="lux-p2">
+/* ===== PHASE 2: Home hero ring + floating dock ===== */
+.wrap{padding-bottom:118px!important}
+.hx{padding:20px 16px 16px!important;text-align:center;position:relative}
+.hx-g{text-align:center}
+.hx-g .eyebrow{margin-bottom:4px}
+.hx-g h2.t{font-size:27px!important;margin:0}
+.hx-g .sub{margin-top:4px;line-height:1.45}
+.hx-ring{position:relative;width:min(100%,236px);aspect-ratio:1;margin:14px auto 6px}
+.hx-ring svg{width:100%;height:100%;display:block;transform:rotate(-90deg)}
+.hx-ring circle{fill:none;stroke-linecap:round}
+.hx-ring .t1{stroke:var(--line);stroke-width:3}
+.hx-ring .p1{stroke:var(--acc);stroke-width:3}
+.hx-ring .t2{stroke:var(--line);stroke-width:9}
+.hx-ring .p2{stroke:var(--text);stroke-width:9;opacity:.92}
+.hx-c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.hx-c b{font-family:var(--serif);font-size:62px;font-weight:700;line-height:.95;color:var(--acc);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.hx-c span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+.hx-c em{font-style:normal;font-size:11.5px;color:var(--text);margin-top:3px;font-weight:600}
+.hx-m{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.hx-m>div{text-align:center;border-right:1px solid var(--line)}
+.hx-m>div:last-child{border:0}
+.hx-m b{display:block;font-family:var(--serif);font-size:23px;line-height:1.1;font-weight:700}
+.hx-m small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-top:2px}
+.hx-m .ii{width:.8em;height:.8em;color:var(--acc);vertical-align:-.05em}
+.hx-lg{display:flex;justify-content:center;gap:14px;font-size:10.5px;color:var(--mut);margin-top:2px}
+.hx-lg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px;background:var(--acc)}
+.hx-lg i.b{height:5px;background:var(--text)}
+/* floating dock */
+.dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 14px);transform:translate3d(-50%,0,0);z-index:26;width:min(calc(100% - 28px),400px);display:flex;justify-content:space-between;gap:2px;padding:7px;background:color-mix(in srgb,var(--card) 96%,transparent);border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));border-radius:26px;box-shadow:0 14px 30px -14px rgba(0,0,0,.55)!important;transition:transform .45s var(--spr),opacity .25s}
+.dock button{flex:1;border:0;background:transparent;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 6px;border-radius:19px;font:600 10px var(--sans);letter-spacing:.04em;cursor:pointer;position:relative;transition:color .2s,background .25s,transform .3s var(--spr)}
+.dock button .ii{width:21px;height:21px;margin:0}
+.dock button:active{transform:scale(.9)}
+.dock button.on{color:var(--acc);background:var(--soft)}
+.dock button.on::after{content:'';position:absolute;bottom:2px;width:4px;height:4px;border-radius:50%;background:var(--acc)}
+#app:has(#ov .sb) .dock,#app:has(#drawer.on) .dock,.dock.kb{transform:translate3d(-50%,160%,0);opacity:0;pointer-events:none}
+.fab{top:calc(env(safe-area-inset-top) + 12px)}
+@media(min-width:900px){.dock{width:420px}}
+@media(prefers-reduced-motion:reduce){.dock,.dock button{transition:none}}
+
+</style>
+<script type="text/plain" class="app-src">
+/* ===== PHASE 2: Home hero + floating dock + feedback ===== */
+(function(){
+const ico=k=>window.lxSvg?window.lxSvg(k):'';
+/* soft tick: light haptic + very quiet click */
+let ac=null;
+window.lxTick=function(strong){try{navigator.vibrate&&navigator.vibrate(strong?12:5)}catch(e){}
+  if(!D.prof.sound||(typeof RM==='function'&&RM()))return;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+    const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='sine';o.frequency.setValueAtTime(strong?880:1250,t);o.frequency.exponentialRampToValueAtTime(strong?520:700,t+.05);
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(strong?.05:.03,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.07);
+    o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+.08)}catch(e){}};
+['togTask'].forEach(k=>{const o=A[k];if(o)A[k]=function(){lxTick(true);return o.apply(this,arguments)}});
+
+/* ---- Home hero ---- */
+const C1=2*Math.PI*100,C2=2*Math.PI*84;
+const dfmt=s=>{try{return new Date(s+'T00:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}catch(e){return s}};
+function hero(){
+  const t=today(),tk=D.tasks.filter(x=>x.date===t),dn=tk.filter(x=>x.done).length,pr=D.prog[t]||{},h=hrs(pr),q=qsn(pr);
+  const dl=daysLeft(),T=D.prof.date,win=730,el=Math.max(0,Math.min(1,(win-dl)/win)),goal=Math.max(1,num(D.prof.target)||6),tp=Math.max(0,Math.min(1,h/goal));
+  const hr=new Date().getHours(),gr=hr<5?'Burning the midnight oil':hr<12?'Good morning':hr<17?'Good afternoon':hr<21?'Good evening':'Good night';
+  const wk=Math.floor(Math.abs(dl)/7);
+  return `<div class="card hx"><div class="hx-g"><div class="eyebrow">${esc(D.prof.aim)}</div><h2 class="t">${gr}, ${esc(D.prof.name)}</h2><div class="sub">${esc(D.prof.sub)}</div></div>
+<div class="hx-ring" data-key="hxring" data-n="${Math.abs(dl)}"><svg viewBox="0 0 220 220" aria-hidden="true"><circle class="t1" cx="110" cy="110" r="100"/><circle class="p1" cx="110" cy="110" r="100" stroke-dasharray="${C1.toFixed(1)}" stroke-dashoffset="${(C1*(1-el)).toFixed(1)}" data-off="${(C1*(1-el)).toFixed(1)}" data-c="${C1.toFixed(1)}"/><circle class="t2" cx="110" cy="110" r="84"/><circle class="p2" cx="110" cy="110" r="84" stroke-dasharray="${C2.toFixed(1)}" stroke-dashoffset="${(C2*(1-tp)).toFixed(1)}" data-off="${(C2*(1-tp)).toFixed(1)}" data-c="${C2.toFixed(1)}"/></svg>
+<div class="hx-c"><b id="hxN">${Math.abs(dl)}</b><span>${dl>=0?'days to go':'days past'}</span><em>${esc(dfmt(T))}</em></div></div>
+<div class="hx-lg"><span><i></i>Journey ${Math.round(el*100)}%</span><span><i class="b"></i>Today ${Math.round(tp*100)}%</span></div>
+<div class="hx-m"><div data-a="go" data-s="daily" style="cursor:pointer"><b>${r1(h)}<small style="display:inline;font-size:11px;letter-spacing:0;text-transform:none"> / ${goal}h</small></b><small>Study</small></div><div data-a="go" data-s="todo" style="cursor:pointer"><b>${dn}<small style="display:inline;font-size:11px;letter-spacing:0;text-transform:none"> / ${tk.length}</small></b><small>Tasks</small></div><div data-a="go" data-s="daily" style="cursor:pointer"><b>${q}</b><small>Questions</small></div></div></div>`}
+const _h=R.home;
+R.home=function(){let h=_h.apply(this,arguments);
+  const a=h.indexOf('<div class="card" style="background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border:0">'),b=h.indexOf('<div class="g2" style="margin-bottom:12px">');
+  if(a>=0&&b>a){const e=h.indexOf('<div class="card"><div class="row"><div class="ic">',b);h=h.slice(0,a)+hero()+h.slice(e>b?e:b)}
+  return h};
+function ringAnim(){if(typeof rmo==='function'&&rmo())return;const r=document.querySelector('#view .hx-ring');if(!r)return;
+  const arcs=[...r.querySelectorAll('circle[data-off]')],n=document.getElementById('hxN'),to=+r.dataset.n||0;
+  arcs.forEach(c=>{c.style.transition='none';c.style.strokeDashoffset=c.dataset.c});void r.getBoundingClientRect();
+  requestAnimationFrame(()=>{arcs.forEach((c,i)=>{c.style.transition='stroke-dashoffset '+(1.1+i*.25)+'s cubic-bezier(.22,.8,.2,1)';c.style.strokeDashoffset=c.dataset.off})});
+  if(n&&to>3){const t0=performance.now(),D0=900;(function f(t){const p=Math.min(1,(t-t0)/D0),e=1-Math.pow(1-p,3);n.textContent=Math.round(to*e);if(p<1)requestAnimationFrame(f);else lxTick(false)})(t0)}}
+/* ---- floating dock ---- */
+const items=[['home','Home','home'],['todo','Tasks','check'],['tests','Tests','flask'],['tutor','AI','bot'],['menu','Menu','menu']];
+const dock=document.createElement('nav');dock.className='dock';dock.setAttribute('aria-label','Primary');
+dock.innerHTML=items.map(([k,l,i])=>`<button data-a="dock" data-s="${k}" aria-label="${l}">${ico(i)}<span>${l}</span></button>`).join('');
+document.getElementById('app').appendChild(dock);
+A.dock=d=>{lxTick(false);if(d.s==='menu')openDrawer();else if(S.screen!==d.s)go(d.s);else{const m=$('#main');if(m)m.scrollTo({top:0,behavior:'smooth'})}};
+function sync(){dock.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.s===S.screen))}
+const _g=go;go=function(){const r=_g.apply(this,arguments);sync();if(S.screen==='home')ringAnim();return r};
+sync();if(S.screen==='home')go('home');
+/* hide dock while typing */
+addEventListener('focusin',e=>{if(/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))dock.classList.add('kb')});
+addEventListener('focusout',()=>setTimeout(()=>{if(!/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))dock.classList.remove('kb')},60));
+/* keep countdown live across midnight */
+setInterval(()=>{if(S.screen==='home'&&!document.hidden&&!ovl.length){const n=document.getElementById('hxN');if(n&&+n.textContent!==Math.abs(daysLeft()))refresh()}},60000);
+})();
+
+</script>
+<style id="lux-p3">
+/* ===== PHASE 3: Planner + spaced revision ===== */
+.pl-ctx{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.pl-ctx div{text-align:center;border:1px solid var(--line);border-radius:12px;padding:8px 2px}
+.pl-ctx b{display:block;font-family:var(--serif);font-size:22px;line-height:1.1}
+.pl-ctx small{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.pl-sum{font-family:var(--serif);font-size:18px;line-height:1.35;margin:2px 0 10px}
+.plb{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:var(--r);padding:12px;margin-top:10px;background:var(--card);position:relative}
+.plb.done{opacity:.55}.plb.done .pt{text-decoration:line-through}
+.plb .pm{flex:none;width:54px;text-align:center;border-right:1px solid var(--line);padding-right:10px}
+.plb .pm b{display:block;font-family:var(--serif);font-size:22px;line-height:1}
+.plb .pm small{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.plb .pb{flex:1;min-width:0}
+.plb .pt{font-weight:600;font-size:14px;line-height:1.3}
+.plb .pw{font-size:12px;color:var(--mut);margin-top:3px;line-height:1.4}
+.plb .pk{display:flex;flex-direction:column;gap:6px}
+.pl-ty{display:inline-block;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);margin-bottom:3px}
+.pl-load{display:flex;align-items:center;gap:10px;padding:14px 0;color:var(--mut)}
+.lad{display:flex;gap:6px;margin-top:8px}
+.lad span{flex:1;text-align:center;border:1px solid var(--line);border-radius:10px;padding:7px 0;font-size:11px;color:var(--mut)}
+.lad span b{display:block;font-family:var(--serif);font-size:18px;color:var(--acc);line-height:1}
+.hp{display:block;text-align:left;width:100%}
+
+</style>
+<script type="text/plain" class="app-src">
+/* ===== PHASE 3: AI daily planner + auto spaced revision + Error Book flashcards ===== */
+(function(){
+D.plans=D.plans&&typeof D.plans==='object'?D.plans:{};D.spaced=D.spaced&&typeof D.spaced==='object'?D.spaced:{};D.flashcards=Array.isArray(D.flashcards)?D.flashcards:[];
+if(D.prof.ladder===undefined)D.prof.ladder=true;
+const dAdd=(k,n)=>{const d=new Date(k+'T00:00:00');d.setDate(d.getDate()+n);return dstr(d)};
+const STEPS=[1,3,7,21];
+const TY={study:'New study',practice:'Practice',revise:'Revision',flash:'Flashcards',errors:'Error Book',backlog:'Backlog',test:'Mock test'};
+const ORD={study:0,practice:1,backlog:2,test:3,revise:4,flash:5,errors:6};
+
+/* ---------- spaced ladder (1 · 3 · 7 · 21) ---------- */
+function ladderSync(){if(D.prof.ladder===false)return 0;let n=0;const t=today();
+  D.chaps.forEach(c=>{if(!(c.theory||c.lec||c.doneOn))return;
+    let sp=D.spaced[c.id];if(!sp)sp=D.spaced[c.id]={base:(c.doneOn&&c.doneOn<=t)?c.doneOn:t,steps:[]};
+    STEPS.forEach(s=>{if(sp.steps.includes(s))return;sp.steps.push(s);const d=dAdd(sp.base,s);if(d<t)return;
+      if(D.revs.some(r=>r.chap===c.id&&r.date===d&&r.ladder))return;
+      D.revs.push({id:uid(),subj:c.subj,chap:c.id,topic:'Day '+s+' revision',date:d,done:false,doneOn:'',ladder:true,step:s});n++})});
+  if(n)save();return n}
+/* ---------- Error Book -> flashcards ---------- */
+function errCards(){const live=new Set(D.errors.filter(e=>e.status!=='Mastered'&&e.q).map(e=>'err:'+e.id));let n=0;
+  const before=D.flashcards.length;D.flashcards=D.flashcards.filter(c=>!c.src||!String(c.src).startsWith('err:')||live.has(c.src));let ch=before!==D.flashcards.length;
+  const have=new Set(D.flashcards.map(c=>c.src).filter(Boolean));
+  D.errors.forEach(e=>{const k='err:'+e.id;if(!live.has(k)||have.has(k))return;
+    D.flashcards.push({id:uid(),chap:e.chap,subj:e.subj,kind:'mistake',src:k,front:(e.topic?'**'+e.topic+'**\n\n':'')+String(e.q).slice(0,900),back:'**Correct answer:** '+(e.ans||'—')+(e.att?'\n\nYour answer: '+e.att:'')+(e.notes?'\n\n'+e.notes:''),due:today(),interval:1,seen:0,known:0});n++});
+  if(n||ch)save();return n}
+const _g=go;go=function(){try{ladderSync();errCards()}catch(e){}return _g.apply(this,arguments)};
+/* keep adaptive rating, but don't double-schedule ladder items unless "Hard" */
+const _rr=A.rateRev;A.rateRev=function(d){const r=D.revs.find(x=>x.id===d.id),before=new Set(D.revs.map(x=>x.id));const o=_rr.apply(this,arguments);
+  if(r&&r.ladder&&d.rating!=='Hard'){D.revs=D.revs.filter(x=>before.has(x.id)||!x.autoSpaced);save();refresh()}return o};
+A.ladderTog=()=>{D.prof.ladder=D.prof.ladder===false;if(D.prof.ladder)ladderSync();save();refresh();lxTick&&lxTick(false)};
+A.mistakeCards=()=>{errCards();U.fcChap='All';const n=D.flashcards.filter(c=>c.kind==='mistake'&&(!c.due||c.due<=today())).length;if(!n)return toast('Koi mistake card due nahi — Error Book mein galtiyan add karo');A.fcReview()};
+const _rv=R.revision;R.revision=function(){const h=_rv.apply(this,arguments),t=today();
+  const up=D.revs.filter(r=>r.ladder&&!r.done&&r.date>=t).length,mc=D.flashcards.filter(c=>c.kind==='mistake').length,md=D.flashcards.filter(c=>c.kind==='mistake'&&(!c.due||c.due<=t)).length;
+  return h+`<div class="card"><div class="row sp"><div><b>Auto spaced revision</b><div class="sub">Chapter padhte hi Day 1 · 3 · 7 · 21 ki revision apne aap schedule hoti hai.</div></div><button class="sw ${D.prof.ladder===false?'':'on'}" data-a="ladderTog" aria-label="Toggle auto revision"></button></div><div class="lad">${STEPS.map(s=>`<span><b>${s}</b>day</span>`).join('')}</div><div class="sub mt8">${up} ladder revisions upcoming · Hard rate karoge to +1 din mein dobara aayegi.</div></div>
+<div class="card"><div class="row sp"><div><b>Error Book → Flashcards</b><div class="sub">${mc} mistake cards · ${md} due today</div></div><button class="btn sm" data-a="mistakeCards">Review</button></div></div>`};
+
+/* ---------- planner data ---------- */
+const num0=x=>Number(x)||0;
+function flashDue(){const t=today();return D.flashcards.filter(c=>!c.due||c.due<=t).length}
+function ruleBlocks(hours,energy){
+  const t=today(),budget=Math.round(hours*60*(energy==='low'?.7:energy==='high'?1.1:1)),B=[];
+  const wm=weakMetrics();
+  D.revs.filter(r=>!r.done&&r.date<=t).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,4).forEach(r=>B.push({type:'revise',subj:r.subj,chap:chapName(r.chap),title:'Revise: '+chapName(r.chap)+(r.topic?' · '+r.topic:''),minutes:25,pri:r.date<t?1:2,why:r.date<t?'Revision miss ho gayi thi — yaad fade hone se pehle dohrao':'Aaj ki spaced revision due hai'}));
+  const fd0=flashDue();if(fd0>=5)B.push({type:'flash',subj:'',chap:'',title:'Flashcards: '+Math.min(fd0,30)+' cards review',minutes:15,pri:2,why:fd0+' cards due hain'});
+  const errs=D.errors.filter(e=>e.status!=='Mastered');
+  if(errs.length){const bs={};errs.forEach(e=>bs[e.subj]=(bs[e.subj]||0)+1);const top=Object.keys(bs).sort((a,b)=>bs[b]-bs[a])[0];B.push({type:'errors',subj:top||'',chap:'',title:'Error Book: '+Math.min(errs.length,8)+' galtiyan dobara solve karo',minutes:25,pri:2,why:errs.length+' unresolved mistakes — sabse zyada '+(top||'')})}
+  wm.filter(x=>x.rank==='Weak'||x.errors>=2).slice(0,2).forEach(w=>B.push({type:'practice',subj:w.subj,chap:w.name,title:'Practice: '+w.name+' (20–25 Qs)',minutes:45,pri:1,why:w.accuracy!=null?'Accuracy '+w.accuracy+'% — weak area':w.errors+' unresolved errors is chapter mein'}));
+  D.backlog.filter(b=>b.status!=='Done').sort((a,b)=>({High:0,Medium:1,Low:2}[a.prio]||1)-({High:0,Medium:1,Low:2}[b.prio]||1)||(a.target||'9').localeCompare(b.target||'9')).slice(0,2).forEach(b=>{const od=b.target&&b.target<t;B.push({type:'backlog',subj:b.subj,chap:chapName(b.chap),title:(b.type||'Backlog')+': '+chapName(b.chap),minutes:Math.max(20,Math.min(90,num0(b.est)||40)),pri:od?1:3,why:od?'Target date nikal chuki hai':'Backlog clear karna zaroori hai'})});
+  const pend=D.chaps.filter(c=>chapPct(c)<100).sort((a,b)=>chapPct(b)-chapPct(a));
+  if(pend.length&&hours>=2){const c=pend[0];B.push({type:'study',subj:c.subj,chap:c.name,title:'Study: '+c.name+(chapPct(c)?' (continue — '+chapPct(c)+'% done)':''),minutes:75,pri:2,why:'Syllabus aage badhao — '+Math.abs(daysLeft())+' din bache hain'})}
+  const lt=D.tests.length?D.tests[D.tests.length-1].date:'';
+  if(hours>=3&&(!lt||lt<dAdd(t,-6)))B.push({type:'test',subj:'',chap:'',title:'Timed AI test (30 Qs)',minutes:60,pri:3,why:lt?'Pichhla test '+fd(lt)+' ko diya tha — weekly test due':'Abhi tak koi test nahi diya'});
+  let left=budget;const out=[];
+  B.sort((a,b)=>a.pri-b.pri).forEach(b=>{if(left<=0)return;let m=b.minutes;if(m>left){if(left>=20&&(b.type==='practice'||b.type==='study'||b.type==='backlog'))m=Math.round(left/5)*5;else return}b.minutes=m;left-=m;out.push(b)});
+  return out.sort((a,b)=>ORD[a.type]-ORD[b.type])}
+function context(hours,energy){const wm=weakMetrics().slice(0,6),t=today();
+  return{daysLeft:daysLeft(),weekday:new Date().toLocaleDateString('en-US',{weekday:'long'}),hoursAvailable:hours,energy,streak:streak(),
+   lastTests:D.tests.slice(-3).map(x=>({date:x.date,pct:x.acc??null,title:x.title})),
+   weakAreas:wm.map(x=>({chapter:x.name,subject:x.subj,accuracy:x.accuracy,errors:x.errors,trend:x.trend})),
+   dueRevisions:D.revs.filter(r=>!r.done&&r.date<=t).length,flashcardsDue:flashDue(),unresolvedErrors:D.errors.filter(e=>e.status!=='Mastered').length,
+   openBacklog:D.backlog.filter(b=>b.status!=='Done').slice(0,6).map(b=>({chapter:chapName(b.chap),type:b.type,prio:b.prio,overdue:!!(b.target&&b.target<t)})),
+   pendingChapters:D.chaps.filter(c=>chapPct(c)<100).slice(0,8).map(c=>({chapter:c.name,subject:c.subj,pct:chapPct(c)})),
+   alreadyScheduledToday:D.tasks.filter(x=>x.date===t&&!x.done).map(x=>x.title).slice(0,8)}}
+function cleanPlan(j,budget){const a=Array.isArray(j)?j:(j&&j.blocks);if(!Array.isArray(a)||!a.length)return null;
+  let bl=a.slice(0,10).map(b=>({type:TY[b.type]?b.type:'study',subj:SUBJ.includes(b.subj)?b.subj:'',chap:String(b.chap||'').slice(0,80),title:String(b.title||'').slice(0,140),minutes:Math.max(10,Math.min(150,Math.round(num0(b.minutes)/5)*5||30)),why:String(b.why||'').slice(0,200),pri:2})).filter(b=>b.title);
+  if(!bl.length)return null;const sum=bl.reduce((s,b)=>s+b.minutes,0);if(sum>budget*1.15){const k=budget/sum;bl=bl.map(b=>({...b,minutes:Math.max(10,Math.round(b.minutes*k/5)*5)}))}
+  return{summary:String((j&&j.summary)||'').slice(0,300),blocks:bl}}
+A.plGen=async()=>{const hours=Math.max(1,Math.min(14,num0($('#plH')&&$('#plH').value)||num0(D.prof.target)||6)),energy=($('#plE')&&$('#plE').value)||'normal';U.plH=hours;U.plE=energy;
+  const rule=ruleBlocks(hours,energy),budget=Math.round(hours*60*(energy==='low'?.7:energy==='high'?1.1:1));
+  const save0=(p,src)=>{D.plans[today()]={at:Date.now(),hours,energy,src,summary:p.summary||'',blocks:p.blocks.map(b=>({...b,done:false}))};save()};
+  if(!rule.length&&!D.prof.key){toast('Pehle chapters / tasks add karo','err');return}
+  if(!D.prof.key){save0({blocks:rule,summary:'Rule-based plan — AI key add karoge to aur smart ho jayega.'},'rule');refresh();return}
+  U.plBusy=true;refresh();
+  try{const sys='You are an expert JEE Main+Advanced study coach. Reply with JSON only, no markdown. Be practical, specific and honest; never invent chapters that are not in the data.';
+    const prompt=`Language: ${D.prof.lang||'Hinglish'} (simple, friendly). Build the best study plan for TODAY.\nTime budget: ${budget} minutes total (do not exceed). Energy today: ${energy}.\nStudent context JSON:\n${JSON.stringify(context(hours,energy))}\n\nRule-based candidate blocks (you may reorder, resize, merge, drop or add, but use only chapters present in the context):\n${JSON.stringify(rule.map(b=>({type:b.type,subj:b.subj,chap:b.chap,title:b.title,minutes:b.minutes})))}\n\nGuidelines: hardest/new or weak-area work first when the mind is fresh; revision and flashcards later; include practice questions, not only reading; 4-7 blocks; each 15-90 min; give a one-line "why" tied to the student's data (accuracy, overdue, days left).\nOutput exactly: {"summary":"2 short motivating lines","blocks":[{"title":"","subj":"Physics|Chemistry|Maths|","chap":"","type":"study|practice|revise|flash|errors|backlog|test","minutes":0,"why":""}]}`;
+    const txt=await aiGen([{role:'user',parts:[{text:prompt}]}],{sys,json:true});
+    const p=cleanPlan(parseJ(txt),budget);if(!p)throw new Error('bad');save0(p,'ai');toast('Plan ready')}
+  catch(e){save0({blocks:rule,summary:'AI abhi available nahi tha, isliye tumhare data se rule-based plan bana diya.'},'rule');toast('AI plan fail — rule-based plan diya','err')}
+  U.plBusy=false;refresh()};
+const planOf=()=>D.plans[today()];
+A.plTog=d=>{const p=planOf();if(!p||!p.blocks[+d.i])return;p.blocks[+d.i].done=!p.blocks[+d.i].done;save();lxTick&&lxTick(true);refresh()};
+const mkTask=b=>({id:uid(),title:b.title,subj:b.subj||'Other',date:today(),prio:b.pri===1?'High':'Medium',est:b.minutes,done:false,fromPlan:1});
+A.plAdd=d=>{const p=planOf(),b=p&&p.blocks[+d.i];if(!b)return;if(D.tasks.some(x=>x.fromPlan&&x.date===today()&&x.title===b.title))return toast('Already in tasks');D.tasks.push(mkTask(b));save();toast('Task add ho gaya');refresh()};
+A.plAddAll=()=>{const p=planOf();if(!p)return;let n=0;p.blocks.forEach(b=>{if(!D.tasks.some(x=>x.fromPlan&&x.date===today()&&x.title===b.title)){D.tasks.push(mkTask(b));n++}});save();toast(n+' tasks add hue');refresh()};
+A.plClear=()=>{delete D.plans[today()];save();refresh()};
+NAV.splice(Math.max(1,NAV.findIndex(n=>n[0]==='todo')+1),0,['planner','AI Daily Planner','🗓']);
+R.planner=()=>{const t=today(),p=planOf(),hours=U.plH||num0(D.prof.target)||6,en=U.plE||'normal';
+  const due=D.revs.filter(r=>!r.done&&r.date<=t).length,bl=D.backlog.filter(b=>b.status!=='Done').length,er=D.errors.filter(e=>e.status!=='Mastered').length;
+  const doneM=p?p.blocks.filter(b=>b.done).reduce((s,b)=>s+b.minutes,0):0,totM=p?p.blocks.reduce((s,b)=>s+b.minutes,0):0;
+  return head('Today','AI Daily Planner','Weak areas, backlog, revision aur exam date dekh kar aaj ka plan.','')+`<div class="pl-ctx"><div><b>${Math.abs(daysLeft())}</b><small>Days left</small></div><div><b>${due}</b><small>Revisions</small></div><div><b>${bl}</b><small>Backlog</small></div><div><b>${er}</b><small>Mistakes</small></div></div></div>
+<div class="card"><div class="g2"><div><label class="l">Aaj kitne ghante?</label><input id="plH" type="number" inputmode="decimal" min="1" max="14" step="0.5" value="${hours}"></div><div><label class="l">Energy</label><select id="plE">${[['low','Low'],['normal','Normal'],['high','High']].map(([v,l])=>`<option value="${v}" ${en===v?'selected':''}>${l}</option>`).join('')}</select></div></div><button class="btn mt" data-a="plGen" style="width:100%" ${U.plBusy?'disabled':''}>${U.plBusy?'Plan ban raha hai…':(p?'Plan dobara banao':'✨ Aaj ka plan banao')}</button>${D.prof.key?'':'<div class="sub mt8">AI key nahi hai — rule-based plan milega.</div>'}</div>
+${U.plBusy?'<div class="card"><div class="pl-load"><span class="spin"></span>Tumhara data padh kar plan bana raha hoon…</div></div>':''}
+${p&&!U.plBusy?`<div class="card"><div class="row sp"><div class="eyebrow">${p.src==='ai'?'AI plan':'Rule-based plan'} · ${fmtM(totM)}</div><span class="chip">${fmtM(doneM)} done</span></div><div class="bar mt8"><i style="width:${pct(doneM,totM)}%"></i></div>${p.summary?`<div class="pl-sum mt">${esc(p.summary)}</div>`:''}${p.blocks.map((b,i)=>`<div class="plb ${b.done?'done':''}"><div class="pm"><b>${b.minutes}</b><small>min</small></div><div class="pb"><span class="pl-ty">${TY[b.type]||'Study'}${b.subj?' · '+esc(b.subj):''}</span><div class="pt">${esc(b.title)}</div>${b.why?`<div class="pw">${esc(b.why)}</div>`:''}</div><div class="pk"><button class="ck" data-a="plTog" data-i="${i}" aria-label="Done">${b.done?'✓':''}</button><button class="ib" data-a="plAdd" data-i="${i}" aria-label="Add to tasks" title="Add to tasks">＋</button></div></div>`).join('')}<div class="row mt" style="gap:8px"><button class="btn sec" data-a="plAddAll" style="flex:1">＋ Sab tasks mein</button><button class="btn sec" data-a="plClear" style="flex:0 0 auto;color:var(--bad)">Clear</button></div></div>`:''}`};
+const fmtM=m=>m>=60?Math.floor(m/60)+'h'+(m%60?' '+m%60+'m':''):m+'m';
+/* Home: plan teaser */
+const _h=R.home;R.home=function(){let h=_h.apply(this,arguments);const p=planOf(),k='<div class="card"><div class="row"><div class="ic">';const i=h.indexOf(k);
+  const card=p?`<div class="card"><div class="row sp"><b>Aaj ka plan</b><a class="lk" data-a="go" data-s="planner" style="font-size:11px">Poora →</a></div>${p.blocks.slice(0,3).map(b=>`<div class="row sp mt8" style="font-size:12.5px;${b.done?'opacity:.5;text-decoration:line-through':''}"><span style="min-width:0;overflow-wrap:anywhere">${esc(b.title)}</span><span class="chip">${b.minutes}m</span></div>`).join('')}</div>`:`<div class="card"><div class="row sp"><div><b>Aaj ka AI plan</b><div class="sub">Weak areas + revision + exam date se</div></div><button class="btn sm" data-a="go" data-s="planner">Banao</button></div></div>`;
+  return i>=0?h.slice(0,i)+card+h.slice(i):h+card};
+ladderSync();errCards();if(S.screen==='home')go('home');
+})();
+
+</script>
+<script type="text/plain" class="app-src">
+/* ============ IIT GATE + ultra-smooth layer (additive, nothing removed) ============ */
+(function(){
+const CHK=['Admit card + 2 photo ID copies','Pen, transparent bag, water','Route to centre checked, leave 2h early','Sleep 7h+ the night before','Formula sheet revised once (no new topics)','Strategy: easy → medium → hard, skip & return','Last mock analysed, errors reviewed'];
+D.gate=Object.assign({chk:{},hist:[]},D.gate||{});
+const tg=()=>+D.prof.target||6;
+const hd=d=>{const x=new Date(Date.now()-3*36e5);x.setDate(x.getDate()-d);return dstr(x)};
+const dayH=k=>hrs(D.prog[k]||{});
+function streak(){let s=0,i=dayH(hd(0))>0?0:1;for(;i<400;i++){if(dayH(hd(i))>0)s++;else break}return s}
+function subjPct(s){const c=D.chaps.filter(x=>x.subj===s);return c.length?Math.round(sum(c,chapPct)/c.length):0}
+function readiness(){
+  const sy=SUBJ.map(subjPct),syl=sum(sy)/3;
+  let con=0;for(let i=0;i<14;i++)con+=Math.min(1,dayH(hd(i))/tg());con=con/14*100;
+  const t=today(),due=D.revs.filter(r=>!r.done&&r.date<t).length+D.backlog.filter(b=>!b.done).length;
+  const hy=Math.max(0,100-due*8);
+  const mk=D.mocks.length?Math.min(100,D.mocks.length*10):0;
+  return{score:Math.round(syl*.4+con*.3+hy*.2+mk*.1),syl,con:Math.round(con),hy,sy,due,mk}}
+R.gate=()=>{
+  const r=readiness(),dl=daysLeft(),st=streak(),weak=D.chaps.filter(c=>chapPct(c)<100).sort((a,b)=>chapPct(a)-chapPct(b)).slice(0,3);
+  const cells=[...Array(28)].map((_,i)=>{const h=dayH(hd(27-i)),a=Math.min(1,h/tg());return`<i style="aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--acc) ${Math.round(a*100)}%,var(--inp));border:1px solid var(--line)" title="${r1(h)}h"></i>`}).join('');
+  const done=CHK.filter((_,i)=>D.gate.chk[i]).length;
+  return`<div class="card"><div class="row sp"><div style="min-width:0"><div class="eyebrow">Gate Readiness</div><h2 class="t">🚪 IIT Gate</h2><div class="sub">${esc(D.prof.aim)} · ${Math.abs(dl)} days ${dl>=0?'left':'past'}</div></div><div style="text-align:center;flex:none"><div style="font-size:34px;font-weight:800;line-height:1">${r.score}</div><div style="font-size:10px;opacity:.9">/ 100</div></div></div></div>
+<div class="g3" style="margin-bottom:12px"><div class="stat"><small>Streak</small><b>🔥 ${st}</b><em>days</em></div><div class="stat"><small>Consistency</small><b>${r.con}%</b><em>14 days</em></div><div class="stat"><small>Pending</small><b style="color:${r.due?'var(--bad)':'var(--ok)'}">${r.due}</b><em>rev + backlog</em></div></div>
+<div class="card"><b>Syllabus Gate</b>${SUBJ.map((s,i)=>`<div class="row sp mt8" style="font-size:12px"><span>${s}</span><b>${r.sy[i]}%</b></div>${bar(r.sy[i])}`).join('')}</div>
+<div class="card"><b>Last 28 days (goal ${tg()}h)</b><div style="display:grid;grid-template-columns:repeat(14,1fr);gap:3px;margin-top:10px">${cells}</div></div>
+${weak.length?`<div class="card"><b>Next 3 chapters to push</b>${weak.map(c=>`<div class="row sp mt8" data-a="go" data-s="chapters" style="cursor:pointer"><span style="min-width:0;overflow-wrap:anywhere">${esc(c.name)}</span><span class="chip acc">${chapPct(c)}%</span></div>`).join('')}</div>`:''}
+<div class="card"><div class="row sp"><b>Exam-day checklist</b><span class="chip ${done===CHK.length?'ok':'acc'}">${done}/${CHK.length}</span></div>${CHK.map((t,i)=>`<div class="task ${D.gate.chk[i]?'done':''}" data-a="gateChk" data-i="${i}" style="cursor:pointer;margin:8px 0 0"><div class="ck">${D.gate.chk[i]?'✓':''}</div><div class="tb"><div class="tt">${esc(t)}</div></div></div>`).join('')}</div>`};
+A.gateChk=d=>{D.gate.chk[d.i]=!D.gate.chk[d.i];save();refresh()};
+if(!NAV.some(n=>n[0]==='gate'))NAV.splice(1,0,['gate','IIT Gate','🚪']);
+/* ---- ultra smoothness ---- */
+const css=`html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+#main{overscroll-behavior-y:contain;scroll-behavior:auto;will-change:scroll-position;contain:layout paint}
+[data-a],button,.btn,.ib,.di{touch-action:manipulation;user-select:none;-webkit-user-select:none}
+input,textarea,.rich,.tt{user-select:text;-webkit-user-select:text}
+.wrap>.card:nth-child(n+7){content-visibility:auto;contain-intrinsic-size:auto 140px}
+.card,.btn,.chip,.seg button,.task,.stat{backface-visibility:hidden;transform:translateZ(0)}
+.btn,.ib,.di,.task,.stat,.card[data-a]{transition-timing-function:cubic-bezier(.22,.8,.2,1)}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}`;
+document.head.insertAdjacentHTML('beforeend','<style id="gate-smooth">'+css+'</style>');
+/* batch heavy work off the input path; keep taps instant */
+document.addEventListener('touchstart',()=>{},{passive:true});
+document.addEventListener('wheel',()=>{},{passive:true});
+if(window.requestIdleCallback)requestIdleCallback(()=>{try{document.fonts&&document.fonts.ready}catch(e){}},{timeout:2000});
+})();
+/* pin IIT Gate right under Home in the drawer (moved, not duplicated) */
+(function(){const _d=drawerHTML;drawerHTML=function(){let h=_d();const re=/<div class="di [^"]*" style="--i:\d+" data-a="navTo" data-s="gate">.*?<span>.*?<\/span><i>›<\/i><\/div>/;const m=h.match(re);if(!m)return h;h=h.replace(m[0],'');const e=h.match(/<div class="dm">(<div class="di [^>]*data-s="home">.*?<\/span><i>›<\/i><\/div>)?/);return e?h.replace(e[0],e[0]+m[0]):h}})();
+</script>
+<script type="text/plain" class="app-src">
+/* ============ Gate batch 2: Notes, Timetable, Mock Analyzer, Exam Simulator, Wellness (additive) ============ */
+(function(){
+D.qn=Array.isArray(D.qn)?D.qn:[];D.tt=D.tt||{};D.mk2=Array.isArray(D.mk2)?D.mk2:[];D.well=D.well||{};
+const hero=(e,t,s,r='')=>`<div class="card"><div class="row sp"><div style="min-width:0"><div class="eyebrow">${e}</div><h2 class="t">${t}</h2><div class="sub">${s}</div></div>${r}</div></div>`;
+const DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+/* ---- Quick Notes ---- */
+const qnList=()=>{const q=(U.qnQ||'').toLowerCase(),l=D.qn.filter(n=>!q||(n.t+n.x).toLowerCase().includes(q)).sort((a,b)=>(b.pin|0)-(a.pin|0)||b.ts-a.ts);
+ return l.length?l.map(n=>`<div class="card"><div class="row sp"><b style="min-width:0;overflow-wrap:anywhere">${n.pin?'📌 ':''}${esc(n.t||'Untitled')}</b><span class="row" style="gap:6px"><button class="ib" data-a="qnPin" data-id="${n.id}">📌</button><button class="ib" data-a="qnDel" data-id="${n.id}">🗑</button></span></div><div class="sub" style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:12.5px;color:var(--text)">${esc(n.x)}</div></div>`).join(''):'<div class="empty"><b>Koi note nahi</b><p>Upar likh kar save karo.</p></div>'};
+R.qnotes=()=>hero('Capture','📝 Quick Notes','Trick, formula ya doubt — turant likho')+`<div class="card"><input id="qnT" placeholder="Title"><textarea id="qnX" class="mt8" placeholder="Note…"></textarea><button class="btn blk mt8" data-a="qnAdd">＋ Save note</button></div><div class="card"><input data-i="qnQ" placeholder="🔍 Search notes" value="${esc(U.qnQ||'')}"></div><div id="qnL">${qnList()}</div>`;
+A.qnAdd=()=>{const t=$('#qnT').value.trim(),x=$('#qnX').value.trim();if(!t&&!x)return toast('Kuch likho pehle','err');D.qn.unshift({id:uid(),t,x,pin:0,ts:Date.now()});save();refresh()};
+A.qnPin=d=>{const n=D.qn.find(x=>x.id===d.id);if(n){n.pin=n.pin?0:1;save();refresh()}};
+A.qnDel=d=>{D.qn=D.qn.filter(x=>x.id!==d.id);save();refresh()};
+I.qnQ=(d,el)=>{U.qnQ=el.value;const l=$('#qnL');if(l)l.innerHTML=qnList()};
+/* ---- Timetable ---- */
+R.timetable=()=>{const td=new Date(Date.now()-3*36e5).getDay();return hero('Routine','🗓 Weekly Timetable','Har din ka plan — likho, apne aap save',`<span class="chip acc">Aaj: ${DN[td]}</span>`)+[1,2,3,4,5,6,0].map(i=>`<div class="card" style="${i===td?'border-color:var(--acc)':''}"><b>${DN[i]}${i===td?' · aaj':''}</b><textarea data-i="ttD" data-d="${i}" placeholder="6-8 Physics&#10;8-10 Maths…" style="min-height:70px;margin-top:8px">${esc(D.tt[i]||'')}</textarea></div>`).join('')};
+I.ttD=(d,el)=>{D.tt[d.d]=el.value;save()};
+/* ---- Exam Simulator ---- */
+const fm=s=>p2(Math.floor(s/3600))+':'+p2(Math.floor(s%3600/60))+':'+p2(s%60);
+R.sim=()=>hero('Practice','⏳ Exam Simulator','JEE Main jaisa 3 ghante ka timer')+`<div class="card" style="text-align:center"><div id="simT" style="font-size:44px;font-weight:800;font-variant-numeric:tabular-nums">${fm(U.simLeft==null?10800:U.simLeft)}</div><div id="simH" class="sub">Pehle 60 min: easy sawal. Kisi par 3 min se zyada nahi.</div><div class="row mt" style="justify-content:center"><button class="btn" data-a="simGo">▶ Start / Pause</button><button class="btn sec" data-a="simRst">↺ Reset</button></div></div>`;
+const simTick=()=>{if(!U.simOn)return;const el=$('#simT');if(!el){U.simOn=0;clearInterval(U.simI);return}U.simLeft=Math.max(0,Math.round((U.simEnd-Date.now())/1e3));el.textContent=fm(U.simLeft);const e=10800-U.simLeft,h=$('#simH');if(h)h.textContent=e<3600?'Easy sawal pehle, 3 min rule.':e<7200?'Medium sawal — accuracy dhyan se.':e<9900?'Hard sawal try karo, shaky skip.':'Last 30 min: check marked questions.';if(!U.simLeft){U.simOn=0;clearInterval(U.simI);toast('⏰ Time up!')}};
+A.simGo=()=>{if(U.simOn){U.simOn=0;clearInterval(U.simI);return}if(U.simLeft==null)U.simLeft=10800;U.simEnd=Date.now()+U.simLeft*1e3;U.simOn=1;U.simI=setInterval(simTick,500)};
+A.simRst=()=>{U.simOn=0;clearInterval(U.simI);U.simLeft=10800;const el=$('#simT');if(el)el.textContent=fm(10800)};
+/* ---- Wellness ---- */
+R.well=()=>{const t=today(),w=D.well[t]||{s:0,w:0,m:0},days=[...Array(7)].map((_,i)=>{const x=new Date(Date.now()-3*36e5);x.setDate(x.getDate()-i);return dstr(x)});
+ return hero('Body & mind','🌙 Sleep · Water · Mood','Dimaag tabhi chalega jab body theek ho')+`<div class="card"><label class="l">Neend (ghante)</label><input data-i="wS" type="number" step="0.5" min="0" max="14" value="${w.s||''}"><label class="l">Paani (glass)</label><div class="row">${[1,2,3,4,5,6,7,8].map(n=>`<button class="ib" data-a="wW" data-n="${n}" style="${w.w>=n?'background:var(--acc);color:#fff':''}">💧</button>`).join('')}</div><label class="l">Mood</label><div class="row">${['😞','😕','😐','🙂','😄'].map((e,i)=>`<button class="ib" data-a="wM" data-n="${i+1}" style="font-size:20px;${w.m===i+1?'background:var(--soft);border-color:var(--acc)':''}">${e}</button>`).join('')}</div></div><div class="card"><b>Last 7 days</b>${days.map(k=>{const x=D.well[k]||{};return`<div class="row sp mt8" style="font-size:12px"><span>${fd(k)}</span><span>😴 ${x.s||'–'}h · 💧 ${x.w||0} · ${['','😞','😕','😐','🙂','😄'][x.m||0]||'–'}</span></div>`}).join('')}</div>`};
+const wd=()=>D.well[today()]=D.well[today()]||{s:0,w:0,m:0};
+I.wS=(d,el)=>{wd().s=num(el.value);save()};A.wW=d=>{wd().w=+d.n;save();refresh()};A.wM=d=>{wd().m=+d.n;save();refresh()};
+[['qnotes','Quick Notes','📝'],['timetable','Weekly Timetable','🗓'],['sim','Exam Simulator','⏳'],['well','Sleep · Water · Mood','🌙']].forEach(x=>{if(!NAV.some(n=>n[0]===x[0]))NAV.splice(NAV.length-1,0,x)});
+})();
+</script>
+<script type="text/plain" class="app-src">
+/* ============ Gate batch 3: ring removed, Journey badges, Why IIT, Distraction log, Backup, offline ============ */
+(function(){
+D.dist=Array.isArray(D.dist)?D.dist:[];D.why=D.why||'';
+const hero=(e,t,s)=>`<div class="card"><div class="row sp"><div style="min-width:0"><div class="eyebrow">${e}</div><h2 class="t">${t}</h2><div class="sub">${s}</div></div></div></div>`;
+/* home: ring hataya, days-left number rakha */
+document.head.insertAdjacentHTML('beforeend','<style id="gate-noring">.hx-ring{width:auto!important;aspect-ratio:auto!important;margin:12px 0 4px!important}.hx-ring svg,.hx-lg{display:none!important}.hx-c{position:static!important;inset:auto!important}</style>');
+/* quote + why card on home */
+const Q=['Aaj ka ek ghanta kal ki rank hai.','Consistency beats intensity.','Galti Error Book mein, marks exam hall mein.','Chhote kadam, bada result — 2028.','Jab man na kare, tab ek sawal aur.','Topper wahi jo roz aaya.','Revision hi yaad ka ghar hai.','Phone door, goal paas.'];
+const _h=R.home;R.home=function(){const q=Q[Math.floor(Date.now()/864e5)%Q.length];return _h.apply(this,arguments)+`<div class="card" data-a="go" data-s="gate" style="cursor:pointer"><div class="eyebrow">Aaj ka mantra</div><div style="font-weight:700;margin-top:6px">${q}</div>${D.why?`<div class="sub" style="margin-top:8px;white-space:pre-wrap">🎯 ${esc(D.why.slice(0,140))}</div>`:''}</div>`};
+/* Why IIT */
+I.whyT=(d,el)=>{D.why=el.value;save()};
+/* Distraction log */
+const DI=['📱 Phone','🎬 YouTube/Reels','💬 Chat','🎮 Game','😴 Nap','🗣 Gup-shup'];
+const dToday=()=>D.dist.filter(x=>x.d===today());
+R.distract=()=>{const l=dToday(),m=sum(l,x=>x.m),by={};l.forEach(x=>by[x.w]=(by[x.w]||0)+x.m);const top=Object.entries(by).sort((a,b)=>b[1]-a[1])[0];
+ return hero('Focus leak','🚫 Distraction Log','Jo dikhta hai wahi sudharta hai')+`<div class="card"><label class="l">Kya hua?</label><div class="row wr">${DI.map(x=>`<button class="chip ${U.dw===x?'acc':''}" data-a="dSel" data-w="${x}" style="padding:8px 12px">${x}</button>`).join('')}</div><label class="l">Kitne minute</label><input id="dM" type="number" inputmode="numeric" value="15"><button class="btn blk mt" data-a="dAdd">＋ Log karo</button></div><div class="g2" style="margin-bottom:12px"><div class="stat"><small>Aaj barbaad</small><b style="color:${m>60?'var(--bad)':'var(--text)'}">${m}m</b></div><div class="stat"><small>Sabse bada</small><b style="font-size:14px">${top?top[0]:'–'}</b></div></div>`+l.map(x=>`<div class="card row sp"><span>${x.w} · ${x.m}m</span><button class="ib" data-a="dDel" data-id="${x.id}">🗑</button></div>`).join('')};
+A.dSel=d=>{U.dw=d.w;refresh()};A.dAdd=()=>{const m=num($('#dM').value);if(!U.dw||m<=0)return toast('Type aur minute chuno','err');D.dist.unshift({id:uid(),d:today(),w:U.dw,m});save();refresh()};
+A.dDel=d=>{D.dist=D.dist.filter(x=>x.id!==d.id);save();refresh()};
+/* Offline cache: ./sw.js (file index.html ke saath rakho) */
+if('serviceWorker'in navigator&&/^https?:/.test(location.protocol))addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+[['distract','Distraction Log','🚫']].forEach(x=>{if(!NAV.some(n=>n[0]===x[0]))NAV.splice(NAV.length-1,0,x)});
+})();
+</script>
+<script type="text/plain" class="app-src">
+/* ============ Gate batch 4: AI features (additive) ============ */
+(function(){
+D.coach=D.coach||{};
+const hero=(e,t,s)=>`<div class="card"><div class="row sp"><div style="min-width:0"><div class="eyebrow">${e}</div><h2 class="t">${t}</h2><div class="sub">${s}</div></div></div></div>`;
+const SYS=()=>`You are an expert, friendly JEE Main+Advanced coach. Reply in ${langName(D.prof.lang)}. Be concise and practical. Use $...$ for math. No fluff.`;
+const out=(id,h)=>{const e=$(id);if(e)e.innerHTML=h};
+async function run(sel,parts,keep){if(!D.prof.key){out(sel,noKey());return null}
+ out(sel,'<div class="card sub">⏳ AI soch raha hai…</div>');
+ try{const t=await aiGen([{role:'user',parts}],{sys:SYS(),max:2500});out(sel,`<div class="card rich">${rich(t)}</div>`);return t}
+ catch(e){out(sel,`<div class="card sub" style="color:var(--bad)">AI error: ${esc(e.message||e)}. Thodi der baad try karo.</div>`);return null}}
+/* mastery */
+const errs=c=>D.errors.filter(e=>e.chap===c.id&&e.status!=='Mastered').length;
+const mast=c=>Math.round(chapPct(c)*.4+num(c.conf)*20*.2+Math.max(0,100-errs(c)*20)*.25+(c.rev?100:0)*.15);
+const col=s=>s<40?'var(--bad)':s<70?'#f59e0b':'var(--ok)';
+function ctx(){const w=D.chaps.map(c=>[c.name,c.subj,mast(c)]).sort((a,b)=>a[2]-b[2]).slice(0,6),t=today();
+ let h7=0;for(let i=0;i<7;i++){const x=new Date(Date.now()-3*36e5);x.setDate(x.getDate()-i);h7+=hrs(D.prog[dstr(x)]||{})}
+ const mk=(D.mk2||[]).slice(0,5),acc=mk.length?Math.round(sum(mk,m=>m.c+m.w?m.c/(m.c+m.w)*100:0)/mk.length):null;
+ return`Days left: ${daysLeft()}. Daily goal: ${D.prof.target}h. Hours last 7 days: ${r1(h7)}. Weakest chapters (name, subject, mastery%): ${JSON.stringify(w)}. Revisions overdue: ${D.revs.filter(r=>!r.done&&r.date<=t).length}. Backlog open: ${D.backlog.filter(b=>!b.done).length}. Recent mock accuracy: ${acc==null?'n/a':acc+'%'}. Open mistakes: ${D.errors.filter(e=>e.status!=='Mastered').length}.`}
+R.mastery=()=>{const l=D.chaps.map(c=>({c,s:mast(c)})).sort((a,b)=>a.s-b.s),w=l[0];
+ return hero('AI Mastery Map','🧠 Mastery Map','Progress + confidence + mistakes + revision = asli score')+(l.length?`<div class="card"><b>Next test ke liye</b><div class="sub" style="margin-top:4px">${esc(w.c.name)} (${w.s}%) — AI Test Center mein ise chuno, difficulty <b>${w.s<40?'Moderate':w.s<70?'Hard':'Advanced'}</b>.</div><button class="btn sm mt8" data-a="go" data-s="tests">🧪 Test Center</button> <button class="btn sec sm mt8" data-a="mastAI">🤖 AI insight</button></div><div id="mOut"></div>`+l.map(x=>`<div class="card" style="padding:12px"><div class="row sp"><span style="min-width:0;overflow-wrap:anywhere">${esc(x.c.name)} <small class="sub">${esc(x.c.subj||'')}</small></span><b style="color:${col(x.s)}">${x.s}%</b></div><div class="bar" style="margin-top:6px"><i style="width:${x.s}%;background:${col(x.s)}"></i></div></div>`).join(''):'<div class="empty"><b>Pehle chapters add karo</b><p>Chapter Tracker mein.</p></div>')};
+A.mastAI=()=>run('#mOut',[{text:ctx()+'\nWhich 3 chapters should I fix first this week and exactly how (3 bullet actions each)?'}]);
+/* spaced repetition on Error Book */
+const IV=[1,3,7,14,30];
+const dueE=()=>D.errors.filter(e=>e.status!=='Mastered'&&(!e.srs||e.srs.due<=today()));
+R.srs=()=>{const l=dueE(),e=l.find(x=>x.id===U.srsId)||l[0];
+ return hero('Spaced Repetition','🔁 Smart Revision',l.length+' mistake aaj due')+(e?`<div class="card"><span class="chip acc">${esc(chapName(e.chap))}</span><div class="rich" style="margin-top:10px">${rich(e.q||'(no text)')}</div>${U.srsShow?`<div class="card mt8" style="background:var(--okbg)"><b>Sahi jawab:</b> ${esc(e.ans||'—')}${e.aiSol?`<div class="rich mt8">${rich(e.aiSol)}</div>`:''}</div><div class="row mt8"><button class="btn dan" data-a="srsA" data-id="${e.id}" data-r="0">😕 Bhool gaya</button><button class="btn" data-a="srsA" data-id="${e.id}" data-r="1">✅ Yaad tha</button></div>`:`<button class="btn blk mt8" data-a="srsS" data-id="${e.id}">👁 Jawab dikhao</button>`}</div>`:'<div class="empty"><b>🎉 Aaj ka revision poora</b><p>Naye mistakes Error Book mein add karo.</p></div>')};
+A.srsS=d=>{U.srsShow=1;U.srsId=d.id;refresh()};
+A.srsA=d=>{const e=D.errors.find(x=>x.id===d.id);if(!e)return;const n=d.r==='1'?(e.srs?e.srs.n+1:1):0;const x=new Date(Date.now()-3*36e5);x.setDate(x.getDate()+IV[Math.min(n,4)]);e.srs={n,due:dstr(x)};if(n>=5){e.status='Mastered';toast('🏅 Mastered!')}U.srsShow=0;U.srsId='';save();refresh()};
+/* mistake pattern */
+R.pattern=()=>{const c={};D.errors.forEach(e=>c[e.cat||'Unclassified']=(c[e.cat||'Unclassified']||0)+1);const tot=D.errors.length,ent=Object.entries(c).sort((a,b)=>b[1]-a[1]);
+ return hero('Mistake AI','🔍 Mistake Patterns',tot+' mistakes analysed')+(tot?`<div class="card">${ent.map(([k,v])=>`<div class="row sp mt8" style="font-size:12px"><span>${esc(k)}</span><b>${v} · ${pct(v,tot)}%</b></div>${bar(pct(v,tot))}`).join('')}<button class="btn blk mt" data-a="ptAI">🤖 AI se root cause poocho</button></div><div id="ptOut"></div>`:'<div class="empty"><b>Error Book khali hai</b><p>Mistakes log karo ya test se aane do.</p></div>')};
+A.ptAI=()=>{const c={};D.errors.forEach(e=>c[e.cat||'Unclassified']=(c[e.cat||'Unclassified']||0)+1);const ch={};D.errors.forEach(e=>ch[chapName(e.chap)]=(ch[chapName(e.chap)]||0)+1);run('#ptOut',[{text:`My mistake counts by type: ${JSON.stringify(c)}. By chapter: ${JSON.stringify(ch)}. ${ctx()}\nDiagnose my real problem (concept vs silly vs time pressure) and give a 5-step fix plan.`}])};
+/* weekly coach */
+R.coach=()=>{const k=today().slice(0,8)+Math.floor(new Date().getDate()/7);return hero('Weekly Coach','🧑‍🏫 Weekly AI Coach','Hafte ka review + agle hafte ka plan')+`<div class="card"><button class="btn blk" data-a="chGo">📋 Is hafte ka review</button></div><div id="chOut">${D.coach.k===k?`<div class="card rich">${rich(D.coach.t)}</div>`:''}</div>`};
+A.chGo=async()=>{const k=today().slice(0,8)+Math.floor(new Date().getDate()/7),dl=(D.dist||[]).slice(0,40).reduce((a,x)=>a+x.m,0);const t=await run('#chOut',[{text:ctx()+` Distraction minutes logged recently: ${dl}.\nGive: 1) honest weekly review (what went well/badly), 2) top 3 priorities next week, 3) one habit to change, 4) a short motivating close.`}]);if(t){D.coach={k,t};save()}};
+/* voice tutor */
+R.voice=()=>hero('Voice Tutor','🎙 Voice Tutor','Bol kar poochho, jawab suno')+`<div class="card" style="text-align:center"><button class="btn" data-a="vcGo" style="min-width:160px">🎤 Bolo</button><div id="vcT" class="sub mt8"></div></div><div id="vcOut"></div>`;
+A.vcGo=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return toast('Is browser mein voice input nahi hai','err');const r=new SR();r.lang='hi-IN';r.interimResults=false;$('#vcT').textContent='🎧 Sun raha hoon…';
+ r.onresult=async e=>{const q=e.results[0][0].transcript;$('#vcT').textContent='🗣 '+q;const t=await run('#vcOut',[{text:'Answer in max 6 short sentences, spoken style, for a JEE student: '+q}]);if(t&&window.speechSynthesis){const u=new SpeechSynthesisUtterance(t.replace(/[$*#`]/g,''));u.lang='hi-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}};
+ r.onerror=()=>{const e=$('#vcT');if(e)e.textContent='Awaaz nahi pakdi, phir try karo'};try{r.start()}catch(e){}};
+[['voice','Voice Tutor','🎙']].forEach(x=>{if(!NAV.some(n=>n[0]===x[0]))NAV.splice(NAV.length-1,0,x)});
+})();
+</script>
+<script type="text/plain" class="app-src">
+/* ============ Gate cleanup: no duplicates, colour + motion ============ */
+(function(){
+const strip=h=>h.replace(/^<div class="card"><div class="row sp"><div style="min-width:0">.*?<\/h2><div class="sub">.*?<\/div><\/div><\/div><\/div>/,'');
+const lab=t=>`<div class="eyebrow" style="margin:18px 4px 8px">${t}</div>`;
+const add=(k,f)=>{const o=R[k];if(!o)return;R[k]=function(){return f(o.apply(this,arguments))}};
+const after2=(h,x)=>{const i=h.indexOf('<div class="card',20);return i>0?h.slice(0,i)+x+h.slice(i):h+x};
+/* existing screens absorb the overlapping new ones */
+add('weak',h=>h+lab('🧠 Mastery Map')+strip(R.mastery())+lab('🔍 Mistake Patterns')+strip(R.pattern()));
+add('weekly',h=>h+lab('🧑‍🏫 AI Weekly Coach')+strip(R.coach()));
+add('revision',h=>after2(h,`<div class="card" data-a="go" data-s="srs" style="cursor:pointer"><div class="row sp"><b>🔁 Smart Revision</b><span class="chip acc">${D.errors.filter(e=>e.status!=='Mastered'&&(!e.srs||e.srs.due<=today())).length} due</span></div><div class="sub">Error Book ke mistakes spaced repetition se</div></div>`));
+add('gate',h=>h+`<div class="card"><b>🎯 Why IIT</b><textarea data-i="whyT" placeholder="Mujhe IIT kyun chahiye…" style="min-height:90px;margin-top:8px">${esc(D.why||'')}</textarea></div>`);
+/* drawer: srs hidden (reached from Revision Planner), empty "More" removed */
+const _d=drawerHTML;drawerHTML=function(){let h=_d();h=h.replace(/<div class="di [^"]*" style="--i:\d+" data-a="navTo" data-s="srs">.*?<span>.*?<\/span><i>›<\/i><\/div>/,'');return h.replace(/<div class="dg [^"]*" data-g="more"><button[^>]*>.*?<\/button><div class="dl"><\/div><\/div>/,'')};
+/* colour per section (tints the theme, never replaces it) */
+const SEC={plan:['todo','daily','monthly','cal','pomo','focus','timetable','distract','well','planner'],learn:['chapters','theory','books','flashcards','revision','visual','qnotes','voice','tutor','srs'],test:['tests','mocks','dpp','pyq','errors','backlog','doubts','sim'],ins:['rank','weak','weekly','achievements','searchall','gate','home']};
+const COL={plan:'#3b82f6',learn:'#10b981',test:'#f59e0b',ins:'#a855f7'};
+const secOf=s=>Object.keys(SEC).find(k=>SEC[k].includes(s))||'ins';
+const css=`#view[data-sec]{--acc2:color-mix(in srgb,var(--acc) 62%,var(--sc))}
+#view .wrap>.card:first-child:has(>.row.sp>div>h2.t){background:linear-gradient(120deg,var(--acc),var(--acc2),var(--acc))!important;background-size:220% 220%;animation:heroShift 9s ease-in-out infinite}
+@keyframes heroShift{50%{background-position:100% 50%}}
+${Object.entries(COL).map(([k,c])=>`.dg[data-g=${k}]{--gc:${c}}`).join('')}.dg{border-left:3px solid var(--gc,var(--line))!important}.dg[data-g=${'plan'}] .dgh i{color:#3b82f6}
+#goBar{position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;background:linear-gradient(90deg,var(--acc),var(--sc,var(--acc2)));transform:scaleX(0);transform-origin:left;pointer-events:none}
+#goBar.on{animation:goBar .55s cubic-bezier(.22,.8,.2,1) forwards}@keyframes goBar{0%{transform:scaleX(0);opacity:1}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+#view .wrap>.card{animation:cardIn .5s cubic-bezier(.22,.8,.2,1) both;animation-delay:calc(var(--n,0)*40ms)}
+@keyframes cardIn{from{opacity:0;transform:translate3d(0,14px,0) scale(.985)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#view .wrap>.card,.hx,#goBar.on{animation:none!important}}`;
+document.head.insertAdjacentHTML('beforeend','<style id="gate-color">'+css+'</style>');
+const bar=document.createElement('div');bar.id='goBar';document.body.appendChild(bar);
+const _g=go;go=function(s){const r=_g.apply(this,arguments);try{const v=$('#view'),k=secOf(S.screen);v.dataset.sec=k;v.style.setProperty('--sc',COL[k]);v.querySelectorAll('.wrap>.card').forEach((c,i)=>c.style.setProperty('--n',Math.min(i,8)));bar.classList.remove('on');void bar.offsetWidth;bar.classList.add('on')}catch(e){}return r};
+})();
+</script>
+<script type="text/plain" class="app-src">
+/* ============ Gate UI: "Pop" theme + fun layer ============ */
+(function(){
+if(typeof THEMES!=='undefined'&&!THEMES.some(x=>x[0]==='pop'))THEMES.unshift(['pop','Pop Neon (Fun)','#8b5cf6']);
+if(!D.prof.popV){D.prof.popV=1;D.prof.theme='pop';try{localStorage.setItem('mi28_theme','pop')}catch(e){}save();chrome()}
+const css=`
+html[data-theme=pop]{--bg:#0b0919;--card:#15132b;--text:#f6f4ff;--mut:#a09cc9;--line:#2b2752;--hdr:#0b0919;--hdrt:#f6f4ff;--acc:#8b5cf6;--acc2:#ec4899;--soft:#231e4d;--inp:#1b1840;--ok:#34d399;--bad:#fb7185;--okbg:#0e2a25;--onacc:#fff;--serif:'Inter',system-ui,-apple-system,sans-serif;--c1:#22d3ee;--c2:#34d399;--c3:#f472b6;--c4:#fbbf24}
+[data-theme=pop] body,[data-theme=pop] #app{background:radial-gradient(60% 40% at 90% 0%,rgba(236,72,153,.22),transparent 70%),radial-gradient(55% 40% at 0% 25%,rgba(139,92,246,.28),transparent 70%),radial-gradient(50% 35% at 100% 80%,rgba(34,211,238,.14),transparent 70%),var(--bg)!important;background-attachment:fixed}
+[data-theme=pop] .card{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 55%)!important;border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line))!important;box-shadow:0 10px 30px -18px rgba(139,92,246,.6)!important}
+[data-theme=pop] #view .card.hx{position:relative;overflow:hidden;border:0!important;background:linear-gradient(135deg,#6d28d9,#c026d3 55%,#f97316)!important;color:#fff;box-shadow:0 22px 44px -22px rgba(192,38,211,.8)!important}
+[data-theme=pop] .hx::before{content:'';position:absolute;inset:-40% -20% auto auto;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.35),transparent 65%);animation:blob 9s ease-in-out infinite}
+[data-theme=pop] .hx::after{content:'';position:absolute;left:-60px;bottom:-80px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(34,211,238,.35),transparent 65%);animation:blob 11s ease-in-out infinite reverse}
+@keyframes blob{50%{transform:translate(-24px,18px) scale(1.15)}}
+[data-theme=pop] .hx>*{position:relative;z-index:1}
+[data-theme=pop] .hx>.fl{position:absolute;z-index:0}
+[data-theme=pop] .hx h2.t,[data-theme=pop] .hx .hx-c b,[data-theme=pop] .hx .hx-m b{font-family:var(--serif)!important;font-weight:800!important;letter-spacing:-.02em}
+[data-theme=pop] .hx .eyebrow{display:inline-block;background:rgba(255,255,255,.2);color:#fff;padding:4px 12px;border-radius:99px}
+[data-theme=pop] .hx h2.t,[data-theme=pop] .hx .sub,[data-theme=pop] .hx .hx-c span,[data-theme=pop] .hx .hx-c em,[data-theme=pop] .hx .hx-m small{color:#fff!important;opacity:.95}
+[data-theme=pop] .hx .hx-c b{color:#fff;font-size:76px;text-shadow:0 6px 24px rgba(0,0,0,.35);animation:bump 3.2s ease-in-out infinite}
+@keyframes bump{50%{transform:scale(1.04)}}
+[data-theme=pop] .hx .hx-m{border-top-color:rgba(255,255,255,.3)}
+[data-theme=pop] .hx .hx-m>div{border-right-color:rgba(255,255,255,.25)}
+[data-theme=pop] .hx .hx-m b{color:#fff}
+.fl{position:absolute;font-size:22px;opacity:.55;pointer-events:none;animation:flt 7s ease-in-out infinite}
+@keyframes flt{50%{transform:translateY(-14px) rotate(12deg)}}
+[data-theme=pop] .btn{background:linear-gradient(135deg,var(--acc),var(--acc2))!important;color:#fff!important;box-shadow:0 10px 24px -10px var(--acc2)!important}
+[data-theme=pop] .btn.sec{background:var(--inp)!important;color:var(--text)!important;box-shadow:none!important}
+[data-theme=pop] .bar{background:var(--inp)}
+[data-theme=pop] .bar i{background:linear-gradient(90deg,var(--c1),var(--acc),var(--acc2));background-size:200% 100%;animation:shim 3s linear infinite}
+@keyframes shim{to{background-position:-200% 0}}
+[data-theme=pop] .stat:nth-child(4n+1) b{color:var(--c1)}[data-theme=pop] .stat:nth-child(4n+2) b{color:var(--c2)}[data-theme=pop] .stat:nth-child(4n+3) b{color:var(--c3)}[data-theme=pop] .stat:nth-child(4n) b{color:var(--c4)}
+[data-theme=pop] .stat{background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 14%,var(--inp)),var(--inp))}
+[data-theme=pop] .chip.acc{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 30%,transparent),color-mix(in srgb,var(--acc2) 30%,transparent));color:#fff}
+[data-theme=pop] .empty{border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;background:color-mix(in srgb,var(--acc) 6%,transparent)!important}
+[data-theme=pop] .empty::before{content:'🚀';display:block;font-size:34px;animation:flt 3.5s ease-in-out infinite}
+[data-theme=pop] .ic{box-shadow:0 8px 20px -8px var(--acc2)}
+[data-theme=pop] .task{box-shadow:inset 5px 0 0 var(--c,var(--acc)),0 8px 20px -14px var(--c,var(--acc))!important}
+[data-theme=pop] .task.done .ck{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 25%,transparent)}
+[data-theme=pop] .dock{background:rgba(21,19,43,.72)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border-color:color-mix(in srgb,var(--acc) 35%,transparent)!important}
+[data-theme=pop] .dock button.on{background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 40%,transparent),color-mix(in srgb,var(--acc2) 35%,transparent))!important;color:#fff!important}
+[data-theme=pop] .dock button.on svg{filter:drop-shadow(0 0 8px var(--acc2))}
+[data-theme=pop] .lvl{display:flex;align-items:center;gap:12px}
+.lvl .lb{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-weight:900;font-size:19px;color:#fff;background:linear-gradient(135deg,#f59e0b,#ef4444);box-shadow:0 10px 20px -8px #ef4444;flex:none}
+`;
+document.head.insertAdjacentHTML('beforeend','<style id="gate-pop">'+css+'</style>');
+/* XP / level strip under the home hero */
+const TT=['Rookie','Aspirant','Grinder','Warrior','Rank Hunter','Topper','IIT-Ready'];
+function xp(){const p=Object.values(D.prog||{});return Math.round(sum(p,hrs)*10+sum(p,qsn)*2+D.tasks.filter(t=>t.done).length*15+D.chaps.filter(c=>chapPct(c)>=100).length*50)}
+const _h=R.home;R.home=function(){const h=_h.apply(this,arguments),x=xp(),L=Math.floor(Math.sqrt(x/40))+1,lo=40*(L-1)*(L-1),hi=40*L*L,pc=Math.round((x-lo)/(hi-lo)*100);
+ const card=`<div class="card"><div class="lvl"><div class="lb">${L}</div><div style="flex:1;min-width:0"><div class="row sp"><b>${TT[Math.min(TT.length-1,Math.floor((L-1)/2))]}</b><span class="chip acc">⚡ ${x} XP</span></div><div class="bar" style="margin-top:8px"><i style="width:${pc}%"></i></div><div class="sub" style="margin-top:5px">Level ${L+1} tak ${hi-x} XP · padho, sawal lagao, tasks khatam karo</div></div></div></div>`;
+ const i=h.indexOf('<div class="card',h.indexOf('hx-m')+20);return i>0?h.slice(0,i)+card+h.slice(i):h+card};
+/* floating emojis on the hero */
+const _g=go;go=function(){const r=_g.apply(this,arguments);try{const hx=$('#view .hx');if(hx&&!hx.querySelector('.fl'))hx.insertAdjacentHTML('afterbegin',['📚|8%|14%|0s','🚀|82%|10%|1s','⚡|88%|58%|2s','🎯|6%|62%|3s'].map(s=>{const a=s.split('|');return`<span class="fl" style="left:${a[1]};top:${a[2]};animation-delay:${a[3]}">${a[0]}</span>`}).join(''))}catch(e){}return r};
+try{go(S.screen||'home')}catch(e){}
+})();
 </script>
 <script>
-/* Storage bootstrap: loads data from IndexedDB first, then starts the app */
+/* Storage bootstrap: per-section IndexedDB records (only changed sections are rewritten), legacy single-record data is migrated automatically */
 (function(){
   window.__IDB=null;
   const open=()=>new Promise((res,rej)=>{try{const r=indexedDB.open('mi28',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
-  window.__idbPut=async v=>{const db=await open();return new Promise((res,rej)=>{const t=db.transaction('kv','readwrite');t.objectStore('kv').put(v,'D');t.oncomplete=()=>{db.close();res()};t.onerror=t.onabort=()=>{db.close();rej(t.error)}})};
-  const get=async()=>{const db=await open();return new Promise((res,rej)=>{const q=db.transaction('kv').objectStore('kv').get('D');q.onsuccess=()=>{db.close();res(q.result||null)};q.onerror=()=>{db.close();rej(q.error)}})};
+  const rq=r=>new Promise((res,rej)=>{r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+  const last={};let dbp=null;const db=()=>dbp||(dbp=open());
+  window.__idbSave=async D=>{const d=await db();const ks=Object.keys(D),ch=[];
+    for(const k of ks){let s;try{s=JSON.stringify(D[k])}catch(e){s=null}if(s===undefined)s='null';if(last[k]!==s)ch.push([k,s])}
+    const gone=Object.keys(last).filter(k=>!ks.includes(k));
+    if(!ch.length&&!gone.length)return;
+    await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite'),st=t.objectStore('kv');
+      ch.forEach(([k])=>st.put(D[k],'K:'+k));gone.forEach(k=>st.delete('K:'+k));st.put({keys:ks,ts:Date.now()},'M');
+      t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error)});
+    ch.forEach(([k,s])=>{last[k]=s});gone.forEach(k=>{delete last[k]})};
+  window.__idbPut=window.__idbSave;
+  const load=async()=>{const d=await db(),tx=d.transaction('kv'),st=tx.objectStore('kv'),m=await rq(st.get('M'));
+    if(m&&Array.isArray(m.keys)){const o={};const vals=await Promise.all(m.keys.map(k=>rq(st.get('K:'+k))));m.keys.forEach((k,i)=>{if(vals[i]!==undefined)o[k]=vals[i]});
+      Object.keys(o).forEach(k=>{try{last[k]=JSON.stringify(o[k])}catch(e){}});return o}
+    return (await rq(st.get('D')))||null};
   const start=()=>{document.querySelectorAll('script.app-src').forEach(o=>{const n=document.createElement('script');n.textContent=o.textContent;document.body.appendChild(n)})};
-  Promise.race([get().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]).then(v=>{window.__IDB=v}).finally(start);
+  Promise.race([load().catch(()=>null),new Promise(r=>setTimeout(()=>r(null),15000))]).then(v=>{window.__IDB=v}).finally(start);
 })();
 </script>
 </body>
